@@ -134,8 +134,13 @@ export class HandleStripeWebhookUseCase {
 
           // Obtenemos period_end de los items si está disponible
           const firstItem = sub.items?.data?.[0];
-          const periodEnd = (firstItem as unknown as { current_period_end?: number })?.current_period_end
-            ? new Date(((firstItem as unknown as { current_period_end: number }).current_period_end) * 1000)
+          const periodEnd = (
+            firstItem as unknown as { current_period_end?: number }
+          )?.current_period_end
+            ? new Date(
+                (firstItem as unknown as { current_period_end: number })
+                  .current_period_end * 1000,
+              )
             : null;
 
           await this.repository.updateSubscriptionStatusByCustomer(
