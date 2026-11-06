@@ -45,6 +45,13 @@ export type CondominiumMinAggregateOutputType = {
   contactEmail: string | null
   planId: string | null
   isTrial: boolean | null
+  trialEndsAt: Date | null
+  stripeCustomerId: string | null
+  stripeSubscriptionId: string | null
+  subscriptionStatus: $Enums.SubscriptionStatus | null
+  currentPeriodEnd: Date | null
+  billingInterval: string | null
+  cancelAtPeriodEnd: boolean | null
   customPriceOverride: runtime.Decimal | null
   isDisabled: boolean | null
   createdAt: Date | null
@@ -62,6 +69,13 @@ export type CondominiumMaxAggregateOutputType = {
   contactEmail: string | null
   planId: string | null
   isTrial: boolean | null
+  trialEndsAt: Date | null
+  stripeCustomerId: string | null
+  stripeSubscriptionId: string | null
+  subscriptionStatus: $Enums.SubscriptionStatus | null
+  currentPeriodEnd: Date | null
+  billingInterval: string | null
+  cancelAtPeriodEnd: boolean | null
   customPriceOverride: runtime.Decimal | null
   isDisabled: boolean | null
   createdAt: Date | null
@@ -79,6 +93,13 @@ export type CondominiumCountAggregateOutputType = {
   contactEmail: number
   planId: number
   isTrial: number
+  trialEndsAt: number
+  stripeCustomerId: number
+  stripeSubscriptionId: number
+  subscriptionStatus: number
+  currentPeriodEnd: number
+  billingInterval: number
+  cancelAtPeriodEnd: number
   customPriceOverride: number
   isDisabled: number
   createdAt: number
@@ -106,6 +127,13 @@ export type CondominiumMinAggregateInputType = {
   contactEmail?: true
   planId?: true
   isTrial?: true
+  trialEndsAt?: true
+  stripeCustomerId?: true
+  stripeSubscriptionId?: true
+  subscriptionStatus?: true
+  currentPeriodEnd?: true
+  billingInterval?: true
+  cancelAtPeriodEnd?: true
   customPriceOverride?: true
   isDisabled?: true
   createdAt?: true
@@ -123,6 +151,13 @@ export type CondominiumMaxAggregateInputType = {
   contactEmail?: true
   planId?: true
   isTrial?: true
+  trialEndsAt?: true
+  stripeCustomerId?: true
+  stripeSubscriptionId?: true
+  subscriptionStatus?: true
+  currentPeriodEnd?: true
+  billingInterval?: true
+  cancelAtPeriodEnd?: true
   customPriceOverride?: true
   isDisabled?: true
   createdAt?: true
@@ -140,6 +175,13 @@ export type CondominiumCountAggregateInputType = {
   contactEmail?: true
   planId?: true
   isTrial?: true
+  trialEndsAt?: true
+  stripeCustomerId?: true
+  stripeSubscriptionId?: true
+  subscriptionStatus?: true
+  currentPeriodEnd?: true
+  billingInterval?: true
+  cancelAtPeriodEnd?: true
   customPriceOverride?: true
   isDisabled?: true
   createdAt?: true
@@ -244,6 +286,13 @@ export type CondominiumGroupByOutputType = {
   contactEmail: string | null
   planId: string | null
   isTrial: boolean
+  trialEndsAt: Date | null
+  stripeCustomerId: string | null
+  stripeSubscriptionId: string | null
+  subscriptionStatus: $Enums.SubscriptionStatus
+  currentPeriodEnd: Date | null
+  billingInterval: string | null
+  cancelAtPeriodEnd: boolean
   customPriceOverride: runtime.Decimal | null
   isDisabled: boolean
   createdAt: Date
@@ -284,6 +333,13 @@ export type CondominiumWhereInput = {
   contactEmail?: Prisma.StringNullableFilter<"Condominium"> | string | null
   planId?: Prisma.StringNullableFilter<"Condominium"> | string | null
   isTrial?: Prisma.BoolFilter<"Condominium"> | boolean
+  trialEndsAt?: Prisma.DateTimeNullableFilter<"Condominium"> | Date | string | null
+  stripeCustomerId?: Prisma.StringNullableFilter<"Condominium"> | string | null
+  stripeSubscriptionId?: Prisma.StringNullableFilter<"Condominium"> | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFilter<"Condominium"> | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.DateTimeNullableFilter<"Condominium"> | Date | string | null
+  billingInterval?: Prisma.StringNullableFilter<"Condominium"> | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFilter<"Condominium"> | boolean
   customPriceOverride?: Prisma.DecimalNullableFilter<"Condominium"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFilter<"Condominium"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
@@ -322,6 +378,13 @@ export type CondominiumOrderByWithRelationInput = {
   contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   planId?: Prisma.SortOrderInput | Prisma.SortOrder
   isTrial?: Prisma.SortOrder
+  trialEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  subscriptionStatus?: Prisma.SortOrder
+  currentPeriodEnd?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingInterval?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelAtPeriodEnd?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrderInput | Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -352,6 +415,8 @@ export type CondominiumOrderByWithRelationInput = {
 export type CondominiumWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   key?: string
+  stripeCustomerId?: string
+  stripeSubscriptionId?: string
   AND?: Prisma.CondominiumWhereInput | Prisma.CondominiumWhereInput[]
   OR?: Prisma.CondominiumWhereInput[]
   NOT?: Prisma.CondominiumWhereInput | Prisma.CondominiumWhereInput[]
@@ -363,6 +428,11 @@ export type CondominiumWhereUniqueInput = Prisma.AtLeast<{
   contactEmail?: Prisma.StringNullableFilter<"Condominium"> | string | null
   planId?: Prisma.StringNullableFilter<"Condominium"> | string | null
   isTrial?: Prisma.BoolFilter<"Condominium"> | boolean
+  trialEndsAt?: Prisma.DateTimeNullableFilter<"Condominium"> | Date | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFilter<"Condominium"> | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.DateTimeNullableFilter<"Condominium"> | Date | string | null
+  billingInterval?: Prisma.StringNullableFilter<"Condominium"> | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFilter<"Condominium"> | boolean
   customPriceOverride?: Prisma.DecimalNullableFilter<"Condominium"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFilter<"Condominium"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
@@ -388,7 +458,7 @@ export type CondominiumWhereUniqueInput = Prisma.AtLeast<{
   serviceProviders?: Prisma.ServiceProviderListRelationFilter
   tickets?: Prisma.TicketListRelationFilter
   plan?: Prisma.XOR<Prisma.SubscriptionPlanNullableScalarRelationFilter, Prisma.SubscriptionPlanWhereInput> | null
-}, "id" | "key">
+}, "id" | "key" | "stripeCustomerId" | "stripeSubscriptionId">
 
 export type CondominiumOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -401,6 +471,13 @@ export type CondominiumOrderByWithAggregationInput = {
   contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   planId?: Prisma.SortOrderInput | Prisma.SortOrder
   isTrial?: Prisma.SortOrder
+  trialEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  subscriptionStatus?: Prisma.SortOrder
+  currentPeriodEnd?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingInterval?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelAtPeriodEnd?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrderInput | Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -426,6 +503,13 @@ export type CondominiumScalarWhereWithAggregatesInput = {
   contactEmail?: Prisma.StringNullableWithAggregatesFilter<"Condominium"> | string | null
   planId?: Prisma.StringNullableWithAggregatesFilter<"Condominium"> | string | null
   isTrial?: Prisma.BoolWithAggregatesFilter<"Condominium"> | boolean
+  trialEndsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Condominium"> | Date | string | null
+  stripeCustomerId?: Prisma.StringNullableWithAggregatesFilter<"Condominium"> | string | null
+  stripeSubscriptionId?: Prisma.StringNullableWithAggregatesFilter<"Condominium"> | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusWithAggregatesFilter<"Condominium"> | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.DateTimeNullableWithAggregatesFilter<"Condominium"> | Date | string | null
+  billingInterval?: Prisma.StringNullableWithAggregatesFilter<"Condominium"> | string | null
+  cancelAtPeriodEnd?: Prisma.BoolWithAggregatesFilter<"Condominium"> | boolean
   customPriceOverride?: Prisma.DecimalNullableWithAggregatesFilter<"Condominium"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolWithAggregatesFilter<"Condominium"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Condominium"> | Date | string
@@ -442,6 +526,13 @@ export type CondominiumCreateInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -480,6 +571,13 @@ export type CondominiumUncheckedCreateInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -516,6 +614,13 @@ export type CondominiumUpdateInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -554,6 +659,13 @@ export type CondominiumUncheckedUpdateInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -591,6 +703,13 @@ export type CondominiumCreateManyInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -607,6 +726,13 @@ export type CondominiumUpdateManyMutationInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -624,6 +750,13 @@ export type CondominiumUncheckedUpdateManyInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -641,6 +774,13 @@ export type CondominiumCountOrderByAggregateInput = {
   contactEmail?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   isTrial?: Prisma.SortOrder
+  trialEndsAt?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrder
+  subscriptionStatus?: Prisma.SortOrder
+  currentPeriodEnd?: Prisma.SortOrder
+  billingInterval?: Prisma.SortOrder
+  cancelAtPeriodEnd?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -662,6 +802,13 @@ export type CondominiumMaxOrderByAggregateInput = {
   contactEmail?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   isTrial?: Prisma.SortOrder
+  trialEndsAt?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrder
+  subscriptionStatus?: Prisma.SortOrder
+  currentPeriodEnd?: Prisma.SortOrder
+  billingInterval?: Prisma.SortOrder
+  cancelAtPeriodEnd?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -679,6 +826,13 @@ export type CondominiumMinOrderByAggregateInput = {
   contactEmail?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   isTrial?: Prisma.SortOrder
+  trialEndsAt?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrder
+  subscriptionStatus?: Prisma.SortOrder
+  currentPeriodEnd?: Prisma.SortOrder
+  billingInterval?: Prisma.SortOrder
+  cancelAtPeriodEnd?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -719,6 +873,14 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type EnumSubscriptionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.SubscriptionStatus
 }
 
 export type NullableDecimalFieldUpdateOperationsInput = {
@@ -1067,6 +1229,13 @@ export type CondominiumCreateWithoutPlanInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1103,6 +1272,13 @@ export type CondominiumUncheckedCreateWithoutPlanInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1169,6 +1345,13 @@ export type CondominiumScalarWhereInput = {
   contactEmail?: Prisma.StringNullableFilter<"Condominium"> | string | null
   planId?: Prisma.StringNullableFilter<"Condominium"> | string | null
   isTrial?: Prisma.BoolFilter<"Condominium"> | boolean
+  trialEndsAt?: Prisma.DateTimeNullableFilter<"Condominium"> | Date | string | null
+  stripeCustomerId?: Prisma.StringNullableFilter<"Condominium"> | string | null
+  stripeSubscriptionId?: Prisma.StringNullableFilter<"Condominium"> | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFilter<"Condominium"> | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.DateTimeNullableFilter<"Condominium"> | Date | string | null
+  billingInterval?: Prisma.StringNullableFilter<"Condominium"> | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFilter<"Condominium"> | boolean
   customPriceOverride?: Prisma.DecimalNullableFilter<"Condominium"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFilter<"Condominium"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
@@ -1185,6 +1368,13 @@ export type CondominiumCreateWithoutAdminsInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1222,6 +1412,13 @@ export type CondominiumUncheckedCreateWithoutAdminsInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1273,6 +1470,13 @@ export type CondominiumUpdateWithoutAdminsInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1310,6 +1514,13 @@ export type CondominiumUncheckedUpdateWithoutAdminsInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1345,6 +1556,13 @@ export type CondominiumCreateWithoutHousesInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1382,6 +1600,13 @@ export type CondominiumUncheckedCreateWithoutHousesInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1433,6 +1658,13 @@ export type CondominiumUpdateWithoutHousesInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1470,6 +1702,13 @@ export type CondominiumUncheckedUpdateWithoutHousesInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1505,6 +1744,13 @@ export type CondominiumCreateWithoutResidentProfilesInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1542,6 +1788,13 @@ export type CondominiumUncheckedCreateWithoutResidentProfilesInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1593,6 +1846,13 @@ export type CondominiumUpdateWithoutResidentProfilesInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1630,6 +1890,13 @@ export type CondominiumUncheckedUpdateWithoutResidentProfilesInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1665,6 +1932,13 @@ export type CondominiumCreateWithoutParcelsInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1702,6 +1976,13 @@ export type CondominiumUncheckedCreateWithoutParcelsInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1753,6 +2034,13 @@ export type CondominiumUpdateWithoutParcelsInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1790,6 +2078,13 @@ export type CondominiumUncheckedUpdateWithoutParcelsInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1825,6 +2120,13 @@ export type CondominiumCreateWithoutGeneralProviderAccessesInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1862,6 +2164,13 @@ export type CondominiumUncheckedCreateWithoutGeneralProviderAccessesInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -1913,6 +2222,13 @@ export type CondominiumUpdateWithoutGeneralProviderAccessesInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1950,6 +2266,13 @@ export type CondominiumUncheckedUpdateWithoutGeneralProviderAccessesInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1985,6 +2308,13 @@ export type CondominiumCreateWithoutMaintenanceChargesInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2022,6 +2352,13 @@ export type CondominiumUncheckedCreateWithoutMaintenanceChargesInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2073,6 +2410,13 @@ export type CondominiumUpdateWithoutMaintenanceChargesInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2110,6 +2454,13 @@ export type CondominiumUncheckedUpdateWithoutMaintenanceChargesInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2145,6 +2496,13 @@ export type CondominiumCreateWithoutBillingConfigInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2182,6 +2540,13 @@ export type CondominiumUncheckedCreateWithoutBillingConfigInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2233,6 +2598,13 @@ export type CondominiumUpdateWithoutBillingConfigInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2270,6 +2642,13 @@ export type CondominiumUncheckedUpdateWithoutBillingConfigInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2305,6 +2684,13 @@ export type CondominiumCreateWithoutExpensesInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2342,6 +2728,13 @@ export type CondominiumUncheckedCreateWithoutExpensesInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2393,6 +2786,13 @@ export type CondominiumUpdateWithoutExpensesInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2430,6 +2830,13 @@ export type CondominiumUncheckedUpdateWithoutExpensesInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2465,6 +2872,13 @@ export type CondominiumCreateWithoutExtraIncomesInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2502,6 +2916,13 @@ export type CondominiumUncheckedCreateWithoutExtraIncomesInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2553,6 +2974,13 @@ export type CondominiumUpdateWithoutExtraIncomesInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2590,6 +3018,13 @@ export type CondominiumUncheckedUpdateWithoutExtraIncomesInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2625,6 +3060,13 @@ export type CondominiumCreateWithoutTransparencyConfigInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2662,6 +3104,13 @@ export type CondominiumUncheckedCreateWithoutTransparencyConfigInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2713,6 +3162,13 @@ export type CondominiumUpdateWithoutTransparencyConfigInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2750,6 +3206,13 @@ export type CondominiumUncheckedUpdateWithoutTransparencyConfigInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2785,6 +3248,13 @@ export type CondominiumCreateWithoutExtraordinaryFeesInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2822,6 +3292,13 @@ export type CondominiumUncheckedCreateWithoutExtraordinaryFeesInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2873,6 +3350,13 @@ export type CondominiumUpdateWithoutExtraordinaryFeesInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2910,6 +3394,13 @@ export type CondominiumUncheckedUpdateWithoutExtraordinaryFeesInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2945,6 +3436,13 @@ export type CondominiumCreateWithoutStandContactsInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -2982,6 +3480,13 @@ export type CondominiumUncheckedCreateWithoutStandContactsInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3033,6 +3538,13 @@ export type CondominiumUpdateWithoutStandContactsInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3070,6 +3582,13 @@ export type CondominiumUncheckedUpdateWithoutStandContactsInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3105,6 +3624,13 @@ export type CondominiumCreateWithoutAnnouncementsInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3142,6 +3668,13 @@ export type CondominiumUncheckedCreateWithoutAnnouncementsInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3193,6 +3726,13 @@ export type CondominiumUpdateWithoutAnnouncementsInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3230,6 +3770,13 @@ export type CondominiumUncheckedUpdateWithoutAnnouncementsInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3265,6 +3812,13 @@ export type CondominiumCreateWithoutSurveysInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3302,6 +3856,13 @@ export type CondominiumUncheckedCreateWithoutSurveysInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3353,6 +3914,13 @@ export type CondominiumUpdateWithoutSurveysInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3390,6 +3958,13 @@ export type CondominiumUncheckedUpdateWithoutSurveysInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3425,6 +4000,13 @@ export type CondominiumCreateWithoutOfficialDocumentsInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3462,6 +4044,13 @@ export type CondominiumUncheckedCreateWithoutOfficialDocumentsInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3513,6 +4102,13 @@ export type CondominiumUpdateWithoutOfficialDocumentsInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3550,6 +4146,13 @@ export type CondominiumUncheckedUpdateWithoutOfficialDocumentsInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3585,6 +4188,13 @@ export type CondominiumCreateWithoutAmenitiesInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3622,6 +4232,13 @@ export type CondominiumUncheckedCreateWithoutAmenitiesInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3673,6 +4290,13 @@ export type CondominiumUpdateWithoutAmenitiesInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3710,6 +4334,13 @@ export type CondominiumUncheckedUpdateWithoutAmenitiesInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3745,6 +4376,13 @@ export type CondominiumCreateWithoutAmenityBlockPeriodsInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3782,6 +4420,13 @@ export type CondominiumUncheckedCreateWithoutAmenityBlockPeriodsInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3833,6 +4478,13 @@ export type CondominiumUpdateWithoutAmenityBlockPeriodsInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3870,6 +4522,13 @@ export type CondominiumUncheckedUpdateWithoutAmenityBlockPeriodsInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3905,6 +4564,13 @@ export type CondominiumCreateWithoutAmenityReservationsInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3942,6 +4608,13 @@ export type CondominiumUncheckedCreateWithoutAmenityReservationsInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -3993,6 +4666,13 @@ export type CondominiumUpdateWithoutAmenityReservationsInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4030,6 +4710,13 @@ export type CondominiumUncheckedUpdateWithoutAmenityReservationsInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4065,6 +4752,13 @@ export type CondominiumCreateWithoutServiceProvidersInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -4102,6 +4796,13 @@ export type CondominiumUncheckedCreateWithoutServiceProvidersInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -4153,6 +4854,13 @@ export type CondominiumUpdateWithoutServiceProvidersInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4190,6 +4898,13 @@ export type CondominiumUncheckedUpdateWithoutServiceProvidersInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4225,6 +4940,13 @@ export type CondominiumCreateWithoutTicketsInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -4262,6 +4984,13 @@ export type CondominiumUncheckedCreateWithoutTicketsInput = {
   contactEmail?: string | null
   planId?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -4313,6 +5042,13 @@ export type CondominiumUpdateWithoutTicketsInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4350,6 +5086,13 @@ export type CondominiumUncheckedUpdateWithoutTicketsInput = {
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4385,6 +5128,13 @@ export type CondominiumCreateManyPlanInput = {
   contactPhone?: string | null
   contactEmail?: string | null
   isTrial?: boolean
+  trialEndsAt?: Date | string | null
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  currentPeriodEnd?: Date | string | null
+  billingInterval?: string | null
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
   createdAt?: Date | string
@@ -4401,6 +5151,13 @@ export type CondominiumUpdateWithoutPlanInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4437,6 +5194,13 @@ export type CondominiumUncheckedUpdateWithoutPlanInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4473,6 +5237,13 @@ export type CondominiumUncheckedUpdateManyWithoutPlanInput = {
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelAtPeriodEnd?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4674,6 +5445,13 @@ export type CondominiumSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   contactEmail?: boolean
   planId?: boolean
   isTrial?: boolean
+  trialEndsAt?: boolean
+  stripeCustomerId?: boolean
+  stripeSubscriptionId?: boolean
+  subscriptionStatus?: boolean
+  currentPeriodEnd?: boolean
+  billingInterval?: boolean
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: boolean
   isDisabled?: boolean
   createdAt?: boolean
@@ -4713,6 +5491,13 @@ export type CondominiumSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   contactEmail?: boolean
   planId?: boolean
   isTrial?: boolean
+  trialEndsAt?: boolean
+  stripeCustomerId?: boolean
+  stripeSubscriptionId?: boolean
+  subscriptionStatus?: boolean
+  currentPeriodEnd?: boolean
+  billingInterval?: boolean
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: boolean
   isDisabled?: boolean
   createdAt?: boolean
@@ -4731,6 +5516,13 @@ export type CondominiumSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   contactEmail?: boolean
   planId?: boolean
   isTrial?: boolean
+  trialEndsAt?: boolean
+  stripeCustomerId?: boolean
+  stripeSubscriptionId?: boolean
+  subscriptionStatus?: boolean
+  currentPeriodEnd?: boolean
+  billingInterval?: boolean
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: boolean
   isDisabled?: boolean
   createdAt?: boolean
@@ -4749,13 +5541,20 @@ export type CondominiumSelectScalar = {
   contactEmail?: boolean
   planId?: boolean
   isTrial?: boolean
+  trialEndsAt?: boolean
+  stripeCustomerId?: boolean
+  stripeSubscriptionId?: boolean
+  subscriptionStatus?: boolean
+  currentPeriodEnd?: boolean
+  billingInterval?: boolean
+  cancelAtPeriodEnd?: boolean
   customPriceOverride?: boolean
   isDisabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CondominiumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "key" | "name" | "description" | "googleMapsUrl" | "address" | "contactPhone" | "contactEmail" | "planId" | "isTrial" | "customPriceOverride" | "isDisabled" | "createdAt" | "updatedAt", ExtArgs["result"]["condominium"]>
+export type CondominiumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "key" | "name" | "description" | "googleMapsUrl" | "address" | "contactPhone" | "contactEmail" | "planId" | "isTrial" | "trialEndsAt" | "stripeCustomerId" | "stripeSubscriptionId" | "subscriptionStatus" | "currentPeriodEnd" | "billingInterval" | "cancelAtPeriodEnd" | "customPriceOverride" | "isDisabled" | "createdAt" | "updatedAt", ExtArgs["result"]["condominium"]>
 export type CondominiumInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   houses?: boolean | Prisma.Condominium$housesArgs<ExtArgs>
   admins?: boolean | Prisma.Condominium$adminsArgs<ExtArgs>
@@ -4823,6 +5622,13 @@ export type $CondominiumPayload<ExtArgs extends runtime.Types.Extensions.Interna
     contactEmail: string | null
     planId: string | null
     isTrial: boolean
+    trialEndsAt: Date | null
+    stripeCustomerId: string | null
+    stripeSubscriptionId: string | null
+    subscriptionStatus: $Enums.SubscriptionStatus
+    currentPeriodEnd: Date | null
+    billingInterval: string | null
+    cancelAtPeriodEnd: boolean
     customPriceOverride: runtime.Decimal | null
     isDisabled: boolean
     createdAt: Date
@@ -5281,6 +6087,13 @@ export interface CondominiumFieldRefs {
   readonly contactEmail: Prisma.FieldRef<"Condominium", 'String'>
   readonly planId: Prisma.FieldRef<"Condominium", 'String'>
   readonly isTrial: Prisma.FieldRef<"Condominium", 'Boolean'>
+  readonly trialEndsAt: Prisma.FieldRef<"Condominium", 'DateTime'>
+  readonly stripeCustomerId: Prisma.FieldRef<"Condominium", 'String'>
+  readonly stripeSubscriptionId: Prisma.FieldRef<"Condominium", 'String'>
+  readonly subscriptionStatus: Prisma.FieldRef<"Condominium", 'SubscriptionStatus'>
+  readonly currentPeriodEnd: Prisma.FieldRef<"Condominium", 'DateTime'>
+  readonly billingInterval: Prisma.FieldRef<"Condominium", 'String'>
+  readonly cancelAtPeriodEnd: Prisma.FieldRef<"Condominium", 'Boolean'>
   readonly customPriceOverride: Prisma.FieldRef<"Condominium", 'Decimal'>
   readonly isDisabled: Prisma.FieldRef<"Condominium", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Condominium", 'DateTime'>

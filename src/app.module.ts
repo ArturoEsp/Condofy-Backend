@@ -29,6 +29,7 @@ import { OfficialDocumentsModule } from './app/official-documents/official-docum
 import { AmenitiesModule } from './app/amenities/amenities.module';
 import { ServiceProvidersModule } from './app/service-providers/service-providers.module';
 import { TicketsModule } from './app/tickets/tickets.module';
+import { SubscriptionsModule } from './app/subscriptions/subscriptions.module';
 
 @Module({
   imports: [
@@ -65,6 +66,7 @@ import { TicketsModule } from './app/tickets/tickets.module';
     AmenitiesModule,
     ServiceProvidersModule,
     TicketsModule,
+    SubscriptionsModule,
   ],
   controllers: [],
   providers: [

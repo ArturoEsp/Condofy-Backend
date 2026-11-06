@@ -15,7 +15,7 @@ process.env.TZ = 'America/Mexico_City';
 const DEFAULT_PORT = 3000;
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { rawBody: true });
   const configService = app.get(ConfigService);
 
   app.enableShutdownHooks();

@@ -337,6 +337,18 @@ export const TicketScope = {
 export type TicketScope = (typeof TicketScope)[keyof typeof TicketScope]
 
 
+export const SubscriptionStatus = {
+  TRIALING: 'TRIALING',
+  ACTIVE: 'ACTIVE',
+  PAST_DUE: 'PAST_DUE',
+  CANCELED: 'CANCELED',
+  EXPIRED: 'EXPIRED',
+  MANUAL_PAYMENT: 'MANUAL_PAYMENT'
+} as const
+
+export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]
+
+
 export const SurveyStatus = {
   DRAFT: 'DRAFT',
   ACTIVE: 'ACTIVE',

@@ -247,6 +247,15 @@ enum TicketScope {
   PRIVATE_HOUSE
 }
 
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  EXPIRED
+  MANUAL_PAYMENT
+}
+
 model Condominium {
   id                      String                         @id @default(uuid())
   key                     String                         @unique
@@ -278,13 +287,21 @@ model Condominium {
   tickets                 Ticket[]
   planId                  String?
   plan                    SubscriptionPlan?              @relation(fields: [planId], references: [id], onDelete: SetNull)
-  isTrial                 Boolean                        @default(false)
+  isTrial                 Boolean                        @default(true)
+  trialEndsAt             DateTime?
+  stripeCustomerId        String?                        @unique
+  stripeSubscriptionId    String?                        @unique
+  subscriptionStatus      SubscriptionStatus             @default(TRIALING)
+  currentPeriodEnd        DateTime?
+  billingInterval         String?                        @default("month")
+  cancelAtPeriodEnd       Boolean                        @default(false)
   customPriceOverride     Decimal?                       @db.Decimal(10, 2)
   isDisabled              Boolean                        @default(false)
   createdAt               DateTime                       @default(now())
   updatedAt               DateTime                       @updatedAt
 
   @@index([planId])
+  @@index([subscriptionStatus])
 }
 
 model SubscriptionPlan {
