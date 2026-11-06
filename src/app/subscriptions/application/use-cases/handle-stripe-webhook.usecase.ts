@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import Stripe from 'stripe';
+import type Stripe from 'stripe';
 import { PROVIDES_NAMES } from '@/common/enums/provides-names.enums';
 import { SubscriptionsRepositoryInterface } from '../../domain/repositories/subscriptions.repository.interface';
 import { StripeService } from '../../infrastructure/services/stripe.service';

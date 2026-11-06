@@ -5,7 +5,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import Stripe from 'stripe';
+import Stripe = require('stripe');
 
 export interface CreateCheckoutParams {
   customerId: string;
@@ -32,9 +32,7 @@ export class StripeService {
       process.env.STRIPE_SECRET_KEY;
 
     if (secretKey) {
-      const StripeConstructor =
-        (Stripe as unknown as { default?: typeof Stripe }).default || Stripe;
-      this.stripe = new StripeConstructor(secretKey);
+      this.stripe = new Stripe(secretKey);
       this.logger.log('Stripe SDK inicializado correctamente.');
     } else {
       this.logger.warn('STRIPE_SECRET_KEY no está configurada.');
@@ -51,7 +49,9 @@ export class StripeService {
     metadata: Record<string, string>,
   ): Promise<string> {
     if (!this.stripe) {
-      throw new BadRequestException('Stripe no está configurado en el servidor.');
+      throw new BadRequestException(
+        'Stripe no está configurado en el servidor.',
+      );
     }
 
     const customer = await this.stripe.customers.create({
@@ -65,7 +65,9 @@ export class StripeService {
 
   async createCheckoutSession(params: CreateCheckoutParams): Promise<string> {
     if (!this.stripe) {
-      throw new BadRequestException('Stripe no está configurado en el servidor.');
+      throw new BadRequestException(
+        'Stripe no está configurado en el servidor.',
+      );
     }
 
     const isAnnual = params.interval === 'year';
@@ -140,7 +142,9 @@ export class StripeService {
     returnUrl: string,
   ): Promise<string> {
     if (!this.stripe) {
-      throw new BadRequestException('Stripe no está configurado en el servidor.');
+      throw new BadRequestException(
+        'Stripe no está configurado en el servidor.',
+      );
     }
 
     const portal = await this.stripe.billingPortal.sessions.create({
@@ -153,7 +157,9 @@ export class StripeService {
 
   verifyWebhookSignature(rawBody: Buffer, signature: string): Stripe.Event {
     if (!this.stripe) {
-      throw new BadRequestException('Stripe no está configurado en el servidor.');
+      throw new BadRequestException(
+        'Stripe no está configurado en el servidor.',
+      );
     }
 
     const webhookSecret =
