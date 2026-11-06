@@ -1,3 +1,5 @@
+import { SubscriptionStatus } from '@/core/infrastructure/persistence/prisma/generated/enums';
+
 export class SuperadminUpdateCondominiumCommand {
   id: string;
   name?: string;
@@ -10,4 +12,5 @@ export class SuperadminUpdateCondominiumCommand {
   isTrial?: boolean;
   customPriceOverride?: number | null;
   isDisabled?: boolean;
+  subscriptionStatus?: SubscriptionStatus;
 }

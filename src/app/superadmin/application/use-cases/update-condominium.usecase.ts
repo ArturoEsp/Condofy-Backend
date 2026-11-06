@@ -40,6 +40,13 @@ export class SuperadminUpdateCondominiumUseCase {
           customPriceOverride: data.customPriceOverride,
         }),
         ...(data.isDisabled !== undefined && { isDisabled: data.isDisabled }),
+        ...(data.subscriptionStatus !== undefined && {
+          subscriptionStatus: data.subscriptionStatus,
+          // Si se marca como pago manual o activo, desmarcar trial automáticamente
+          ...(data.subscriptionStatus === 'MANUAL_PAYMENT' || data.subscriptionStatus === 'ACTIVE'
+            ? { isTrial: false }
+            : {}),
+        }),
       },
     });
 

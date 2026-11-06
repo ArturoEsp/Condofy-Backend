@@ -24,6 +24,7 @@ import { SuperadminUpdateCondominiumUseCase } from '../../application/use-cases/
 import { SuperadminCreateCondominiumRequest } from '../dtos/requests/create-condominium.request';
 import { SuperadminUpdateCondominiumRequest } from '../dtos/requests/update-condominium.request';
 import { SuperadminCreateAdminRequest } from '../dtos/requests/create-admin.request';
+import { SubscriptionStatus } from '@/core/infrastructure/persistence/prisma/generated/enums';
 
 @ApiTags('Superadmin')
 @ApiBearerAuth()
@@ -71,6 +72,7 @@ export class SuperadminController {
     return await this.updateCondominiumUseCase.execute({
       id,
       ...dto,
+      subscriptionStatus: dto.subscriptionStatus as SubscriptionStatus | undefined,
     });
   }
 

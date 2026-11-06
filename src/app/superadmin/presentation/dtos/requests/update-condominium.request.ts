@@ -59,5 +59,12 @@ export class SuperadminUpdateCondominiumRequest {
   @IsBoolean()
   @IsOptional()
   isDisabled?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Estado de la suscripción (TRIALING, ACTIVE, MANUAL_PAYMENT, PAST_DUE, EXPIRED, CANCELED)',
+  })
+  @IsString()
+  @IsOptional()
+  subscriptionStatus?: string;
 }
 

@@ -32,7 +32,9 @@ export class StripeService {
       process.env.STRIPE_SECRET_KEY;
 
     if (secretKey) {
-      this.stripe = new Stripe(secretKey);
+      const StripeConstructor =
+        (Stripe as unknown as { default?: typeof Stripe }).default || Stripe;
+      this.stripe = new StripeConstructor(secretKey);
       this.logger.log('Stripe SDK inicializado correctamente.');
     } else {
       this.logger.warn('STRIPE_SECRET_KEY no está configurada.');
