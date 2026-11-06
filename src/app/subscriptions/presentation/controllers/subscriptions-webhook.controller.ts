@@ -13,12 +13,14 @@ import { SkipThrottle } from '@nestjs/throttler';
 import type { Request } from 'express';
 
 import { Public } from '@/common/decorators/public.decorator';
-import { SubscriptionsService } from './subscriptions.service';
+import { HandleStripeWebhookUseCase } from '../../application/use-cases/handle-stripe-webhook.usecase';
 
 @ApiTags('Subscriptions Webhook')
 @Controller('subscriptions/webhook')
 export class SubscriptionsWebhookController {
-  constructor(private readonly subscriptionsService: SubscriptionsService) {}
+  constructor(
+    private readonly handleStripeWebhookUseCase: HandleStripeWebhookUseCase,
+  ) {}
 
   @Post()
   @Public()
@@ -31,7 +33,7 @@ export class SubscriptionsWebhookController {
   async handleStripeWebhook(
     @Headers('stripe-signature') signature: string,
     @Req() req: RawBodyRequest<Request>,
-  ) {
+  ): Promise<{ received: boolean }> {
     if (!signature) {
       throw new BadRequestException('Falta la cabecera stripe-signature');
     }
@@ -43,6 +45,6 @@ export class SubscriptionsWebhookController {
       );
     }
 
-    return await this.subscriptionsService.handleWebhook(signature, rawBody);
+    return await this.handleStripeWebhookUseCase.execute(signature, rawBody);
   }
 }

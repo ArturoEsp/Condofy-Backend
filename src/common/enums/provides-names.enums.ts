@@ -26,4 +26,6 @@ export const PROVIDES_NAMES = {
   AmenityReservationsRepository: 'AmenityReservationsRepository',
   ServiceProvidersRepository: 'ServiceProvidersRepository',
   TicketsRepository: 'TicketsRepository',
+  SubscriptionsRepository: 'SubscriptionsRepository',
+  StripeService: 'StripeService',
 } as const;

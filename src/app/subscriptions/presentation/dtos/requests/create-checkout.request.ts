@@ -6,7 +6,7 @@ export enum BillingIntervalEnum {
   YEAR = 'year',
 }
 
-export class CreateCheckoutSessionDto {
+export class CreateCheckoutSessionRequest {
   @ApiPropertyOptional({
     description: 'Intervalo de facturación: mensual o anual (con 2 meses gratis)',
     enum: BillingIntervalEnum,
