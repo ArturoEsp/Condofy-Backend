@@ -12,6 +12,7 @@ export interface CreateGeneralProviderAccessProps {
   vehiclePlate?: string;
   companyPhone?: string;
   notes?: string;
+  inePhotoKey?: string;
   entryGuardId: string;
 }
 

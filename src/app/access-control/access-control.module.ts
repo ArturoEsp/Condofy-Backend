@@ -43,12 +43,16 @@ import { StandGetGeneralProvidersHistoryUseCase } from './application/use-cases/
 import { ResidentGetActiveGeneralProvidersUseCase } from './application/use-cases/resident-get-active-general-providers.usecase';
 import { GeneralProvidersPrismaRepository } from './infrastructure/repositories/general-providers.prisma.repository';
 import { StandContactsPrismaRepository } from './infrastructure/repositories/stand-contacts.prisma.repository';
+import { SecurityConfigPrismaRepository } from './infrastructure/repositories/security-config.prisma.repository';
+import { AccessIdentificationStorageHelper } from './infrastructure/services/access-identification-storage.helper';
 
 import { CreateStandContactUseCase } from './application/use-cases/create-stand-contact.usecase';
 import { ListStandContactsUseCase } from './application/use-cases/list-stand-contacts.usecase';
 import { UpdateStandContactUseCase } from './application/use-cases/update-stand-contact.usecase';
 import { DeleteStandContactUseCase } from './application/use-cases/delete-stand-contact.usecase';
 import { GetSecurityReportUseCase } from './application/use-cases/get-security-report.usecase';
+import { GetSecurityConfigUseCase } from './application/use-cases/get-security-config.usecase';
+import { UpdateSecurityConfigUseCase } from './application/use-cases/update-security-config.usecase';
 
 import { ResidentAccessControlController } from './presentation/controllers/resident-access-control.controller';
 import { ResidentVisitorsController } from './presentation/controllers/resident-visitors.controller';
@@ -60,8 +64,8 @@ import { AdminSecurityReportsController } from './presentation/controllers/admin
 import { StandGeneralProvidersController } from './presentation/controllers/stand-general-providers.controller';
 import { ResidentGeneralProvidersController } from './presentation/controllers/resident-general-providers.controller';
 import { StandContactsController } from './presentation/controllers/stand-contacts.controller';
+import { SecurityConfigController } from './presentation/controllers/security-config.controller';
 import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.service';
-
 
 @Module({
   imports: [CoreModule, ResidentsModule, UsersModule, NotificationsModule],
@@ -89,6 +93,14 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     {
       provide: PROVIDES_NAMES.StandContactsRepository,
       useClass: StandContactsPrismaRepository,
+    },
+    {
+      provide: PROVIDES_NAMES.SecurityConfigRepository,
+      useClass: SecurityConfigPrismaRepository,
+    },
+    {
+      provide: PROVIDES_NAMES.AccessIdentificationStorageService,
+      useClass: AccessIdentificationStorageHelper,
     },
     {
       provide: CreateAccessAuthorizationUseCase,
@@ -183,18 +195,24 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
       inject: [
         PROVIDES_NAMES.AccessAuthorizationsRepository,
         PROVIDES_NAMES.AccessLogsRepository,
+        PROVIDES_NAMES.SecurityConfigRepository,
+        PROVIDES_NAMES.AccessIdentificationStorageService,
         PROVIDES_NAMES.ResidentsRepository,
         WebPushService,
       ],
       useFactory: (
         accessAuthorizationsRepo,
         accessLogsRepo,
+        securityConfigRepo,
+        accessIdStorageService,
         residentsRepo,
         webPushService,
       ) => {
         return new StandRegisterAccessLogUseCase(
           accessAuthorizationsRepo,
           accessLogsRepo,
+          securityConfigRepo,
+          accessIdStorageService,
           residentsRepo,
           webPushService,
         );
@@ -202,9 +220,15 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     },
     {
       provide: StandGetAccessLogsUseCase,
-      inject: [PROVIDES_NAMES.AccessLogsRepository],
-      useFactory: (accessLogsRepo) => {
-        return new StandGetAccessLogsUseCase(accessLogsRepo);
+      inject: [
+        PROVIDES_NAMES.AccessLogsRepository,
+        PROVIDES_NAMES.AccessIdentificationStorageService,
+      ],
+      useFactory: (accessLogsRepo, accessIdStorageService) => {
+        return new StandGetAccessLogsUseCase(
+          accessLogsRepo,
+          accessIdStorageService,
+        );
       },
     },
     {
@@ -341,9 +365,15 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     },
     {
       provide: StandGetActiveEntriesUseCase,
-      inject: [PROVIDES_NAMES.AccessLogsRepository],
-      useFactory: (accessLogsRepo) => {
-        return new StandGetActiveEntriesUseCase(accessLogsRepo);
+      inject: [
+        PROVIDES_NAMES.AccessLogsRepository,
+        PROVIDES_NAMES.AccessIdentificationStorageService,
+      ],
+      useFactory: (accessLogsRepo, accessIdStorageService) => {
+        return new StandGetActiveEntriesUseCase(
+          accessLogsRepo,
+          accessIdStorageService,
+        );
       },
     },
     {
@@ -363,12 +393,22 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
       provide: StandRegisterGeneralProviderEntryUseCase,
       inject: [
         PROVIDES_NAMES.GeneralProvidersRepository,
+        PROVIDES_NAMES.SecurityConfigRepository,
+        PROVIDES_NAMES.AccessIdentificationStorageService,
         PrismaService,
         WebPushService,
       ],
-      useFactory: (repo, prisma, webPush) => {
+      useFactory: (
+        repo,
+        securityConfigRepo,
+        accessIdStorageService,
+        prisma,
+        webPush,
+      ) => {
         return new StandRegisterGeneralProviderEntryUseCase(
           repo,
+          securityConfigRepo,
+          accessIdStorageService,
           prisma,
           webPush,
         );
@@ -378,12 +418,14 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
       provide: StandRegisterGeneralProviderExitUseCase,
       inject: [
         PROVIDES_NAMES.GeneralProvidersRepository,
+        PROVIDES_NAMES.AccessIdentificationStorageService,
         PrismaService,
         WebPushService,
       ],
-      useFactory: (repo, prisma, webPush) => {
+      useFactory: (repo, accessIdStorageService, prisma, webPush) => {
         return new StandRegisterGeneralProviderExitUseCase(
           repo,
+          accessIdStorageService,
           prisma,
           webPush,
         );
@@ -391,16 +433,28 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     },
     {
       provide: StandGetActiveGeneralProvidersUseCase,
-      inject: [PROVIDES_NAMES.GeneralProvidersRepository],
-      useFactory: (repo) => {
-        return new StandGetActiveGeneralProvidersUseCase(repo);
+      inject: [
+        PROVIDES_NAMES.GeneralProvidersRepository,
+        PROVIDES_NAMES.AccessIdentificationStorageService,
+      ],
+      useFactory: (repo, accessIdStorageService) => {
+        return new StandGetActiveGeneralProvidersUseCase(
+          repo,
+          accessIdStorageService,
+        );
       },
     },
     {
       provide: StandGetGeneralProvidersHistoryUseCase,
-      inject: [PROVIDES_NAMES.GeneralProvidersRepository],
-      useFactory: (repo) => {
-        return new StandGetGeneralProvidersHistoryUseCase(repo);
+      inject: [
+        PROVIDES_NAMES.GeneralProvidersRepository,
+        PROVIDES_NAMES.AccessIdentificationStorageService,
+      ],
+      useFactory: (repo, accessIdStorageService) => {
+        return new StandGetGeneralProvidersHistoryUseCase(
+          repo,
+          accessIdStorageService,
+        );
       },
     },
     {
@@ -430,6 +484,16 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
       inject: [PROVIDES_NAMES.StandContactsRepository],
       useFactory: (repo) => new DeleteStandContactUseCase(repo),
     },
+    {
+      provide: GetSecurityConfigUseCase,
+      inject: [PROVIDES_NAMES.SecurityConfigRepository],
+      useFactory: (repo) => new GetSecurityConfigUseCase(repo),
+    },
+    {
+      provide: UpdateSecurityConfigUseCase,
+      inject: [PROVIDES_NAMES.SecurityConfigRepository],
+      useFactory: (repo) => new UpdateSecurityConfigUseCase(repo),
+    },
     GetSecurityReportUseCase,
   ],
   controllers: [
@@ -443,6 +507,7 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     StandGeneralProvidersController,
     ResidentGeneralProvidersController,
     StandContactsController,
+    SecurityConfigController,
   ],
   exports: [
     PROVIDES_NAMES.AccessAuthorizationsRepository,
@@ -451,6 +516,8 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     PROVIDES_NAMES.ParcelDeliveryRepository,
     PROVIDES_NAMES.GeneralProvidersRepository,
     PROVIDES_NAMES.StandContactsRepository,
+    PROVIDES_NAMES.SecurityConfigRepository,
+    PROVIDES_NAMES.AccessIdentificationStorageService,
     CreateAccessAuthorizationUseCase,
     ListHouseAccessAuthorizationsUseCase,
     UpdateAccessAuthorizationUseCase,

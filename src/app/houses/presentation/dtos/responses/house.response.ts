@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Expose, Type } from 'class-transformer';
 
 import { ResidentResponse } from '@/app/residents/presentation/dtos/responses/resident.response';
@@ -20,6 +20,10 @@ export class HouseResponse {
   @ApiProperty()
   @Expose()
   tower: string | null;
+
+  @ApiPropertyOptional({ nullable: true, example: 5 })
+  @Expose()
+  maxUsersPerHouse?: number | null;
 
   @ApiProperty()
   @Expose()

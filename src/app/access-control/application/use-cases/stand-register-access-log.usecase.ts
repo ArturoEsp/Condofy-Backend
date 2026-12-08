@@ -1,8 +1,11 @@
-import { Logger } from '@nestjs/common';
+import { BadRequestException, Logger } from '@nestjs/common';
 import AccessAuthorizationsRepository from '../../domain/repositories/access-authorizations.repository';
 import AccessLogsRepository, {
   AccessLogItemEntity,
 } from '../../domain/repositories/access-logs.repository';
+import { InePhotoPolicy } from '../../domain/entities/security-config.entity';
+import { SecurityConfigRepository } from '../../domain/repositories/security-config.repository';
+import { AccessIdentificationStorageService } from '../../domain/services/access-identification-storage.service';
 import ResidentsRepository from '@/app/residents/domain/repositories/residents.repository';
 import { WebPushService } from '@/app/notifications/infrastructure/services/web-push.service';
 import { AccessAuthorizationNotFoundException } from '../exceptions/access-authorization-not-found.exception';
@@ -17,6 +20,7 @@ export interface StandRegisterAccessLogCommand {
   accessAuthorizationId: string;
   entryType: EntryType;
   observations?: string;
+  inePhotoKey?: string;
   userAcceptId: string;
 }
 
@@ -26,6 +30,8 @@ export class StandRegisterAccessLogUseCase {
   constructor(
     private readonly accessAuthorizationsRepository: AccessAuthorizationsRepository,
     private readonly accessLogsRepository: AccessLogsRepository,
+    private readonly securityConfigRepository: SecurityConfigRepository,
+    private readonly accessIdStorageService: AccessIdentificationStorageService,
     private readonly residentsRepository: ResidentsRepository,
     private readonly webPushService: WebPushService,
   ) {}
@@ -70,12 +76,43 @@ export class StandRegisterAccessLogUseCase {
       );
     }
 
+    let validatedInePhotoKey: string | undefined;
+    if (command.entryType === EntryType.ENTRY) {
+      const securityConfig =
+        await this.securityConfigRepository.findByCondominiumId(
+          command.condominiumId,
+        );
+      const inePolicy =
+        securityConfig?.visitorsInePolicy ?? InePhotoPolicy.DISABLED;
+
+      validatedInePhotoKey =
+        inePolicy === InePhotoPolicy.DISABLED
+          ? undefined
+          : this.accessIdStorageService.validateInePhotoKey(
+              command.condominiumId,
+              command.inePhotoKey,
+            );
+
+      if (inePolicy === InePhotoPolicy.REQUIRED && !validatedInePhotoKey) {
+        throw new BadRequestException(
+          'La fotografía de la identificación oficial (INE) es obligatoria para autorizar el ingreso.',
+        );
+      }
+    }
+
     const log = await this.accessLogsRepository.create({
       accessAuthorizationId: command.accessAuthorizationId,
       entryType: command.entryType,
       observations: command.observations,
+      inePhotoKey: validatedInePhotoKey,
       userAcceptId: command.userAcceptId,
     });
+
+    if (log.inePhotoKey) {
+      log.inePhotoUrl = await this.accessIdStorageService.resolvePresignedUrl(
+        log.inePhotoKey,
+      );
+    }
 
     // Enviar notificación Push a los residentes si es un ingreso (ENTRY)
     if (command.entryType === EntryType.ENTRY) {

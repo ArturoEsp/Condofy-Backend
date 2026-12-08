@@ -15,6 +15,26 @@ import {
   Prisma,
 } from '@/core/infrastructure/persistence/prisma/generated/client';
 
+type AccessLogWithRelations = Prisma.AccessLogGetPayload<{
+  include: {
+    userAccept: {
+      select: {
+        id: true;
+        email: true;
+      };
+    };
+    authorization: {
+      include: {
+        visitor: {
+          include: {
+            house: true;
+          };
+        };
+      };
+    };
+  };
+}>;
+
 @Injectable()
 export class AccessLogsPrismaRepository implements AccessLogsRepository {
   constructor(private readonly prismaService: PrismaService) {}
@@ -27,6 +47,7 @@ export class AccessLogsPrismaRepository implements AccessLogsRepository {
           accessAuthorizationId: data.accessAuthorizationId,
           entryType: data.entryType,
           observations: data.observations ?? null,
+          inePhotoKey: data.inePhotoKey ?? null,
           userAcceptId: data.userAcceptId,
         },
         include: {
@@ -304,6 +325,7 @@ export class AccessLogsPrismaRepository implements AccessLogsRepository {
           : undefined,
         entryDate: lastLog.date,
         entryObservations: lastLog.observations,
+        inePhotoKey: lastLog.inePhotoKey,
         entryLogId: lastLog.id,
       };
     });
@@ -370,7 +392,7 @@ export class AccessLogsPrismaRepository implements AccessLogsRepository {
     };
   }
 
-  private mapToEntity(log: any): AccessLogItemEntity {
+  private mapToEntity(log: AccessLogWithRelations): AccessLogItemEntity {
     const auth = log.authorization;
     const code = `ACC-${String(auth.index).padStart(4, '0')}`;
 
@@ -379,6 +401,7 @@ export class AccessLogsPrismaRepository implements AccessLogsRepository {
       accessAuthorizationId: log.accessAuthorizationId,
       entryType: log.entryType,
       observations: log.observations,
+      inePhotoKey: log.inePhotoKey,
       date: log.date,
       userAccept: {
         id: log.userAccept.id,

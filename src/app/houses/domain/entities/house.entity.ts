@@ -6,6 +6,7 @@ export class HouseEntity {
   houseNumber: string;
   tower: string;
   residents: ResidentHouse[];
+  maxUsersPerHouse?: number | null;
   createdAt: Date;
   updatedAt: Date;
 }

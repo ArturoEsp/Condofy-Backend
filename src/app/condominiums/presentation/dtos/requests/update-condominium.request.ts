@@ -1,5 +1,12 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import {
+  IsInt,
+  IsOptional,
+  IsString,
+  Max,
+  Min,
+  ValidateIf,
+} from 'class-validator';
 
 export class UpdateCondominiumRequest {
   @ApiPropertyOptional({ description: 'Nombre del condominio o residencial' })
@@ -35,4 +42,23 @@ export class UpdateCondominiumRequest {
   @IsString()
   @IsOptional()
   contactEmail?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'Máximo de usuarios registrados permitidos por casa (null para desactivar el límite)',
+    example: 5,
+    nullable: true,
+  })
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null)
+  @IsInt({
+    message: 'El máximo de usuarios por casa debe ser un número entero.',
+  })
+  @Min(1, {
+    message: 'El máximo de usuarios por casa debe ser al menos 1.',
+  })
+  @Max(100, {
+    message: 'El máximo de usuarios por casa no puede exceder 100.',
+  })
+  maxUsersPerHouse?: number | null;
 }

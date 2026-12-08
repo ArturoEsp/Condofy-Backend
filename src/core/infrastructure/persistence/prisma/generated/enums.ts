@@ -237,6 +237,15 @@ export const GeneralProviderStatus = {
 export type GeneralProviderStatus = (typeof GeneralProviderStatus)[keyof typeof GeneralProviderStatus]
 
 
+export const InePhotoPolicy = {
+  DISABLED: 'DISABLED',
+  OPTIONAL: 'OPTIONAL',
+  REQUIRED: 'REQUIRED'
+} as const
+
+export type InePhotoPolicy = (typeof InePhotoPolicy)[keyof typeof InePhotoPolicy]
+
+
 export const AmenityReservationType = {
   PER_DAY: 'PER_DAY',
   PER_TIME_SLOT: 'PER_TIME_SLOT'

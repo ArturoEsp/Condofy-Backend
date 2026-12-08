@@ -1,3 +1,5 @@
+import type { Prisma } from '@/core/infrastructure/persistence/prisma/generated/client';
+
 export class CondominiumEntity {
   id: string;
   key: string;
@@ -9,8 +11,9 @@ export class CondominiumEntity {
   contactEmail?: string | null;
   planId?: string | null;
   isTrial?: boolean;
-  customPriceOverride?: any;
+  customPriceOverride?: Prisma.Decimal | number | string | null;
   isDisabled?: boolean;
+  maxUsersPerHouse?: number | null;
   createdAt: Date;
   updatedAt: Date;
 }

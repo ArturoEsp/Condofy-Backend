@@ -58,6 +58,7 @@ export class StandAccessControlController {
       accessAuthorizationId: dto.accessAuthorizationId,
       entryType: dto.entryType,
       observations: dto.observations,
+      inePhotoKey: dto.inePhotoKey,
       userAcceptId: user.id,
     });
   }

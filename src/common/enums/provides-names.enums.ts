@@ -10,6 +10,8 @@ export const PROVIDES_NAMES = {
   AccessLogsRepository: 'AccessLogsRepository',
   ParcelDeliveryRepository: 'ParcelDeliveryRepository',
   GeneralProvidersRepository: 'GeneralProvidersRepository',
+  SecurityConfigRepository: 'SecurityConfigRepository',
+  AccessIdentificationStorageService: 'AccessIdentificationStorageService',
   MailService: 'MailService',
   PasswordResetTokensRepository: 'PasswordResetTokensRepository',
   StorageService: 'StorageService',

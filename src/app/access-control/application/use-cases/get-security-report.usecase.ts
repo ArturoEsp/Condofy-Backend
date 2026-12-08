@@ -1,5 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { PROVIDES_NAMES } from '@/common/enums/provides-names.enums';
 import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.service';
+import { AccessIdentificationStorageService } from '../../domain/services/access-identification-storage.service';
 
 export interface GetSecurityReportParams {
   condominiumId: string;
@@ -23,6 +25,8 @@ export interface SecurityReportLogItem {
   guardName: string;
   status: string;
   comments: string;
+  hasInePhoto?: boolean;
+  inePhotoUrl?: string;
 }
 
 export interface SecurityReportData {
@@ -77,7 +81,11 @@ const COURIER_LABELS: Record<string, string> = {
 
 @Injectable()
 export class GetSecurityReportUseCase {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Inject(PROVIDES_NAMES.AccessIdentificationStorageService)
+    private readonly accessIdStorageService: AccessIdentificationStorageService,
+  ) {}
 
   private formatDateTime(date: Date): string {
     return new Intl.DateTimeFormat('es-MX', {
@@ -177,7 +185,17 @@ export class GetSecurityReportUseCase {
 
       totalVisits = accessLogs.length;
 
-      for (const log of accessLogs) {
+      const resolvedVisitUrls = await Promise.all(
+        accessLogs.map((log) =>
+          log.inePhotoKey
+            ? this.accessIdStorageService.resolvePresignedUrl(log.inePhotoKey)
+            : Promise.resolve(undefined),
+        ),
+      );
+
+      for (let i = 0; i < accessLogs.length; i++) {
+        const log = accessLogs[i];
+        const inePhotoUrl = resolvedVisitUrls[i];
         const visitor = log.authorization?.visitor;
         const house = visitor?.house;
         const visitorName =
@@ -227,6 +245,8 @@ export class GetSecurityReportUseCase {
               ? 'Acceso Autorizado'
               : 'Salida Registrada',
           comments,
+          hasInePhoto: Boolean(log.inePhotoKey),
+          inePhotoUrl,
         });
       }
     }
@@ -343,7 +363,17 @@ export class GetSecurityReportUseCase {
 
       totalProviders = providers.length;
 
-      for (const prov of providers) {
+      const resolvedProviderUrls = await Promise.all(
+        providers.map((prov) =>
+          prov.inePhotoKey
+            ? this.accessIdStorageService.resolvePresignedUrl(prov.inePhotoKey)
+            : Promise.resolve(undefined),
+        ),
+      );
+
+      for (let i = 0; i < providers.length; i++) {
+        const prov = providers[i];
+        const inePhotoUrl = resolvedProviderUrls[i];
         const categoryLabel =
           PROVIDER_CATEGORY_LABELS[prov.category] || prov.category;
         const driver = prov.driverName ? ` (Chofer: ${prov.driverName})` : '';
@@ -386,6 +416,8 @@ export class GetSecurityReportUseCase {
             ? 'Dentro de las instalaciones'
             : 'Salida completada',
           comments,
+          hasInePhoto: Boolean(prov.inePhotoKey),
+          inePhotoUrl,
         });
       }
     }
@@ -435,6 +467,7 @@ export class GetSecurityReportUseCase {
       'Vehículo / Placas',
       'Guardia en Caseta',
       'Estatus',
+      'Identificación (INE)',
       'Comentarios a Caseta / Observaciones',
     ];
 
@@ -447,6 +480,7 @@ export class GetSecurityReportUseCase {
       this.escapeCsv(item.vehiclePlate),
       this.escapeCsv(item.guardName),
       this.escapeCsv(item.status),
+      this.escapeCsv(item.hasInePhoto ? 'Registrada' : 'No registrada'),
       this.escapeCsv(item.comments),
     ]);
 

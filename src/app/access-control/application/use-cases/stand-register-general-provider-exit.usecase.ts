@@ -9,6 +9,7 @@ import {
 import { GeneralProvidersRepository } from '../../domain/repositories/general-providers.repository';
 import { GeneralProviderNotFoundException } from '../exceptions/general-provider-not-found.exception';
 import { GeneralProviderAlreadyExitedException } from '../exceptions/general-provider-already-exited.exception';
+import { AccessIdentificationStorageService } from '../../domain/services/access-identification-storage.service';
 
 export interface StandRegisterGeneralProviderExitDto {
   id: string;
@@ -32,6 +33,7 @@ export class StandRegisterGeneralProviderExitUseCase {
 
   constructor(
     private readonly generalProvidersRepository: GeneralProvidersRepository,
+    private readonly accessIdStorageService: AccessIdentificationStorageService,
     private readonly prismaService: PrismaService,
     private readonly webPushService: WebPushService,
   ) {}
@@ -54,6 +56,13 @@ export class StandRegisterGeneralProviderExitUseCase {
       exitGuardId: dto.exitGuardId,
       exitNotes: dto.exitNotes,
     });
+
+    if (provider.inePhotoKey) {
+      provider.inePhotoUrl =
+        await this.accessIdStorageService.resolvePresignedUrl(
+          provider.inePhotoKey,
+        );
+    }
 
     const whatsappMessage = `*Aviso de Caseta:* El proveedor *${provider.name}* ha concluido su recorrido y registrado su salida por caseta.`;
 

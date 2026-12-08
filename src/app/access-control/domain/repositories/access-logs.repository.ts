@@ -4,6 +4,7 @@ export interface CreateAccessLogData {
   accessAuthorizationId: string;
   entryType: EntryType;
   observations?: string | null;
+  inePhotoKey?: string | null;
   userAcceptId: string;
 }
 
@@ -12,6 +13,8 @@ export interface AccessLogItemEntity {
   accessAuthorizationId: string;
   entryType: EntryType;
   observations?: string | null;
+  inePhotoKey?: string | null;
+  inePhotoUrl?: string;
   date: Date;
   userAccept: {
     id: string;
@@ -68,6 +71,8 @@ export interface ActiveEntryItemEntity {
   };
   entryDate: Date;
   entryObservations?: string | null;
+  inePhotoKey?: string | null;
+  inePhotoUrl?: string;
   entryLogId: string;
 }
 

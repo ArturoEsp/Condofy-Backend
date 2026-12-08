@@ -52,6 +52,18 @@ export class ActiveEntryResponse {
   @Expose()
   entryObservations?: string;
 
+  @ApiPropertyOptional({
+    example: 'condominiums/condo-1/access-identifications/uuid_ine.jpg',
+  })
+  @Expose()
+  inePhotoKey?: string;
+
+  @ApiPropertyOptional({
+    example: 'https://storage.example.com/presigned-url',
+  })
+  @Expose()
+  inePhotoUrl?: string;
+
   @ApiProperty({ example: 'log-123' })
   @Expose()
   entryLogId: string;

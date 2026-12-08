@@ -55,6 +55,18 @@ export class GeneralProviderResponse {
   @Expose()
   notes?: string;
 
+  @ApiPropertyOptional({
+    example: 'condominiums/condo-1/access-identifications/uuid_ine.jpg',
+  })
+  @Expose()
+  inePhotoKey?: string;
+
+  @ApiPropertyOptional({
+    example: 'https://storage.example.com/presigned-url',
+  })
+  @Expose()
+  inePhotoUrl?: string;
+
   @ApiProperty({
     enum: GeneralProviderStatus,
     example: GeneralProviderStatus.INSIDE,

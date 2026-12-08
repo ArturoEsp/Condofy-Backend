@@ -29,6 +29,7 @@ export type AccessLogMinAggregateOutputType = {
   accessAuthorizationId: string | null
   entryType: $Enums.EntryType | null
   observations: string | null
+  inePhotoKey: string | null
   userAcceptId: string | null
   date: Date | null
 }
@@ -38,6 +39,7 @@ export type AccessLogMaxAggregateOutputType = {
   accessAuthorizationId: string | null
   entryType: $Enums.EntryType | null
   observations: string | null
+  inePhotoKey: string | null
   userAcceptId: string | null
   date: Date | null
 }
@@ -47,6 +49,7 @@ export type AccessLogCountAggregateOutputType = {
   accessAuthorizationId: number
   entryType: number
   observations: number
+  inePhotoKey: number
   userAcceptId: number
   date: number
   _all: number
@@ -58,6 +61,7 @@ export type AccessLogMinAggregateInputType = {
   accessAuthorizationId?: true
   entryType?: true
   observations?: true
+  inePhotoKey?: true
   userAcceptId?: true
   date?: true
 }
@@ -67,6 +71,7 @@ export type AccessLogMaxAggregateInputType = {
   accessAuthorizationId?: true
   entryType?: true
   observations?: true
+  inePhotoKey?: true
   userAcceptId?: true
   date?: true
 }
@@ -76,6 +81,7 @@ export type AccessLogCountAggregateInputType = {
   accessAuthorizationId?: true
   entryType?: true
   observations?: true
+  inePhotoKey?: true
   userAcceptId?: true
   date?: true
   _all?: true
@@ -158,6 +164,7 @@ export type AccessLogGroupByOutputType = {
   accessAuthorizationId: string
   entryType: $Enums.EntryType
   observations: string | null
+  inePhotoKey: string | null
   userAcceptId: string
   date: Date
   _count: AccessLogCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type AccessLogWhereInput = {
   accessAuthorizationId?: Prisma.StringFilter<"AccessLog"> | string
   entryType?: Prisma.EnumEntryTypeFilter<"AccessLog"> | $Enums.EntryType
   observations?: Prisma.StringNullableFilter<"AccessLog"> | string | null
+  inePhotoKey?: Prisma.StringNullableFilter<"AccessLog"> | string | null
   userAcceptId?: Prisma.StringFilter<"AccessLog"> | string
   date?: Prisma.DateTimeFilter<"AccessLog"> | Date | string
   authorization?: Prisma.XOR<Prisma.AccessAuthorizationScalarRelationFilter, Prisma.AccessAuthorizationWhereInput>
@@ -199,6 +207,7 @@ export type AccessLogOrderByWithRelationInput = {
   accessAuthorizationId?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
   observations?: Prisma.SortOrderInput | Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrderInput | Prisma.SortOrder
   userAcceptId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   authorization?: Prisma.AccessAuthorizationOrderByWithRelationInput
@@ -213,6 +222,7 @@ export type AccessLogWhereUniqueInput = Prisma.AtLeast<{
   accessAuthorizationId?: Prisma.StringFilter<"AccessLog"> | string
   entryType?: Prisma.EnumEntryTypeFilter<"AccessLog"> | $Enums.EntryType
   observations?: Prisma.StringNullableFilter<"AccessLog"> | string | null
+  inePhotoKey?: Prisma.StringNullableFilter<"AccessLog"> | string | null
   userAcceptId?: Prisma.StringFilter<"AccessLog"> | string
   date?: Prisma.DateTimeFilter<"AccessLog"> | Date | string
   authorization?: Prisma.XOR<Prisma.AccessAuthorizationScalarRelationFilter, Prisma.AccessAuthorizationWhereInput>
@@ -224,6 +234,7 @@ export type AccessLogOrderByWithAggregationInput = {
   accessAuthorizationId?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
   observations?: Prisma.SortOrderInput | Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrderInput | Prisma.SortOrder
   userAcceptId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   _count?: Prisma.AccessLogCountOrderByAggregateInput
@@ -239,6 +250,7 @@ export type AccessLogScalarWhereWithAggregatesInput = {
   accessAuthorizationId?: Prisma.StringWithAggregatesFilter<"AccessLog"> | string
   entryType?: Prisma.EnumEntryTypeWithAggregatesFilter<"AccessLog"> | $Enums.EntryType
   observations?: Prisma.StringNullableWithAggregatesFilter<"AccessLog"> | string | null
+  inePhotoKey?: Prisma.StringNullableWithAggregatesFilter<"AccessLog"> | string | null
   userAcceptId?: Prisma.StringWithAggregatesFilter<"AccessLog"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"AccessLog"> | Date | string
 }
@@ -247,6 +259,7 @@ export type AccessLogCreateInput = {
   id?: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   date?: Date | string
   authorization: Prisma.AccessAuthorizationCreateNestedOneWithoutLogsInput
   userAccept: Prisma.UserCreateNestedOneWithoutAccessLogsInput
@@ -257,6 +270,7 @@ export type AccessLogUncheckedCreateInput = {
   accessAuthorizationId: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   userAcceptId: string
   date?: Date | string
 }
@@ -265,6 +279,7 @@ export type AccessLogUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authorization?: Prisma.AccessAuthorizationUpdateOneRequiredWithoutLogsNestedInput
   userAccept?: Prisma.UserUpdateOneRequiredWithoutAccessLogsNestedInput
@@ -275,6 +290,7 @@ export type AccessLogUncheckedUpdateInput = {
   accessAuthorizationId?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAcceptId?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -284,6 +300,7 @@ export type AccessLogCreateManyInput = {
   accessAuthorizationId: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   userAcceptId: string
   date?: Date | string
 }
@@ -292,6 +309,7 @@ export type AccessLogUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -300,6 +318,7 @@ export type AccessLogUncheckedUpdateManyInput = {
   accessAuthorizationId?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAcceptId?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -319,6 +338,7 @@ export type AccessLogCountOrderByAggregateInput = {
   accessAuthorizationId?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
   observations?: Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrder
   userAcceptId?: Prisma.SortOrder
   date?: Prisma.SortOrder
 }
@@ -328,6 +348,7 @@ export type AccessLogMaxOrderByAggregateInput = {
   accessAuthorizationId?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
   observations?: Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrder
   userAcceptId?: Prisma.SortOrder
   date?: Prisma.SortOrder
 }
@@ -337,6 +358,7 @@ export type AccessLogMinOrderByAggregateInput = {
   accessAuthorizationId?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
   observations?: Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrder
   userAcceptId?: Prisma.SortOrder
   date?: Prisma.SortOrder
 }
@@ -433,6 +455,7 @@ export type AccessLogCreateWithoutUserAcceptInput = {
   id?: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   date?: Date | string
   authorization: Prisma.AccessAuthorizationCreateNestedOneWithoutLogsInput
 }
@@ -442,6 +465,7 @@ export type AccessLogUncheckedCreateWithoutUserAcceptInput = {
   accessAuthorizationId: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   date?: Date | string
 }
 
@@ -479,6 +503,7 @@ export type AccessLogScalarWhereInput = {
   accessAuthorizationId?: Prisma.StringFilter<"AccessLog"> | string
   entryType?: Prisma.EnumEntryTypeFilter<"AccessLog"> | $Enums.EntryType
   observations?: Prisma.StringNullableFilter<"AccessLog"> | string | null
+  inePhotoKey?: Prisma.StringNullableFilter<"AccessLog"> | string | null
   userAcceptId?: Prisma.StringFilter<"AccessLog"> | string
   date?: Prisma.DateTimeFilter<"AccessLog"> | Date | string
 }
@@ -487,6 +512,7 @@ export type AccessLogCreateWithoutAuthorizationInput = {
   id?: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   date?: Date | string
   userAccept: Prisma.UserCreateNestedOneWithoutAccessLogsInput
 }
@@ -495,6 +521,7 @@ export type AccessLogUncheckedCreateWithoutAuthorizationInput = {
   id?: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   userAcceptId: string
   date?: Date | string
 }
@@ -530,6 +557,7 @@ export type AccessLogCreateManyUserAcceptInput = {
   accessAuthorizationId: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   date?: Date | string
 }
 
@@ -537,6 +565,7 @@ export type AccessLogUpdateWithoutUserAcceptInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authorization?: Prisma.AccessAuthorizationUpdateOneRequiredWithoutLogsNestedInput
 }
@@ -546,6 +575,7 @@ export type AccessLogUncheckedUpdateWithoutUserAcceptInput = {
   accessAuthorizationId?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -554,6 +584,7 @@ export type AccessLogUncheckedUpdateManyWithoutUserAcceptInput = {
   accessAuthorizationId?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -561,6 +592,7 @@ export type AccessLogCreateManyAuthorizationInput = {
   id?: string
   entryType: $Enums.EntryType
   observations?: string | null
+  inePhotoKey?: string | null
   userAcceptId: string
   date?: Date | string
 }
@@ -569,6 +601,7 @@ export type AccessLogUpdateWithoutAuthorizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userAccept?: Prisma.UserUpdateOneRequiredWithoutAccessLogsNestedInput
 }
@@ -577,6 +610,7 @@ export type AccessLogUncheckedUpdateWithoutAuthorizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAcceptId?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -585,6 +619,7 @@ export type AccessLogUncheckedUpdateManyWithoutAuthorizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumEntryTypeFieldUpdateOperationsInput | $Enums.EntryType
   observations?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAcceptId?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -596,6 +631,7 @@ export type AccessLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   accessAuthorizationId?: boolean
   entryType?: boolean
   observations?: boolean
+  inePhotoKey?: boolean
   userAcceptId?: boolean
   date?: boolean
   authorization?: boolean | Prisma.AccessAuthorizationDefaultArgs<ExtArgs>
@@ -607,6 +643,7 @@ export type AccessLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   accessAuthorizationId?: boolean
   entryType?: boolean
   observations?: boolean
+  inePhotoKey?: boolean
   userAcceptId?: boolean
   date?: boolean
   authorization?: boolean | Prisma.AccessAuthorizationDefaultArgs<ExtArgs>
@@ -618,6 +655,7 @@ export type AccessLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   accessAuthorizationId?: boolean
   entryType?: boolean
   observations?: boolean
+  inePhotoKey?: boolean
   userAcceptId?: boolean
   date?: boolean
   authorization?: boolean | Prisma.AccessAuthorizationDefaultArgs<ExtArgs>
@@ -629,11 +667,12 @@ export type AccessLogSelectScalar = {
   accessAuthorizationId?: boolean
   entryType?: boolean
   observations?: boolean
+  inePhotoKey?: boolean
   userAcceptId?: boolean
   date?: boolean
 }
 
-export type AccessLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accessAuthorizationId" | "entryType" | "observations" | "userAcceptId" | "date", ExtArgs["result"]["accessLog"]>
+export type AccessLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accessAuthorizationId" | "entryType" | "observations" | "inePhotoKey" | "userAcceptId" | "date", ExtArgs["result"]["accessLog"]>
 export type AccessLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   authorization?: boolean | Prisma.AccessAuthorizationDefaultArgs<ExtArgs>
   userAccept?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -658,6 +697,7 @@ export type $AccessLogPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     accessAuthorizationId: string
     entryType: $Enums.EntryType
     observations: string | null
+    inePhotoKey: string | null
     userAcceptId: string
     date: Date
   }, ExtArgs["result"]["accessLog"]>
@@ -1089,6 +1129,7 @@ export interface AccessLogFieldRefs {
   readonly accessAuthorizationId: Prisma.FieldRef<"AccessLog", 'String'>
   readonly entryType: Prisma.FieldRef<"AccessLog", 'EntryType'>
   readonly observations: Prisma.FieldRef<"AccessLog", 'String'>
+  readonly inePhotoKey: Prisma.FieldRef<"AccessLog", 'String'>
   readonly userAcceptId: Prisma.FieldRef<"AccessLog", 'String'>
   readonly date: Prisma.FieldRef<"AccessLog", 'DateTime'>
 }

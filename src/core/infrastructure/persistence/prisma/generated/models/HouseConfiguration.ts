@@ -366,14 +366,6 @@ export type HouseConfigurationUncheckedUpdateOneWithoutHouseNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.HouseConfigurationUpdateToOneWithWhereWithoutHouseInput, Prisma.HouseConfigurationUpdateWithoutHouseInput>, Prisma.HouseConfigurationUncheckedUpdateWithoutHouseInput>
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type HouseConfigurationCreateWithoutHouseInput = {
   id?: string
   hideAccessAfter?: number | null

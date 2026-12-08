@@ -79,13 +79,15 @@ export class ResidentsPrismaRepository implements ResidentsRepository {
   }
 
   async findMany(params: Partial<ParamsFindMany>): Promise<ResidentEntity[]> {
-    const { page, size, fullText, condominiumId, orderBy, houseId } = params;
+    const { page, size, fullText, condominiumId, orderBy, houseId, status } =
+      params;
 
     const residents = await this.prismaService.residentProfile.findMany({
       include: { user: true, house: true },
       where: {
         ...(condominiumId && { condominiumId }),
         ...(houseId && { houseId }),
+        ...(status && { user: { status } }),
         ...(fullText && {
           OR: [
             { firstName: { contains: fullText, mode: 'insensitive' } },
@@ -110,12 +112,13 @@ export class ResidentsPrismaRepository implements ResidentsRepository {
   }
 
   async count(params: Partial<ParamsFindMany>) {
-    const { fullText, condominiumId, houseId } = params;
+    const { fullText, condominiumId, houseId, status } = params;
 
     return await this.prismaService.residentProfile.count({
       where: {
         ...(condominiumId && { condominiumId }),
         ...(houseId && { houseId }),
+        ...(status && { user: { status } }),
         ...(fullText && {
           OR: [
             { firstName: { contains: fullText, mode: 'insensitive' } },

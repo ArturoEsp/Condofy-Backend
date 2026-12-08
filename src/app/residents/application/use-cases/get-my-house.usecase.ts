@@ -1,5 +1,6 @@
 import ResidentsRepository from '../../domain/repositories/residents.repository';
 import HousesRepository from '@/app/houses/domain/repositories/houses.repository';
+import CondominiumsRepository from '@/app/condominiums/domain/repositories/condominiums.repository';
 import { ApplicationException } from '@/core/application/error/application.exception';
 import { HouseEntity } from '@/app/houses/domain/entities/house.entity';
 
@@ -14,6 +15,7 @@ export class GetMyHouseUseCase {
   constructor(
     private readonly residentsRepository: ResidentsRepository,
     private readonly housesRepository: HousesRepository,
+    private readonly condominiumsRepository: CondominiumsRepository,
   ) {}
 
   async execute(userId: string, condominiumId: string): Promise<HouseEntity> {
@@ -31,12 +33,18 @@ export class GetMyHouseUseCase {
       );
     }
 
-    const house = await this.housesRepository.findOneById(resident.houseId);
+    const [house, condominium] = await Promise.all([
+      this.housesRepository.findOneById(resident.houseId),
+      this.condominiumsRepository.findOneById(condominiumId),
+    ]);
 
     if (!house) {
       throw new ResidentHouseNotFoundException('Casa no encontrada.');
     }
 
-    return house;
+    return {
+      ...house,
+      maxUsersPerHouse: condominium?.maxUsersPerHouse ?? null,
+    };
   }
 }

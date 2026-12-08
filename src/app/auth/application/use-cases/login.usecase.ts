@@ -19,7 +19,8 @@ export class LoginUseCase {
   ) {}
 
   async execute(dto: LoginCommand) {
-    const user = await this.usersRepository.findOneByEmail(dto.email);
+    const normalizedEmail = dto.email.trim().toLowerCase();
+    const user = await this.usersRepository.findOneByEmail(normalizedEmail);
 
     if (!user) throw new InvalidCredentialsException();
 

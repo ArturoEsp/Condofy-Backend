@@ -6,6 +6,7 @@ import { ApplicationException } from '@/core/application/error/application.excep
 import { ResidentNotFoundException } from './create-family-member.usecase';
 import { FamilyMemberNotBelongToHouseException } from './update-family-member.usecase';
 import { UserStatus } from '@/core/infrastructure/persistence/prisma/generated/enums';
+import { HouseUserLimitService } from '../services/house-user-limit.service';
 
 export class CannotDeactivateSelfException extends ApplicationException {
   readonly codeError = 400;
@@ -19,6 +20,7 @@ export class ToggleFamilyMemberStatusUseCase {
     private readonly residentsRepository: ResidentsRepository,
     private readonly usersRepository: UsersRepository,
     private readonly userSessionRepository: UserSessionRepository,
+    private readonly houseUserLimitService: HouseUserLimitService,
   ) {}
 
   async execute(data: ToggleFamilyMemberStatusCommand) {
@@ -52,6 +54,13 @@ export class ToggleFamilyMemberStatusUseCase {
     if (targetResident.residentType === 'PRIMARY') {
       throw new FamilyMemberNotBelongToHouseException(
         'No puedes desactivar al residente principal.',
+      );
+    }
+
+    if (data.isActive && targetResident.status !== UserStatus.ACTIVE) {
+      await this.houseUserLimitService.ensureCanRegisterInHouse(
+        data.condominiumId,
+        currentResident.houseId,
       );
     }
 

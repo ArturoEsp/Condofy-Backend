@@ -4,6 +4,7 @@ import UsersRepository from '@/app/users/domain/repositories/users.repository';
 import { CreateFamilyMemberCommand } from '../commands/create-family-member.command';
 import { FatalErrorException } from '@/common/errors/fatal-message.error';
 import { ApplicationException } from '@/core/application/error/application.exception';
+import { HouseUserLimitService } from '../services/house-user-limit.service';
 
 export class ResidentNotFoundException extends ApplicationException {
   readonly codeError = 404;
@@ -17,6 +18,7 @@ export class CreateFamilyMemberUseCase {
     private readonly residentsRepository: ResidentsRepository,
     private readonly createUser: CreateUserUseCase,
     private readonly usersRepository: UsersRepository,
+    private readonly houseUserLimitService: HouseUserLimitService,
   ) {}
 
   async execute(data: CreateFamilyMemberCommand) {
@@ -30,6 +32,11 @@ export class CreateFamilyMemberUseCase {
     ) {
       throw new ResidentNotFoundException();
     }
+
+    await this.houseUserLimitService.ensureCanRegisterInHouse(
+      data.condominiumId,
+      currentResident.houseId,
+    );
 
     const user = await this.createUser.execute({
       email: data.email,

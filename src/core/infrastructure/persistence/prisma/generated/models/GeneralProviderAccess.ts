@@ -33,6 +33,7 @@ export type GeneralProviderAccessMinAggregateOutputType = {
   vehiclePlate: string | null
   companyPhone: string | null
   notes: string | null
+  inePhotoKey: string | null
   status: $Enums.GeneralProviderStatus | null
   enteredAt: Date | null
   entryGuardId: string | null
@@ -52,6 +53,7 @@ export type GeneralProviderAccessMaxAggregateOutputType = {
   vehiclePlate: string | null
   companyPhone: string | null
   notes: string | null
+  inePhotoKey: string | null
   status: $Enums.GeneralProviderStatus | null
   enteredAt: Date | null
   entryGuardId: string | null
@@ -71,6 +73,7 @@ export type GeneralProviderAccessCountAggregateOutputType = {
   vehiclePlate: number
   companyPhone: number
   notes: number
+  inePhotoKey: number
   status: number
   enteredAt: number
   entryGuardId: number
@@ -92,6 +95,7 @@ export type GeneralProviderAccessMinAggregateInputType = {
   vehiclePlate?: true
   companyPhone?: true
   notes?: true
+  inePhotoKey?: true
   status?: true
   enteredAt?: true
   entryGuardId?: true
@@ -111,6 +115,7 @@ export type GeneralProviderAccessMaxAggregateInputType = {
   vehiclePlate?: true
   companyPhone?: true
   notes?: true
+  inePhotoKey?: true
   status?: true
   enteredAt?: true
   entryGuardId?: true
@@ -130,6 +135,7 @@ export type GeneralProviderAccessCountAggregateInputType = {
   vehiclePlate?: true
   companyPhone?: true
   notes?: true
+  inePhotoKey?: true
   status?: true
   enteredAt?: true
   entryGuardId?: true
@@ -222,6 +228,7 @@ export type GeneralProviderAccessGroupByOutputType = {
   vehiclePlate: string | null
   companyPhone: string | null
   notes: string | null
+  inePhotoKey: string | null
   status: $Enums.GeneralProviderStatus
   enteredAt: Date
   entryGuardId: string
@@ -262,6 +269,7 @@ export type GeneralProviderAccessWhereInput = {
   vehiclePlate?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   companyPhone?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   notes?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
+  inePhotoKey?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   status?: Prisma.EnumGeneralProviderStatusFilter<"GeneralProviderAccess"> | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFilter<"GeneralProviderAccess"> | Date | string
   entryGuardId?: Prisma.StringFilter<"GeneralProviderAccess"> | string
@@ -284,6 +292,7 @@ export type GeneralProviderAccessOrderByWithRelationInput = {
   vehiclePlate?: Prisma.SortOrderInput | Prisma.SortOrder
   companyPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   enteredAt?: Prisma.SortOrder
   entryGuardId?: Prisma.SortOrder
@@ -309,6 +318,7 @@ export type GeneralProviderAccessWhereUniqueInput = Prisma.AtLeast<{
   vehiclePlate?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   companyPhone?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   notes?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
+  inePhotoKey?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   status?: Prisma.EnumGeneralProviderStatusFilter<"GeneralProviderAccess"> | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFilter<"GeneralProviderAccess"> | Date | string
   entryGuardId?: Prisma.StringFilter<"GeneralProviderAccess"> | string
@@ -331,6 +341,7 @@ export type GeneralProviderAccessOrderByWithAggregationInput = {
   vehiclePlate?: Prisma.SortOrderInput | Prisma.SortOrder
   companyPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   enteredAt?: Prisma.SortOrder
   entryGuardId?: Prisma.SortOrder
@@ -356,6 +367,7 @@ export type GeneralProviderAccessScalarWhereWithAggregatesInput = {
   vehiclePlate?: Prisma.StringNullableWithAggregatesFilter<"GeneralProviderAccess"> | string | null
   companyPhone?: Prisma.StringNullableWithAggregatesFilter<"GeneralProviderAccess"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"GeneralProviderAccess"> | string | null
+  inePhotoKey?: Prisma.StringNullableWithAggregatesFilter<"GeneralProviderAccess"> | string | null
   status?: Prisma.EnumGeneralProviderStatusWithAggregatesFilter<"GeneralProviderAccess"> | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeWithAggregatesFilter<"GeneralProviderAccess"> | Date | string
   entryGuardId?: Prisma.StringWithAggregatesFilter<"GeneralProviderAccess"> | string
@@ -374,6 +386,7 @@ export type GeneralProviderAccessCreateInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   exitedAt?: Date | string | null
@@ -394,6 +407,7 @@ export type GeneralProviderAccessUncheckedCreateInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   entryGuardId: string
@@ -412,6 +426,7 @@ export type GeneralProviderAccessUpdateInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -432,6 +447,7 @@ export type GeneralProviderAccessUncheckedUpdateInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryGuardId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -451,6 +467,7 @@ export type GeneralProviderAccessCreateManyInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   entryGuardId: string
@@ -469,6 +486,7 @@ export type GeneralProviderAccessUpdateManyMutationInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -486,6 +504,7 @@ export type GeneralProviderAccessUncheckedUpdateManyInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryGuardId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -515,6 +534,7 @@ export type GeneralProviderAccessCountOrderByAggregateInput = {
   vehiclePlate?: Prisma.SortOrder
   companyPhone?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrder
   status?: Prisma.SortOrder
   enteredAt?: Prisma.SortOrder
   entryGuardId?: Prisma.SortOrder
@@ -534,6 +554,7 @@ export type GeneralProviderAccessMaxOrderByAggregateInput = {
   vehiclePlate?: Prisma.SortOrder
   companyPhone?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrder
   status?: Prisma.SortOrder
   enteredAt?: Prisma.SortOrder
   entryGuardId?: Prisma.SortOrder
@@ -553,6 +574,7 @@ export type GeneralProviderAccessMinOrderByAggregateInput = {
   vehiclePlate?: Prisma.SortOrder
   companyPhone?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  inePhotoKey?: Prisma.SortOrder
   status?: Prisma.SortOrder
   enteredAt?: Prisma.SortOrder
   entryGuardId?: Prisma.SortOrder
@@ -705,6 +727,7 @@ export type GeneralProviderAccessCreateWithoutCondominiumInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   exitedAt?: Date | string | null
@@ -723,6 +746,7 @@ export type GeneralProviderAccessUncheckedCreateWithoutCondominiumInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   entryGuardId: string
@@ -771,6 +795,7 @@ export type GeneralProviderAccessScalarWhereInput = {
   vehiclePlate?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   companyPhone?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   notes?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
+  inePhotoKey?: Prisma.StringNullableFilter<"GeneralProviderAccess"> | string | null
   status?: Prisma.EnumGeneralProviderStatusFilter<"GeneralProviderAccess"> | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFilter<"GeneralProviderAccess"> | Date | string
   entryGuardId?: Prisma.StringFilter<"GeneralProviderAccess"> | string
@@ -789,6 +814,7 @@ export type GeneralProviderAccessCreateWithoutEntryGuardInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   exitedAt?: Date | string | null
@@ -808,6 +834,7 @@ export type GeneralProviderAccessUncheckedCreateWithoutEntryGuardInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   exitedAt?: Date | string | null
@@ -835,6 +862,7 @@ export type GeneralProviderAccessCreateWithoutExitGuardInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   exitedAt?: Date | string | null
@@ -854,6 +882,7 @@ export type GeneralProviderAccessUncheckedCreateWithoutExitGuardInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   entryGuardId: string
@@ -913,6 +942,7 @@ export type GeneralProviderAccessCreateManyCondominiumInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   entryGuardId: string
@@ -931,6 +961,7 @@ export type GeneralProviderAccessUpdateWithoutCondominiumInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -949,6 +980,7 @@ export type GeneralProviderAccessUncheckedUpdateWithoutCondominiumInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryGuardId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -967,6 +999,7 @@ export type GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryGuardId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -986,6 +1019,7 @@ export type GeneralProviderAccessCreateManyEntryGuardInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   exitedAt?: Date | string | null
@@ -1004,6 +1038,7 @@ export type GeneralProviderAccessCreateManyExitGuardInput = {
   vehiclePlate?: string | null
   companyPhone?: string | null
   notes?: string | null
+  inePhotoKey?: string | null
   status?: $Enums.GeneralProviderStatus
   enteredAt?: Date | string
   entryGuardId: string
@@ -1021,6 +1056,7 @@ export type GeneralProviderAccessUpdateWithoutEntryGuardInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1040,6 +1076,7 @@ export type GeneralProviderAccessUncheckedUpdateWithoutEntryGuardInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1058,6 +1095,7 @@ export type GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1075,6 +1113,7 @@ export type GeneralProviderAccessUpdateWithoutExitGuardInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1094,6 +1133,7 @@ export type GeneralProviderAccessUncheckedUpdateWithoutExitGuardInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryGuardId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1112,6 +1152,7 @@ export type GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardInput = {
   vehiclePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inePhotoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumGeneralProviderStatusFieldUpdateOperationsInput | $Enums.GeneralProviderStatus
   enteredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entryGuardId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1132,6 +1173,7 @@ export type GeneralProviderAccessSelect<ExtArgs extends runtime.Types.Extensions
   vehiclePlate?: boolean
   companyPhone?: boolean
   notes?: boolean
+  inePhotoKey?: boolean
   status?: boolean
   enteredAt?: boolean
   entryGuardId?: boolean
@@ -1154,6 +1196,7 @@ export type GeneralProviderAccessSelectCreateManyAndReturn<ExtArgs extends runti
   vehiclePlate?: boolean
   companyPhone?: boolean
   notes?: boolean
+  inePhotoKey?: boolean
   status?: boolean
   enteredAt?: boolean
   entryGuardId?: boolean
@@ -1176,6 +1219,7 @@ export type GeneralProviderAccessSelectUpdateManyAndReturn<ExtArgs extends runti
   vehiclePlate?: boolean
   companyPhone?: boolean
   notes?: boolean
+  inePhotoKey?: boolean
   status?: boolean
   enteredAt?: boolean
   entryGuardId?: boolean
@@ -1198,6 +1242,7 @@ export type GeneralProviderAccessSelectScalar = {
   vehiclePlate?: boolean
   companyPhone?: boolean
   notes?: boolean
+  inePhotoKey?: boolean
   status?: boolean
   enteredAt?: boolean
   entryGuardId?: boolean
@@ -1208,7 +1253,7 @@ export type GeneralProviderAccessSelectScalar = {
   updatedAt?: boolean
 }
 
-export type GeneralProviderAccessOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "condominiumId" | "name" | "category" | "driverName" | "vehiclePlate" | "companyPhone" | "notes" | "status" | "enteredAt" | "entryGuardId" | "exitedAt" | "exitGuardId" | "exitNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["generalProviderAccess"]>
+export type GeneralProviderAccessOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "condominiumId" | "name" | "category" | "driverName" | "vehiclePlate" | "companyPhone" | "notes" | "inePhotoKey" | "status" | "enteredAt" | "entryGuardId" | "exitedAt" | "exitGuardId" | "exitNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["generalProviderAccess"]>
 export type GeneralProviderAccessInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   condominium?: boolean | Prisma.CondominiumDefaultArgs<ExtArgs>
   entryGuard?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1241,6 +1286,7 @@ export type $GeneralProviderAccessPayload<ExtArgs extends runtime.Types.Extensio
     vehiclePlate: string | null
     companyPhone: string | null
     notes: string | null
+    inePhotoKey: string | null
     status: $Enums.GeneralProviderStatus
     enteredAt: Date
     entryGuardId: string
@@ -1683,6 +1729,7 @@ export interface GeneralProviderAccessFieldRefs {
   readonly vehiclePlate: Prisma.FieldRef<"GeneralProviderAccess", 'String'>
   readonly companyPhone: Prisma.FieldRef<"GeneralProviderAccess", 'String'>
   readonly notes: Prisma.FieldRef<"GeneralProviderAccess", 'String'>
+  readonly inePhotoKey: Prisma.FieldRef<"GeneralProviderAccess", 'String'>
   readonly status: Prisma.FieldRef<"GeneralProviderAccess", 'GeneralProviderStatus'>
   readonly enteredAt: Prisma.FieldRef<"GeneralProviderAccess", 'DateTime'>
   readonly entryGuardId: Prisma.FieldRef<"GeneralProviderAccess", 'String'>
