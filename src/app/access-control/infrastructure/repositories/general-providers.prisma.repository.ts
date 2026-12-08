@@ -4,8 +4,24 @@ import { Prisma } from '@/core/infrastructure/persistence/prisma/generated/clien
 import {
   GeneralProviderAccessEntity,
   GeneralProviderCategory,
+  GeneralProviderGuardSummary,
   GeneralProviderStatus,
 } from '../../domain/entities/general-provider-access.entity';
+
+type GeneralProviderPrismaRecord = Prisma.GeneralProviderAccessGetPayload<{
+  include: {
+    entryGuard: {
+      select: {
+        id: true;
+        email: true;
+        firstName: true;
+        lastName: true;
+      };
+    };
+  };
+}> & {
+  exitGuard?: GeneralProviderGuardSummary | null;
+};
 import {
   CreateGeneralProviderAccessProps,
   ExitGeneralProviderAccessProps,
@@ -30,6 +46,7 @@ export class GeneralProvidersPrismaRepository implements GeneralProvidersReposit
         vehiclePlate: props.vehiclePlate?.trim() || null,
         companyPhone: props.companyPhone?.trim() || null,
         notes: props.notes?.trim() || null,
+        inePhotoKey: props.inePhotoKey?.trim() || null,
         status: GeneralProviderStatus.INSIDE,
         entryGuardId: props.entryGuardId,
       },
@@ -220,8 +237,9 @@ export class GeneralProvidersPrismaRepository implements GeneralProvidersReposit
     });
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  private mapToEntity(record: any): GeneralProviderAccessEntity {
+  private mapToEntity(
+    record: GeneralProviderPrismaRecord,
+  ): GeneralProviderAccessEntity {
     return {
       id: record.id,
       condominiumId: record.condominiumId,
@@ -231,6 +249,7 @@ export class GeneralProvidersPrismaRepository implements GeneralProvidersReposit
       vehiclePlate: record.vehiclePlate,
       companyPhone: record.companyPhone,
       notes: record.notes,
+      inePhotoKey: record.inePhotoKey,
       status: record.status as GeneralProviderStatus,
       enteredAt: record.enteredAt,
       entryGuardId: record.entryGuardId,

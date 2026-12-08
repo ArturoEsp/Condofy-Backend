@@ -398,6 +398,7 @@ export const ModelName = {
   AccessLog: 'AccessLog',
   ParcelDelivery: 'ParcelDelivery',
   GeneralProviderAccess: 'GeneralProviderAccess',
+  CondominiumSecurityConfig: 'CondominiumSecurityConfig',
   HouseAccount: 'HouseAccount',
   AccountMovement: 'AccountMovement',
   MaintenanceCharge: 'MaintenanceCharge',
@@ -447,7 +448,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "condominium" | "subscriptionPlan" | "user" | "passwordResetToken" | "userSession" | "pushSubscription" | "house" | "houseConfiguration" | "residentProfile" | "visitor" | "accessAuthorization" | "accessLog" | "parcelDelivery" | "generalProviderAccess" | "houseAccount" | "accountMovement" | "maintenanceCharge" | "payment" | "maintenancePeriod" | "lateFee" | "condominiumBillingConfig" | "expense" | "extraIncome" | "condominiumTransparencyConfig" | "extraordinaryFee" | "extraordinaryFeeDocument" | "extraordinaryFeeCharge" | "standContact" | "announcement" | "announcementAttachment" | "announcementReader" | "survey" | "surveyQuestion" | "surveyOption" | "surveyResponse" | "surveyAnswer" | "officialDocument" | "officialDocumentHouse" | "officialDocumentAcknowledgment" | "amenity" | "amenityBlockPeriod" | "amenityReservation" | "serviceProvider" | "serviceProviderLike" | "ticket" | "ticketAttachment" | "ticketComment" | "ticketHistory"
+    modelProps: "condominium" | "subscriptionPlan" | "user" | "passwordResetToken" | "userSession" | "pushSubscription" | "house" | "houseConfiguration" | "residentProfile" | "visitor" | "accessAuthorization" | "accessLog" | "parcelDelivery" | "generalProviderAccess" | "condominiumSecurityConfig" | "houseAccount" | "accountMovement" | "maintenanceCharge" | "payment" | "maintenancePeriod" | "lateFee" | "condominiumBillingConfig" | "expense" | "extraIncome" | "condominiumTransparencyConfig" | "extraordinaryFee" | "extraordinaryFeeDocument" | "extraordinaryFeeCharge" | "standContact" | "announcement" | "announcementAttachment" | "announcementReader" | "survey" | "surveyQuestion" | "surveyOption" | "surveyResponse" | "surveyAnswer" | "officialDocument" | "officialDocumentHouse" | "officialDocumentAcknowledgment" | "amenity" | "amenityBlockPeriod" | "amenityReservation" | "serviceProvider" | "serviceProviderLike" | "ticket" | "ticketAttachment" | "ticketComment" | "ticketHistory"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1484,6 +1485,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.GeneralProviderAccessCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.GeneralProviderAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    CondominiumSecurityConfig: {
+      payload: Prisma.$CondominiumSecurityConfigPayload<ExtArgs>
+      fields: Prisma.CondominiumSecurityConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CondominiumSecurityConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CondominiumSecurityConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.CondominiumSecurityConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CondominiumSecurityConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>
+        }
+        findMany: {
+          args: Prisma.CondominiumSecurityConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>[]
+        }
+        create: {
+          args: Prisma.CondominiumSecurityConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>
+        }
+        createMany: {
+          args: Prisma.CondominiumSecurityConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CondominiumSecurityConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>[]
+        }
+        delete: {
+          args: Prisma.CondominiumSecurityConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>
+        }
+        update: {
+          args: Prisma.CondominiumSecurityConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.CondominiumSecurityConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CondominiumSecurityConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CondominiumSecurityConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>[]
+        }
+        upsert: {
+          args: Prisma.CondominiumSecurityConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CondominiumSecurityConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.CondominiumSecurityConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCondominiumSecurityConfig>
+        }
+        groupBy: {
+          args: Prisma.CondominiumSecurityConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CondominiumSecurityConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CondominiumSecurityConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CondominiumSecurityConfigCountAggregateOutputType> | number
         }
       }
     }
@@ -4055,6 +4130,7 @@ export const CondominiumScalarFieldEnum = {
   isTrial: 'isTrial',
   customPriceOverride: 'customPriceOverride',
   isDisabled: 'isDisabled',
+  maxUsersPerHouse: 'maxUsersPerHouse',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4223,6 +4299,7 @@ export const AccessLogScalarFieldEnum = {
   accessAuthorizationId: 'accessAuthorizationId',
   entryType: 'entryType',
   observations: 'observations',
+  inePhotoKey: 'inePhotoKey',
   userAcceptId: 'userAcceptId',
   date: 'date'
 } as const
@@ -4266,6 +4343,7 @@ export const GeneralProviderAccessScalarFieldEnum = {
   vehiclePlate: 'vehiclePlate',
   companyPhone: 'companyPhone',
   notes: 'notes',
+  inePhotoKey: 'inePhotoKey',
   status: 'status',
   enteredAt: 'enteredAt',
   entryGuardId: 'entryGuardId',
@@ -4277,6 +4355,18 @@ export const GeneralProviderAccessScalarFieldEnum = {
 } as const
 
 export type GeneralProviderAccessScalarFieldEnum = (typeof GeneralProviderAccessScalarFieldEnum)[keyof typeof GeneralProviderAccessScalarFieldEnum]
+
+
+export const CondominiumSecurityConfigScalarFieldEnum = {
+  id: 'id',
+  condominiumId: 'condominiumId',
+  generalProvidersInePolicy: 'generalProvidersInePolicy',
+  visitorsInePolicy: 'visitorsInePolicy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CondominiumSecurityConfigScalarFieldEnum = (typeof CondominiumSecurityConfigScalarFieldEnum)[keyof typeof CondominiumSecurityConfigScalarFieldEnum]
 
 
 export const HouseAccountScalarFieldEnum = {
@@ -4965,20 +5055,6 @@ export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMo
 
 
 /**
- * Reference to a field of type 'DateTime'
- */
-export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-/**
- * Reference to a field of type 'DateTime[]'
- */
-export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -4989,6 +5065,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DateTime'
+ */
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
+ * Reference to a field of type 'DateTime[]'
+ */
+export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -5157,6 +5247,20 @@ export type EnumGeneralProviderStatusFieldRefInput<$PrismaModel> = FieldRefInput
  * Reference to a field of type 'GeneralProviderStatus[]'
  */
 export type ListEnumGeneralProviderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GeneralProviderStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InePhotoPolicy'
+ */
+export type EnumInePhotoPolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InePhotoPolicy'>
+    
+
+
+/**
+ * Reference to a field of type 'InePhotoPolicy[]'
+ */
+export type ListEnumInePhotoPolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InePhotoPolicy[]'>
     
 
 
@@ -5661,6 +5765,7 @@ export type GlobalOmitConfig = {
   accessLog?: Prisma.AccessLogOmit
   parcelDelivery?: Prisma.ParcelDeliveryOmit
   generalProviderAccess?: Prisma.GeneralProviderAccessOmit
+  condominiumSecurityConfig?: Prisma.CondominiumSecurityConfigOmit
   houseAccount?: Prisma.HouseAccountOmit
   accountMovement?: Prisma.AccountMovementOmit
   maintenanceCharge?: Prisma.MaintenanceChargeOmit

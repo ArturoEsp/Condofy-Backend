@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.service';
 import { UserStatus } from '@/core/infrastructure/persistence/prisma/generated/enums';
 import { WebPushService } from '@/app/notifications/infrastructure/services/web-push.service';
@@ -7,6 +7,9 @@ import {
   GeneralProviderCategory,
 } from '../../domain/entities/general-provider-access.entity';
 import { GeneralProvidersRepository } from '../../domain/repositories/general-providers.repository';
+import { InePhotoPolicy } from '../../domain/entities/security-config.entity';
+import { SecurityConfigRepository } from '../../domain/repositories/security-config.repository';
+import { AccessIdentificationStorageService } from '../../domain/services/access-identification-storage.service';
 
 export interface StandRegisterGeneralProviderEntryDto {
   condominiumId: string;
@@ -17,6 +20,7 @@ export interface StandRegisterGeneralProviderEntryDto {
   vehiclePlate?: string;
   companyPhone?: string;
   notes?: string;
+  inePhotoKey?: string;
   notifyResidents?: boolean;
 }
 
@@ -34,6 +38,8 @@ export class StandRegisterGeneralProviderEntryUseCase {
 
   constructor(
     private readonly generalProvidersRepository: GeneralProvidersRepository,
+    private readonly securityConfigRepository: SecurityConfigRepository,
+    private readonly accessIdStorageService: AccessIdentificationStorageService,
     private readonly prismaService: PrismaService,
     private readonly webPushService: WebPushService,
   ) {}
@@ -41,6 +47,27 @@ export class StandRegisterGeneralProviderEntryUseCase {
   async execute(
     dto: StandRegisterGeneralProviderEntryDto,
   ): Promise<StandRegisterGeneralProviderEntryResult> {
+    const securityConfig =
+      await this.securityConfigRepository.findByCondominiumId(
+        dto.condominiumId,
+      );
+    const inePolicy =
+      securityConfig?.generalProvidersInePolicy ?? InePhotoPolicy.OPTIONAL;
+
+    const validatedKey =
+      inePolicy === InePhotoPolicy.DISABLED
+        ? undefined
+        : this.accessIdStorageService.validateInePhotoKey(
+            dto.condominiumId,
+            dto.inePhotoKey,
+          );
+
+    if (inePolicy === InePhotoPolicy.REQUIRED && !validatedKey) {
+      throw new BadRequestException(
+        'La fotografía de la identificación oficial (INE) es obligatoria para registrar el ingreso del proveedor.',
+      );
+    }
+
     const provider = await this.generalProvidersRepository.create({
       condominiumId: dto.condominiumId,
       name: dto.name,
@@ -49,8 +76,16 @@ export class StandRegisterGeneralProviderEntryUseCase {
       vehiclePlate: dto.vehiclePlate,
       companyPhone: dto.companyPhone,
       notes: dto.notes,
+      inePhotoKey: validatedKey,
       entryGuardId: dto.entryGuardId,
     });
+
+    if (provider.inePhotoKey) {
+      provider.inePhotoUrl =
+        await this.accessIdStorageService.resolvePresignedUrl(
+          provider.inePhotoKey,
+        );
+    }
 
     const categoryEmoji = this.getCategoryEmoji(dto.category);
     const categoryLabel = this.getCategoryLabel(dto.category);

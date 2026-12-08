@@ -28,10 +28,12 @@ export type AggregateCondominium = {
 
 export type CondominiumAvgAggregateOutputType = {
   customPriceOverride: runtime.Decimal | null
+  maxUsersPerHouse: number | null
 }
 
 export type CondominiumSumAggregateOutputType = {
   customPriceOverride: runtime.Decimal | null
+  maxUsersPerHouse: number | null
 }
 
 export type CondominiumMinAggregateOutputType = {
@@ -47,6 +49,7 @@ export type CondominiumMinAggregateOutputType = {
   isTrial: boolean | null
   customPriceOverride: runtime.Decimal | null
   isDisabled: boolean | null
+  maxUsersPerHouse: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -64,6 +67,7 @@ export type CondominiumMaxAggregateOutputType = {
   isTrial: boolean | null
   customPriceOverride: runtime.Decimal | null
   isDisabled: boolean | null
+  maxUsersPerHouse: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -81,6 +85,7 @@ export type CondominiumCountAggregateOutputType = {
   isTrial: number
   customPriceOverride: number
   isDisabled: number
+  maxUsersPerHouse: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -89,10 +94,12 @@ export type CondominiumCountAggregateOutputType = {
 
 export type CondominiumAvgAggregateInputType = {
   customPriceOverride?: true
+  maxUsersPerHouse?: true
 }
 
 export type CondominiumSumAggregateInputType = {
   customPriceOverride?: true
+  maxUsersPerHouse?: true
 }
 
 export type CondominiumMinAggregateInputType = {
@@ -108,6 +115,7 @@ export type CondominiumMinAggregateInputType = {
   isTrial?: true
   customPriceOverride?: true
   isDisabled?: true
+  maxUsersPerHouse?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -125,6 +133,7 @@ export type CondominiumMaxAggregateInputType = {
   isTrial?: true
   customPriceOverride?: true
   isDisabled?: true
+  maxUsersPerHouse?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -142,6 +151,7 @@ export type CondominiumCountAggregateInputType = {
   isTrial?: true
   customPriceOverride?: true
   isDisabled?: true
+  maxUsersPerHouse?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -246,6 +256,7 @@ export type CondominiumGroupByOutputType = {
   isTrial: boolean
   customPriceOverride: runtime.Decimal | null
   isDisabled: boolean
+  maxUsersPerHouse: number | null
   createdAt: Date
   updatedAt: Date
   _count: CondominiumCountAggregateOutputType | null
@@ -286,6 +297,7 @@ export type CondominiumWhereInput = {
   isTrial?: Prisma.BoolFilter<"Condominium"> | boolean
   customPriceOverride?: Prisma.DecimalNullableFilter<"Condominium"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFilter<"Condominium"> | boolean
+  maxUsersPerHouse?: Prisma.IntNullableFilter<"Condominium"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
   houses?: Prisma.HouseListRelationFilter
@@ -295,6 +307,7 @@ export type CondominiumWhereInput = {
   parcels?: Prisma.ParcelDeliveryListRelationFilter
   generalProviderAccesses?: Prisma.GeneralProviderAccessListRelationFilter
   billingConfig?: Prisma.XOR<Prisma.CondominiumBillingConfigNullableScalarRelationFilter, Prisma.CondominiumBillingConfigWhereInput> | null
+  securityConfig?: Prisma.XOR<Prisma.CondominiumSecurityConfigNullableScalarRelationFilter, Prisma.CondominiumSecurityConfigWhereInput> | null
   expenses?: Prisma.ExpenseListRelationFilter
   extraIncomes?: Prisma.ExtraIncomeListRelationFilter
   transparencyConfig?: Prisma.XOR<Prisma.CondominiumTransparencyConfigNullableScalarRelationFilter, Prisma.CondominiumTransparencyConfigWhereInput> | null
@@ -324,6 +337,7 @@ export type CondominiumOrderByWithRelationInput = {
   isTrial?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrderInput | Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
+  maxUsersPerHouse?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   houses?: Prisma.HouseOrderByRelationAggregateInput
@@ -333,6 +347,7 @@ export type CondominiumOrderByWithRelationInput = {
   parcels?: Prisma.ParcelDeliveryOrderByRelationAggregateInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessOrderByRelationAggregateInput
   billingConfig?: Prisma.CondominiumBillingConfigOrderByWithRelationInput
+  securityConfig?: Prisma.CondominiumSecurityConfigOrderByWithRelationInput
   expenses?: Prisma.ExpenseOrderByRelationAggregateInput
   extraIncomes?: Prisma.ExtraIncomeOrderByRelationAggregateInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigOrderByWithRelationInput
@@ -365,6 +380,7 @@ export type CondominiumWhereUniqueInput = Prisma.AtLeast<{
   isTrial?: Prisma.BoolFilter<"Condominium"> | boolean
   customPriceOverride?: Prisma.DecimalNullableFilter<"Condominium"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFilter<"Condominium"> | boolean
+  maxUsersPerHouse?: Prisma.IntNullableFilter<"Condominium"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
   houses?: Prisma.HouseListRelationFilter
@@ -374,6 +390,7 @@ export type CondominiumWhereUniqueInput = Prisma.AtLeast<{
   parcels?: Prisma.ParcelDeliveryListRelationFilter
   generalProviderAccesses?: Prisma.GeneralProviderAccessListRelationFilter
   billingConfig?: Prisma.XOR<Prisma.CondominiumBillingConfigNullableScalarRelationFilter, Prisma.CondominiumBillingConfigWhereInput> | null
+  securityConfig?: Prisma.XOR<Prisma.CondominiumSecurityConfigNullableScalarRelationFilter, Prisma.CondominiumSecurityConfigWhereInput> | null
   expenses?: Prisma.ExpenseListRelationFilter
   extraIncomes?: Prisma.ExtraIncomeListRelationFilter
   transparencyConfig?: Prisma.XOR<Prisma.CondominiumTransparencyConfigNullableScalarRelationFilter, Prisma.CondominiumTransparencyConfigWhereInput> | null
@@ -403,6 +420,7 @@ export type CondominiumOrderByWithAggregationInput = {
   isTrial?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrderInput | Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
+  maxUsersPerHouse?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CondominiumCountOrderByAggregateInput
@@ -428,6 +446,7 @@ export type CondominiumScalarWhereWithAggregatesInput = {
   isTrial?: Prisma.BoolWithAggregatesFilter<"Condominium"> | boolean
   customPriceOverride?: Prisma.DecimalNullableWithAggregatesFilter<"Condominium"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolWithAggregatesFilter<"Condominium"> | boolean
+  maxUsersPerHouse?: Prisma.IntNullableWithAggregatesFilter<"Condominium"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Condominium"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Condominium"> | Date | string
 }
@@ -444,6 +463,7 @@ export type CondominiumCreateInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -453,6 +473,7 @@ export type CondominiumCreateInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -482,6 +503,7 @@ export type CondominiumUncheckedCreateInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -491,6 +513,7 @@ export type CondominiumUncheckedCreateInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -518,6 +541,7 @@ export type CondominiumUpdateInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -527,6 +551,7 @@ export type CondominiumUpdateInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -556,6 +581,7 @@ export type CondominiumUncheckedUpdateInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -565,6 +591,7 @@ export type CondominiumUncheckedUpdateInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -593,6 +620,7 @@ export type CondominiumCreateManyInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -609,6 +637,7 @@ export type CondominiumUpdateManyMutationInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -626,6 +655,7 @@ export type CondominiumUncheckedUpdateManyInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -643,12 +673,14 @@ export type CondominiumCountOrderByAggregateInput = {
   isTrial?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
+  maxUsersPerHouse?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type CondominiumAvgOrderByAggregateInput = {
   customPriceOverride?: Prisma.SortOrder
+  maxUsersPerHouse?: Prisma.SortOrder
 }
 
 export type CondominiumMaxOrderByAggregateInput = {
@@ -664,6 +696,7 @@ export type CondominiumMaxOrderByAggregateInput = {
   isTrial?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
+  maxUsersPerHouse?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -681,12 +714,14 @@ export type CondominiumMinOrderByAggregateInput = {
   isTrial?: Prisma.SortOrder
   customPriceOverride?: Prisma.SortOrder
   isDisabled?: Prisma.SortOrder
+  maxUsersPerHouse?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type CondominiumSumOrderByAggregateInput = {
   customPriceOverride?: Prisma.SortOrder
+  maxUsersPerHouse?: Prisma.SortOrder
 }
 
 export type CondominiumListRelationFilter = {
@@ -727,6 +762,14 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
   multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -845,6 +888,20 @@ export type CondominiumUpdateOneRequiredWithoutGeneralProviderAccessesNestedInpu
   upsert?: Prisma.CondominiumUpsertWithoutGeneralProviderAccessesInput
   connect?: Prisma.CondominiumWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CondominiumUpdateToOneWithWhereWithoutGeneralProviderAccessesInput, Prisma.CondominiumUpdateWithoutGeneralProviderAccessesInput>, Prisma.CondominiumUncheckedUpdateWithoutGeneralProviderAccessesInput>
+}
+
+export type CondominiumCreateNestedOneWithoutSecurityConfigInput = {
+  create?: Prisma.XOR<Prisma.CondominiumCreateWithoutSecurityConfigInput, Prisma.CondominiumUncheckedCreateWithoutSecurityConfigInput>
+  connectOrCreate?: Prisma.CondominiumCreateOrConnectWithoutSecurityConfigInput
+  connect?: Prisma.CondominiumWhereUniqueInput
+}
+
+export type CondominiumUpdateOneRequiredWithoutSecurityConfigNestedInput = {
+  create?: Prisma.XOR<Prisma.CondominiumCreateWithoutSecurityConfigInput, Prisma.CondominiumUncheckedCreateWithoutSecurityConfigInput>
+  connectOrCreate?: Prisma.CondominiumCreateOrConnectWithoutSecurityConfigInput
+  upsert?: Prisma.CondominiumUpsertWithoutSecurityConfigInput
+  connect?: Prisma.CondominiumWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CondominiumUpdateToOneWithWhereWithoutSecurityConfigInput, Prisma.CondominiumUpdateWithoutSecurityConfigInput>, Prisma.CondominiumUncheckedUpdateWithoutSecurityConfigInput>
 }
 
 export type CondominiumCreateNestedOneWithoutMaintenanceChargesInput = {
@@ -1069,6 +1126,7 @@ export type CondominiumCreateWithoutPlanInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -1078,6 +1136,7 @@ export type CondominiumCreateWithoutPlanInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -1105,6 +1164,7 @@ export type CondominiumUncheckedCreateWithoutPlanInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -1114,6 +1174,7 @@ export type CondominiumUncheckedCreateWithoutPlanInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -1171,6 +1232,7 @@ export type CondominiumScalarWhereInput = {
   isTrial?: Prisma.BoolFilter<"Condominium"> | boolean
   customPriceOverride?: Prisma.DecimalNullableFilter<"Condominium"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFilter<"Condominium"> | boolean
+  maxUsersPerHouse?: Prisma.IntNullableFilter<"Condominium"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Condominium"> | Date | string
 }
@@ -1187,6 +1249,7 @@ export type CondominiumCreateWithoutAdminsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -1195,6 +1258,7 @@ export type CondominiumCreateWithoutAdminsInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -1224,6 +1288,7 @@ export type CondominiumUncheckedCreateWithoutAdminsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -1232,6 +1297,7 @@ export type CondominiumUncheckedCreateWithoutAdminsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -1275,6 +1341,7 @@ export type CondominiumUpdateWithoutAdminsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -1283,6 +1350,7 @@ export type CondominiumUpdateWithoutAdminsInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -1312,6 +1380,7 @@ export type CondominiumUncheckedUpdateWithoutAdminsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -1320,6 +1389,7 @@ export type CondominiumUncheckedUpdateWithoutAdminsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -1347,6 +1417,7 @@ export type CondominiumCreateWithoutHousesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   admins?: Prisma.UserCreateNestedManyWithoutCondominiumInput
@@ -1355,6 +1426,7 @@ export type CondominiumCreateWithoutHousesInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -1384,6 +1456,7 @@ export type CondominiumUncheckedCreateWithoutHousesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   admins?: Prisma.UserUncheckedCreateNestedManyWithoutCondominiumInput
@@ -1392,6 +1465,7 @@ export type CondominiumUncheckedCreateWithoutHousesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -1435,6 +1509,7 @@ export type CondominiumUpdateWithoutHousesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   admins?: Prisma.UserUpdateManyWithoutCondominiumNestedInput
@@ -1443,6 +1518,7 @@ export type CondominiumUpdateWithoutHousesInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -1472,6 +1548,7 @@ export type CondominiumUncheckedUpdateWithoutHousesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   admins?: Prisma.UserUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -1480,6 +1557,7 @@ export type CondominiumUncheckedUpdateWithoutHousesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -1507,6 +1585,7 @@ export type CondominiumCreateWithoutResidentProfilesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -1515,6 +1594,7 @@ export type CondominiumCreateWithoutResidentProfilesInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -1544,6 +1624,7 @@ export type CondominiumUncheckedCreateWithoutResidentProfilesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -1552,6 +1633,7 @@ export type CondominiumUncheckedCreateWithoutResidentProfilesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -1595,6 +1677,7 @@ export type CondominiumUpdateWithoutResidentProfilesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -1603,6 +1686,7 @@ export type CondominiumUpdateWithoutResidentProfilesInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -1632,6 +1716,7 @@ export type CondominiumUncheckedUpdateWithoutResidentProfilesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -1640,6 +1725,7 @@ export type CondominiumUncheckedUpdateWithoutResidentProfilesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -1667,6 +1753,7 @@ export type CondominiumCreateWithoutParcelsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -1675,6 +1762,7 @@ export type CondominiumCreateWithoutParcelsInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -1704,6 +1792,7 @@ export type CondominiumUncheckedCreateWithoutParcelsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -1712,6 +1801,7 @@ export type CondominiumUncheckedCreateWithoutParcelsInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -1755,6 +1845,7 @@ export type CondominiumUpdateWithoutParcelsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -1763,6 +1854,7 @@ export type CondominiumUpdateWithoutParcelsInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -1792,6 +1884,7 @@ export type CondominiumUncheckedUpdateWithoutParcelsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -1800,6 +1893,7 @@ export type CondominiumUncheckedUpdateWithoutParcelsInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -1827,6 +1921,7 @@ export type CondominiumCreateWithoutGeneralProviderAccessesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -1835,6 +1930,7 @@ export type CondominiumCreateWithoutGeneralProviderAccessesInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeCreateNestedManyWithoutCondominiumInput
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -1864,6 +1960,7 @@ export type CondominiumUncheckedCreateWithoutGeneralProviderAccessesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -1872,6 +1969,7 @@ export type CondominiumUncheckedCreateWithoutGeneralProviderAccessesInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeUncheckedCreateNestedManyWithoutCondominiumInput
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -1915,6 +2013,7 @@ export type CondominiumUpdateWithoutGeneralProviderAccessesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -1923,6 +2022,7 @@ export type CondominiumUpdateWithoutGeneralProviderAccessesInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeUpdateManyWithoutCondominiumNestedInput
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -1952,6 +2052,7 @@ export type CondominiumUncheckedUpdateWithoutGeneralProviderAccessesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -1959,6 +2060,175 @@ export type CondominiumUncheckedUpdateWithoutGeneralProviderAccessesInput = {
   residentProfiles?: Prisma.ResidentProfileUncheckedUpdateManyWithoutCondominiumNestedInput
   maintenanceCharges?: Prisma.MaintenanceChargeUncheckedUpdateManyWithoutCondominiumNestedInput
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
+  billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
+  extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
+  transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  extraordinaryFees?: Prisma.ExtraordinaryFeeUncheckedUpdateManyWithoutCondominiumNestedInput
+  standContacts?: Prisma.StandContactUncheckedUpdateManyWithoutCondominiumNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutCondominiumNestedInput
+  surveys?: Prisma.SurveyUncheckedUpdateManyWithoutCondominiumNestedInput
+  officialDocuments?: Prisma.OfficialDocumentUncheckedUpdateManyWithoutCondominiumNestedInput
+  amenities?: Prisma.AmenityUncheckedUpdateManyWithoutCondominiumNestedInput
+  amenityBlockPeriods?: Prisma.AmenityBlockPeriodUncheckedUpdateManyWithoutCondominiumNestedInput
+  amenityReservations?: Prisma.AmenityReservationUncheckedUpdateManyWithoutCondominiumNestedInput
+  serviceProviders?: Prisma.ServiceProviderUncheckedUpdateManyWithoutCondominiumNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutCondominiumNestedInput
+}
+
+export type CondominiumCreateWithoutSecurityConfigInput = {
+  id?: string
+  key: string
+  name: string
+  description?: string | null
+  googleMapsUrl?: string | null
+  address?: string | null
+  contactPhone?: string | null
+  contactEmail?: string | null
+  isTrial?: boolean
+  customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDisabled?: boolean
+  maxUsersPerHouse?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
+  admins?: Prisma.UserCreateNestedManyWithoutCondominiumInput
+  residentProfiles?: Prisma.ResidentProfileCreateNestedManyWithoutCondominiumInput
+  maintenanceCharges?: Prisma.MaintenanceChargeCreateNestedManyWithoutCondominiumInput
+  parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
+  generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
+  billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
+  extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
+  transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
+  extraordinaryFees?: Prisma.ExtraordinaryFeeCreateNestedManyWithoutCondominiumInput
+  standContacts?: Prisma.StandContactCreateNestedManyWithoutCondominiumInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutCondominiumInput
+  surveys?: Prisma.SurveyCreateNestedManyWithoutCondominiumInput
+  officialDocuments?: Prisma.OfficialDocumentCreateNestedManyWithoutCondominiumInput
+  amenities?: Prisma.AmenityCreateNestedManyWithoutCondominiumInput
+  amenityBlockPeriods?: Prisma.AmenityBlockPeriodCreateNestedManyWithoutCondominiumInput
+  amenityReservations?: Prisma.AmenityReservationCreateNestedManyWithoutCondominiumInput
+  serviceProviders?: Prisma.ServiceProviderCreateNestedManyWithoutCondominiumInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutCondominiumInput
+  plan?: Prisma.SubscriptionPlanCreateNestedOneWithoutCondominiumsInput
+}
+
+export type CondominiumUncheckedCreateWithoutSecurityConfigInput = {
+  id?: string
+  key: string
+  name: string
+  description?: string | null
+  googleMapsUrl?: string | null
+  address?: string | null
+  contactPhone?: string | null
+  contactEmail?: string | null
+  planId?: string | null
+  isTrial?: boolean
+  customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDisabled?: boolean
+  maxUsersPerHouse?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
+  admins?: Prisma.UserUncheckedCreateNestedManyWithoutCondominiumInput
+  residentProfiles?: Prisma.ResidentProfileUncheckedCreateNestedManyWithoutCondominiumInput
+  maintenanceCharges?: Prisma.MaintenanceChargeUncheckedCreateNestedManyWithoutCondominiumInput
+  parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
+  generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
+  billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
+  extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
+  transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  extraordinaryFees?: Prisma.ExtraordinaryFeeUncheckedCreateNestedManyWithoutCondominiumInput
+  standContacts?: Prisma.StandContactUncheckedCreateNestedManyWithoutCondominiumInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCondominiumInput
+  surveys?: Prisma.SurveyUncheckedCreateNestedManyWithoutCondominiumInput
+  officialDocuments?: Prisma.OfficialDocumentUncheckedCreateNestedManyWithoutCondominiumInput
+  amenities?: Prisma.AmenityUncheckedCreateNestedManyWithoutCondominiumInput
+  amenityBlockPeriods?: Prisma.AmenityBlockPeriodUncheckedCreateNestedManyWithoutCondominiumInput
+  amenityReservations?: Prisma.AmenityReservationUncheckedCreateNestedManyWithoutCondominiumInput
+  serviceProviders?: Prisma.ServiceProviderUncheckedCreateNestedManyWithoutCondominiumInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutCondominiumInput
+}
+
+export type CondominiumCreateOrConnectWithoutSecurityConfigInput = {
+  where: Prisma.CondominiumWhereUniqueInput
+  create: Prisma.XOR<Prisma.CondominiumCreateWithoutSecurityConfigInput, Prisma.CondominiumUncheckedCreateWithoutSecurityConfigInput>
+}
+
+export type CondominiumUpsertWithoutSecurityConfigInput = {
+  update: Prisma.XOR<Prisma.CondominiumUpdateWithoutSecurityConfigInput, Prisma.CondominiumUncheckedUpdateWithoutSecurityConfigInput>
+  create: Prisma.XOR<Prisma.CondominiumCreateWithoutSecurityConfigInput, Prisma.CondominiumUncheckedCreateWithoutSecurityConfigInput>
+  where?: Prisma.CondominiumWhereInput
+}
+
+export type CondominiumUpdateToOneWithWhereWithoutSecurityConfigInput = {
+  where?: Prisma.CondominiumWhereInput
+  data: Prisma.XOR<Prisma.CondominiumUpdateWithoutSecurityConfigInput, Prisma.CondominiumUncheckedUpdateWithoutSecurityConfigInput>
+}
+
+export type CondominiumUpdateWithoutSecurityConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleMapsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
+  admins?: Prisma.UserUpdateManyWithoutCondominiumNestedInput
+  residentProfiles?: Prisma.ResidentProfileUpdateManyWithoutCondominiumNestedInput
+  maintenanceCharges?: Prisma.MaintenanceChargeUpdateManyWithoutCondominiumNestedInput
+  parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
+  generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
+  billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
+  extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
+  transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
+  extraordinaryFees?: Prisma.ExtraordinaryFeeUpdateManyWithoutCondominiumNestedInput
+  standContacts?: Prisma.StandContactUpdateManyWithoutCondominiumNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutCondominiumNestedInput
+  surveys?: Prisma.SurveyUpdateManyWithoutCondominiumNestedInput
+  officialDocuments?: Prisma.OfficialDocumentUpdateManyWithoutCondominiumNestedInput
+  amenities?: Prisma.AmenityUpdateManyWithoutCondominiumNestedInput
+  amenityBlockPeriods?: Prisma.AmenityBlockPeriodUpdateManyWithoutCondominiumNestedInput
+  amenityReservations?: Prisma.AmenityReservationUpdateManyWithoutCondominiumNestedInput
+  serviceProviders?: Prisma.ServiceProviderUpdateManyWithoutCondominiumNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutCondominiumNestedInput
+  plan?: Prisma.SubscriptionPlanUpdateOneWithoutCondominiumsNestedInput
+}
+
+export type CondominiumUncheckedUpdateWithoutSecurityConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleMapsUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
+  admins?: Prisma.UserUncheckedUpdateManyWithoutCondominiumNestedInput
+  residentProfiles?: Prisma.ResidentProfileUncheckedUpdateManyWithoutCondominiumNestedInput
+  maintenanceCharges?: Prisma.MaintenanceChargeUncheckedUpdateManyWithoutCondominiumNestedInput
+  parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
+  generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -1987,6 +2257,7 @@ export type CondominiumCreateWithoutMaintenanceChargesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -1995,6 +2266,7 @@ export type CondominiumCreateWithoutMaintenanceChargesInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -2024,6 +2296,7 @@ export type CondominiumUncheckedCreateWithoutMaintenanceChargesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2032,6 +2305,7 @@ export type CondominiumUncheckedCreateWithoutMaintenanceChargesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -2075,6 +2349,7 @@ export type CondominiumUpdateWithoutMaintenanceChargesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -2083,6 +2358,7 @@ export type CondominiumUpdateWithoutMaintenanceChargesInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -2112,6 +2388,7 @@ export type CondominiumUncheckedUpdateWithoutMaintenanceChargesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2120,6 +2397,7 @@ export type CondominiumUncheckedUpdateWithoutMaintenanceChargesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -2147,6 +2425,7 @@ export type CondominiumCreateWithoutBillingConfigInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -2155,6 +2434,7 @@ export type CondominiumCreateWithoutBillingConfigInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeCreateNestedManyWithoutCondominiumInput
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -2184,6 +2464,7 @@ export type CondominiumUncheckedCreateWithoutBillingConfigInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2192,6 +2473,7 @@ export type CondominiumUncheckedCreateWithoutBillingConfigInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeUncheckedCreateNestedManyWithoutCondominiumInput
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -2235,6 +2517,7 @@ export type CondominiumUpdateWithoutBillingConfigInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -2243,6 +2526,7 @@ export type CondominiumUpdateWithoutBillingConfigInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeUpdateManyWithoutCondominiumNestedInput
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -2272,6 +2556,7 @@ export type CondominiumUncheckedUpdateWithoutBillingConfigInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2280,6 +2565,7 @@ export type CondominiumUncheckedUpdateWithoutBillingConfigInput = {
   maintenanceCharges?: Prisma.MaintenanceChargeUncheckedUpdateManyWithoutCondominiumNestedInput
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -2307,6 +2593,7 @@ export type CondominiumCreateWithoutExpensesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -2316,6 +2603,7 @@ export type CondominiumCreateWithoutExpensesInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeCreateNestedManyWithoutCondominiumInput
@@ -2344,6 +2632,7 @@ export type CondominiumUncheckedCreateWithoutExpensesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2353,6 +2642,7 @@ export type CondominiumUncheckedCreateWithoutExpensesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2395,6 +2685,7 @@ export type CondominiumUpdateWithoutExpensesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -2404,6 +2695,7 @@ export type CondominiumUpdateWithoutExpensesInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUpdateManyWithoutCondominiumNestedInput
@@ -2432,6 +2724,7 @@ export type CondominiumUncheckedUpdateWithoutExpensesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2441,6 +2734,7 @@ export type CondominiumUncheckedUpdateWithoutExpensesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2467,6 +2761,7 @@ export type CondominiumCreateWithoutExtraIncomesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -2476,6 +2771,7 @@ export type CondominiumCreateWithoutExtraIncomesInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeCreateNestedManyWithoutCondominiumInput
@@ -2504,6 +2800,7 @@ export type CondominiumUncheckedCreateWithoutExtraIncomesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2513,6 +2810,7 @@ export type CondominiumUncheckedCreateWithoutExtraIncomesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2555,6 +2853,7 @@ export type CondominiumUpdateWithoutExtraIncomesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -2564,6 +2863,7 @@ export type CondominiumUpdateWithoutExtraIncomesInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUpdateManyWithoutCondominiumNestedInput
@@ -2592,6 +2892,7 @@ export type CondominiumUncheckedUpdateWithoutExtraIncomesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2601,6 +2902,7 @@ export type CondominiumUncheckedUpdateWithoutExtraIncomesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2627,6 +2929,7 @@ export type CondominiumCreateWithoutTransparencyConfigInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -2636,6 +2939,7 @@ export type CondominiumCreateWithoutTransparencyConfigInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeCreateNestedManyWithoutCondominiumInput
@@ -2664,6 +2968,7 @@ export type CondominiumUncheckedCreateWithoutTransparencyConfigInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2673,6 +2978,7 @@ export type CondominiumUncheckedCreateWithoutTransparencyConfigInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2715,6 +3021,7 @@ export type CondominiumUpdateWithoutTransparencyConfigInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -2724,6 +3031,7 @@ export type CondominiumUpdateWithoutTransparencyConfigInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUpdateManyWithoutCondominiumNestedInput
@@ -2752,6 +3060,7 @@ export type CondominiumUncheckedUpdateWithoutTransparencyConfigInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2761,6 +3070,7 @@ export type CondominiumUncheckedUpdateWithoutTransparencyConfigInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   extraordinaryFees?: Prisma.ExtraordinaryFeeUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2787,6 +3097,7 @@ export type CondominiumCreateWithoutExtraordinaryFeesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -2796,6 +3107,7 @@ export type CondominiumCreateWithoutExtraordinaryFeesInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -2824,6 +3136,7 @@ export type CondominiumUncheckedCreateWithoutExtraordinaryFeesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2833,6 +3146,7 @@ export type CondominiumUncheckedCreateWithoutExtraordinaryFeesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -2875,6 +3189,7 @@ export type CondominiumUpdateWithoutExtraordinaryFeesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -2884,6 +3199,7 @@ export type CondominiumUpdateWithoutExtraordinaryFeesInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -2912,6 +3228,7 @@ export type CondominiumUncheckedUpdateWithoutExtraordinaryFeesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -2921,6 +3238,7 @@ export type CondominiumUncheckedUpdateWithoutExtraordinaryFeesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -2947,6 +3265,7 @@ export type CondominiumCreateWithoutStandContactsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -2956,6 +3275,7 @@ export type CondominiumCreateWithoutStandContactsInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -2984,6 +3304,7 @@ export type CondominiumUncheckedCreateWithoutStandContactsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -2993,6 +3314,7 @@ export type CondominiumUncheckedCreateWithoutStandContactsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -3035,6 +3357,7 @@ export type CondominiumUpdateWithoutStandContactsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -3044,6 +3367,7 @@ export type CondominiumUpdateWithoutStandContactsInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -3072,6 +3396,7 @@ export type CondominiumUncheckedUpdateWithoutStandContactsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -3081,6 +3406,7 @@ export type CondominiumUncheckedUpdateWithoutStandContactsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -3107,6 +3433,7 @@ export type CondominiumCreateWithoutAnnouncementsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -3116,6 +3443,7 @@ export type CondominiumCreateWithoutAnnouncementsInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -3144,6 +3472,7 @@ export type CondominiumUncheckedCreateWithoutAnnouncementsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -3153,6 +3482,7 @@ export type CondominiumUncheckedCreateWithoutAnnouncementsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -3195,6 +3525,7 @@ export type CondominiumUpdateWithoutAnnouncementsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -3204,6 +3535,7 @@ export type CondominiumUpdateWithoutAnnouncementsInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -3232,6 +3564,7 @@ export type CondominiumUncheckedUpdateWithoutAnnouncementsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -3241,6 +3574,7 @@ export type CondominiumUncheckedUpdateWithoutAnnouncementsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -3267,6 +3601,7 @@ export type CondominiumCreateWithoutSurveysInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -3276,6 +3611,7 @@ export type CondominiumCreateWithoutSurveysInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -3304,6 +3640,7 @@ export type CondominiumUncheckedCreateWithoutSurveysInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -3313,6 +3650,7 @@ export type CondominiumUncheckedCreateWithoutSurveysInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -3355,6 +3693,7 @@ export type CondominiumUpdateWithoutSurveysInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -3364,6 +3703,7 @@ export type CondominiumUpdateWithoutSurveysInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -3392,6 +3732,7 @@ export type CondominiumUncheckedUpdateWithoutSurveysInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -3401,6 +3742,7 @@ export type CondominiumUncheckedUpdateWithoutSurveysInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -3427,6 +3769,7 @@ export type CondominiumCreateWithoutOfficialDocumentsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -3436,6 +3779,7 @@ export type CondominiumCreateWithoutOfficialDocumentsInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -3464,6 +3808,7 @@ export type CondominiumUncheckedCreateWithoutOfficialDocumentsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -3473,6 +3818,7 @@ export type CondominiumUncheckedCreateWithoutOfficialDocumentsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -3515,6 +3861,7 @@ export type CondominiumUpdateWithoutOfficialDocumentsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -3524,6 +3871,7 @@ export type CondominiumUpdateWithoutOfficialDocumentsInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -3552,6 +3900,7 @@ export type CondominiumUncheckedUpdateWithoutOfficialDocumentsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -3561,6 +3910,7 @@ export type CondominiumUncheckedUpdateWithoutOfficialDocumentsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -3587,6 +3937,7 @@ export type CondominiumCreateWithoutAmenitiesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -3596,6 +3947,7 @@ export type CondominiumCreateWithoutAmenitiesInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -3624,6 +3976,7 @@ export type CondominiumUncheckedCreateWithoutAmenitiesInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -3633,6 +3986,7 @@ export type CondominiumUncheckedCreateWithoutAmenitiesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -3675,6 +4029,7 @@ export type CondominiumUpdateWithoutAmenitiesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -3684,6 +4039,7 @@ export type CondominiumUpdateWithoutAmenitiesInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -3712,6 +4068,7 @@ export type CondominiumUncheckedUpdateWithoutAmenitiesInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -3721,6 +4078,7 @@ export type CondominiumUncheckedUpdateWithoutAmenitiesInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -3747,6 +4105,7 @@ export type CondominiumCreateWithoutAmenityBlockPeriodsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -3756,6 +4115,7 @@ export type CondominiumCreateWithoutAmenityBlockPeriodsInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -3784,6 +4144,7 @@ export type CondominiumUncheckedCreateWithoutAmenityBlockPeriodsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -3793,6 +4154,7 @@ export type CondominiumUncheckedCreateWithoutAmenityBlockPeriodsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -3835,6 +4197,7 @@ export type CondominiumUpdateWithoutAmenityBlockPeriodsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -3844,6 +4207,7 @@ export type CondominiumUpdateWithoutAmenityBlockPeriodsInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -3872,6 +4236,7 @@ export type CondominiumUncheckedUpdateWithoutAmenityBlockPeriodsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -3881,6 +4246,7 @@ export type CondominiumUncheckedUpdateWithoutAmenityBlockPeriodsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -3907,6 +4273,7 @@ export type CondominiumCreateWithoutAmenityReservationsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -3916,6 +4283,7 @@ export type CondominiumCreateWithoutAmenityReservationsInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -3944,6 +4312,7 @@ export type CondominiumUncheckedCreateWithoutAmenityReservationsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -3953,6 +4322,7 @@ export type CondominiumUncheckedCreateWithoutAmenityReservationsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -3995,6 +4365,7 @@ export type CondominiumUpdateWithoutAmenityReservationsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -4004,6 +4375,7 @@ export type CondominiumUpdateWithoutAmenityReservationsInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -4032,6 +4404,7 @@ export type CondominiumUncheckedUpdateWithoutAmenityReservationsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -4041,6 +4414,7 @@ export type CondominiumUncheckedUpdateWithoutAmenityReservationsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -4067,6 +4441,7 @@ export type CondominiumCreateWithoutServiceProvidersInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -4076,6 +4451,7 @@ export type CondominiumCreateWithoutServiceProvidersInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -4104,6 +4480,7 @@ export type CondominiumUncheckedCreateWithoutServiceProvidersInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -4113,6 +4490,7 @@ export type CondominiumUncheckedCreateWithoutServiceProvidersInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -4155,6 +4533,7 @@ export type CondominiumUpdateWithoutServiceProvidersInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -4164,6 +4543,7 @@ export type CondominiumUpdateWithoutServiceProvidersInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -4192,6 +4572,7 @@ export type CondominiumUncheckedUpdateWithoutServiceProvidersInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -4201,6 +4582,7 @@ export type CondominiumUncheckedUpdateWithoutServiceProvidersInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -4227,6 +4609,7 @@ export type CondominiumCreateWithoutTicketsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseCreateNestedManyWithoutCondominiumInput
@@ -4236,6 +4619,7 @@ export type CondominiumCreateWithoutTicketsInput = {
   parcels?: Prisma.ParcelDeliveryCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigCreateNestedOneWithoutCondominiumInput
@@ -4264,6 +4648,7 @@ export type CondominiumUncheckedCreateWithoutTicketsInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   houses?: Prisma.HouseUncheckedCreateNestedManyWithoutCondominiumInput
@@ -4273,6 +4658,7 @@ export type CondominiumUncheckedCreateWithoutTicketsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCondominiumInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutCondominiumInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedCreateNestedOneWithoutCondominiumInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedCreateNestedOneWithoutCondominiumInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCondominiumInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCondominiumInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedCreateNestedOneWithoutCondominiumInput
@@ -4315,6 +4701,7 @@ export type CondominiumUpdateWithoutTicketsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -4324,6 +4711,7 @@ export type CondominiumUpdateWithoutTicketsInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -4352,6 +4740,7 @@ export type CondominiumUncheckedUpdateWithoutTicketsInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -4361,6 +4750,7 @@ export type CondominiumUncheckedUpdateWithoutTicketsInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -4387,6 +4777,7 @@ export type CondominiumCreateManyPlanInput = {
   isTrial?: boolean
   customPriceOverride?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: boolean
+  maxUsersPerHouse?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -4403,6 +4794,7 @@ export type CondominiumUpdateWithoutPlanInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUpdateManyWithoutCondominiumNestedInput
@@ -4412,6 +4804,7 @@ export type CondominiumUpdateWithoutPlanInput = {
   parcels?: Prisma.ParcelDeliveryUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUpdateOneWithoutCondominiumNestedInput
@@ -4439,6 +4832,7 @@ export type CondominiumUncheckedUpdateWithoutPlanInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   houses?: Prisma.HouseUncheckedUpdateManyWithoutCondominiumNestedInput
@@ -4448,6 +4842,7 @@ export type CondominiumUncheckedUpdateWithoutPlanInput = {
   parcels?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCondominiumNestedInput
   generalProviderAccesses?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutCondominiumNestedInput
   billingConfig?: Prisma.CondominiumBillingConfigUncheckedUpdateOneWithoutCondominiumNestedInput
+  securityConfig?: Prisma.CondominiumSecurityConfigUncheckedUpdateOneWithoutCondominiumNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCondominiumNestedInput
   extraIncomes?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCondominiumNestedInput
   transparencyConfig?: Prisma.CondominiumTransparencyConfigUncheckedUpdateOneWithoutCondominiumNestedInput
@@ -4475,6 +4870,7 @@ export type CondominiumUncheckedUpdateManyWithoutPlanInput = {
   isTrial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customPriceOverride?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isDisabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxUsersPerHouse?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -4676,6 +5072,7 @@ export type CondominiumSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   isTrial?: boolean
   customPriceOverride?: boolean
   isDisabled?: boolean
+  maxUsersPerHouse?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   houses?: boolean | Prisma.Condominium$housesArgs<ExtArgs>
@@ -4685,6 +5082,7 @@ export type CondominiumSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   parcels?: boolean | Prisma.Condominium$parcelsArgs<ExtArgs>
   generalProviderAccesses?: boolean | Prisma.Condominium$generalProviderAccessesArgs<ExtArgs>
   billingConfig?: boolean | Prisma.Condominium$billingConfigArgs<ExtArgs>
+  securityConfig?: boolean | Prisma.Condominium$securityConfigArgs<ExtArgs>
   expenses?: boolean | Prisma.Condominium$expensesArgs<ExtArgs>
   extraIncomes?: boolean | Prisma.Condominium$extraIncomesArgs<ExtArgs>
   transparencyConfig?: boolean | Prisma.Condominium$transparencyConfigArgs<ExtArgs>
@@ -4715,6 +5113,7 @@ export type CondominiumSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   isTrial?: boolean
   customPriceOverride?: boolean
   isDisabled?: boolean
+  maxUsersPerHouse?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   plan?: boolean | Prisma.Condominium$planArgs<ExtArgs>
@@ -4733,6 +5132,7 @@ export type CondominiumSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   isTrial?: boolean
   customPriceOverride?: boolean
   isDisabled?: boolean
+  maxUsersPerHouse?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   plan?: boolean | Prisma.Condominium$planArgs<ExtArgs>
@@ -4751,11 +5151,12 @@ export type CondominiumSelectScalar = {
   isTrial?: boolean
   customPriceOverride?: boolean
   isDisabled?: boolean
+  maxUsersPerHouse?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CondominiumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "key" | "name" | "description" | "googleMapsUrl" | "address" | "contactPhone" | "contactEmail" | "planId" | "isTrial" | "customPriceOverride" | "isDisabled" | "createdAt" | "updatedAt", ExtArgs["result"]["condominium"]>
+export type CondominiumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "key" | "name" | "description" | "googleMapsUrl" | "address" | "contactPhone" | "contactEmail" | "planId" | "isTrial" | "customPriceOverride" | "isDisabled" | "maxUsersPerHouse" | "createdAt" | "updatedAt", ExtArgs["result"]["condominium"]>
 export type CondominiumInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   houses?: boolean | Prisma.Condominium$housesArgs<ExtArgs>
   admins?: boolean | Prisma.Condominium$adminsArgs<ExtArgs>
@@ -4764,6 +5165,7 @@ export type CondominiumInclude<ExtArgs extends runtime.Types.Extensions.Internal
   parcels?: boolean | Prisma.Condominium$parcelsArgs<ExtArgs>
   generalProviderAccesses?: boolean | Prisma.Condominium$generalProviderAccessesArgs<ExtArgs>
   billingConfig?: boolean | Prisma.Condominium$billingConfigArgs<ExtArgs>
+  securityConfig?: boolean | Prisma.Condominium$securityConfigArgs<ExtArgs>
   expenses?: boolean | Prisma.Condominium$expensesArgs<ExtArgs>
   extraIncomes?: boolean | Prisma.Condominium$extraIncomesArgs<ExtArgs>
   transparencyConfig?: boolean | Prisma.Condominium$transparencyConfigArgs<ExtArgs>
@@ -4797,6 +5199,7 @@ export type $CondominiumPayload<ExtArgs extends runtime.Types.Extensions.Interna
     parcels: Prisma.$ParcelDeliveryPayload<ExtArgs>[]
     generalProviderAccesses: Prisma.$GeneralProviderAccessPayload<ExtArgs>[]
     billingConfig: Prisma.$CondominiumBillingConfigPayload<ExtArgs> | null
+    securityConfig: Prisma.$CondominiumSecurityConfigPayload<ExtArgs> | null
     expenses: Prisma.$ExpensePayload<ExtArgs>[]
     extraIncomes: Prisma.$ExtraIncomePayload<ExtArgs>[]
     transparencyConfig: Prisma.$CondominiumTransparencyConfigPayload<ExtArgs> | null
@@ -4825,6 +5228,7 @@ export type $CondominiumPayload<ExtArgs extends runtime.Types.Extensions.Interna
     isTrial: boolean
     customPriceOverride: runtime.Decimal | null
     isDisabled: boolean
+    maxUsersPerHouse: number | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["condominium"]>
@@ -5228,6 +5632,7 @@ export interface Prisma__CondominiumClient<T, Null = never, ExtArgs extends runt
   parcels<T extends Prisma.Condominium$parcelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Condominium$parcelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParcelDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   generalProviderAccesses<T extends Prisma.Condominium$generalProviderAccessesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Condominium$generalProviderAccessesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GeneralProviderAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billingConfig<T extends Prisma.Condominium$billingConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Condominium$billingConfigArgs<ExtArgs>>): Prisma.Prisma__CondominiumBillingConfigClient<runtime.Types.Result.GetResult<Prisma.$CondominiumBillingConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  securityConfig<T extends Prisma.Condominium$securityConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Condominium$securityConfigArgs<ExtArgs>>): Prisma.Prisma__CondominiumSecurityConfigClient<runtime.Types.Result.GetResult<Prisma.$CondominiumSecurityConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   expenses<T extends Prisma.Condominium$expensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Condominium$expensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   extraIncomes<T extends Prisma.Condominium$extraIncomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Condominium$extraIncomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExtraIncomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transparencyConfig<T extends Prisma.Condominium$transparencyConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Condominium$transparencyConfigArgs<ExtArgs>>): Prisma.Prisma__CondominiumTransparencyConfigClient<runtime.Types.Result.GetResult<Prisma.$CondominiumTransparencyConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -5283,6 +5688,7 @@ export interface CondominiumFieldRefs {
   readonly isTrial: Prisma.FieldRef<"Condominium", 'Boolean'>
   readonly customPriceOverride: Prisma.FieldRef<"Condominium", 'Decimal'>
   readonly isDisabled: Prisma.FieldRef<"Condominium", 'Boolean'>
+  readonly maxUsersPerHouse: Prisma.FieldRef<"Condominium", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Condominium", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Condominium", 'DateTime'>
 }
@@ -5846,6 +6252,25 @@ export type Condominium$billingConfigArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.CondominiumBillingConfigInclude<ExtArgs> | null
   where?: Prisma.CondominiumBillingConfigWhereInput
+}
+
+/**
+ * Condominium.securityConfig
+ */
+export type Condominium$securityConfigArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CondominiumSecurityConfig
+   */
+  select?: Prisma.CondominiumSecurityConfigSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CondominiumSecurityConfig
+   */
+  omit?: Prisma.CondominiumSecurityConfigOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CondominiumSecurityConfigInclude<ExtArgs> | null
+  where?: Prisma.CondominiumSecurityConfigWhereInput
 }
 
 /**

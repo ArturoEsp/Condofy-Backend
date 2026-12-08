@@ -65,6 +65,7 @@ export const ModelName = {
   AccessLog: 'AccessLog',
   ParcelDelivery: 'ParcelDelivery',
   GeneralProviderAccess: 'GeneralProviderAccess',
+  CondominiumSecurityConfig: 'CondominiumSecurityConfig',
   HouseAccount: 'HouseAccount',
   AccountMovement: 'AccountMovement',
   MaintenanceCharge: 'MaintenanceCharge',
@@ -130,6 +131,7 @@ export const CondominiumScalarFieldEnum = {
   isTrial: 'isTrial',
   customPriceOverride: 'customPriceOverride',
   isDisabled: 'isDisabled',
+  maxUsersPerHouse: 'maxUsersPerHouse',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -298,6 +300,7 @@ export const AccessLogScalarFieldEnum = {
   accessAuthorizationId: 'accessAuthorizationId',
   entryType: 'entryType',
   observations: 'observations',
+  inePhotoKey: 'inePhotoKey',
   userAcceptId: 'userAcceptId',
   date: 'date'
 } as const
@@ -341,6 +344,7 @@ export const GeneralProviderAccessScalarFieldEnum = {
   vehiclePlate: 'vehiclePlate',
   companyPhone: 'companyPhone',
   notes: 'notes',
+  inePhotoKey: 'inePhotoKey',
   status: 'status',
   enteredAt: 'enteredAt',
   entryGuardId: 'entryGuardId',
@@ -352,6 +356,18 @@ export const GeneralProviderAccessScalarFieldEnum = {
 } as const
 
 export type GeneralProviderAccessScalarFieldEnum = (typeof GeneralProviderAccessScalarFieldEnum)[keyof typeof GeneralProviderAccessScalarFieldEnum]
+
+
+export const CondominiumSecurityConfigScalarFieldEnum = {
+  id: 'id',
+  condominiumId: 'condominiumId',
+  generalProvidersInePolicy: 'generalProvidersInePolicy',
+  visitorsInePolicy: 'visitorsInePolicy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CondominiumSecurityConfigScalarFieldEnum = (typeof CondominiumSecurityConfigScalarFieldEnum)[keyof typeof CondominiumSecurityConfigScalarFieldEnum]
 
 
 export const HouseAccountScalarFieldEnum = {

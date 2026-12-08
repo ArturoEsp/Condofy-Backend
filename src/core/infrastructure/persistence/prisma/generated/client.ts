@@ -110,6 +110,11 @@ export type ParcelDelivery = Prisma.ParcelDeliveryModel
  */
 export type GeneralProviderAccess = Prisma.GeneralProviderAccessModel
 /**
+ * Model CondominiumSecurityConfig
+ * 
+ */
+export type CondominiumSecurityConfig = Prisma.CondominiumSecurityConfigModel
+/**
  * Model HouseAccount
  * 
  */

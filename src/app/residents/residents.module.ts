@@ -7,6 +7,8 @@ import { UsersModule } from '../users/users.module';
 import { HousesModule } from '../houses/houses.module';
 import { CoreModule } from '@/core/core.module';
 import { AuthModule } from '../auth/auth.module';
+import { CondominiumsModule } from '../condominiums/condominiums.module';
+import { HouseUserLimitService } from './application/services/house-user-limit.service';
 
 import { CreateResidentUseCase } from './application/use-cases/create-resident.usecase';
 import { CreateUserUseCase } from '../users/application/use-cases/create-user.usecase';
@@ -28,6 +30,7 @@ import { ResidentFamilyController } from './presentation/controllers/resident-fa
   imports: [
     UsersModule,
     HousesModule,
+    CondominiumsModule,
     CoreModule,
     forwardRef(() => AuthModule),
   ],
@@ -39,6 +42,19 @@ import { ResidentFamilyController } from './presentation/controllers/resident-fa
     {
       provide: PROVIDES_NAMES.UserSessionsRepository,
       useClass: UserSessionPrismaRepository,
+    },
+    {
+      provide: HouseUserLimitService,
+      inject: [
+        PROVIDES_NAMES.ResidentsRepository,
+        PROVIDES_NAMES.CondominiumsRepository,
+      ],
+      useFactory: (residentsRepository, condominiumsRepository) => {
+        return new HouseUserLimitService(
+          residentsRepository,
+          condominiumsRepository,
+        );
+      },
     },
     {
       provide: CreateResidentUseCase,
@@ -74,9 +90,18 @@ import { ResidentFamilyController } from './presentation/controllers/resident-fa
       inject: [
         PROVIDES_NAMES.ResidentsRepository,
         PROVIDES_NAMES.HousesRepository,
+        PROVIDES_NAMES.CondominiumsRepository,
       ],
-      useFactory: (residentsRepository, housesRepository) => {
-        return new GetMyHouseUseCase(residentsRepository, housesRepository);
+      useFactory: (
+        residentsRepository,
+        housesRepository,
+        condominiumsRepository,
+      ) => {
+        return new GetMyHouseUseCase(
+          residentsRepository,
+          housesRepository,
+          condominiumsRepository,
+        );
       },
     },
     {
@@ -85,12 +110,19 @@ import { ResidentFamilyController } from './presentation/controllers/resident-fa
         PROVIDES_NAMES.ResidentsRepository,
         CreateUserUseCase,
         PROVIDES_NAMES.UsersRepository,
+        HouseUserLimitService,
       ],
-      useFactory: (repository, createUser, usersRepository) => {
+      useFactory: (
+        repository,
+        createUser,
+        usersRepository,
+        houseUserLimitService,
+      ) => {
         return new CreateFamilyMemberUseCase(
           repository,
           createUser,
           usersRepository,
+          houseUserLimitService,
         );
       },
     },
@@ -122,12 +154,19 @@ import { ResidentFamilyController } from './presentation/controllers/resident-fa
         PROVIDES_NAMES.ResidentsRepository,
         PROVIDES_NAMES.UsersRepository,
         PROVIDES_NAMES.UserSessionsRepository,
+        HouseUserLimitService,
       ],
-      useFactory: (repository, usersRepository, sessionRepository) => {
+      useFactory: (
+        repository,
+        usersRepository,
+        sessionRepository,
+        houseUserLimitService,
+      ) => {
         return new ToggleFamilyMemberStatusUseCase(
           repository,
           usersRepository,
           sessionRepository,
+          houseUserLimitService,
         );
       },
     },

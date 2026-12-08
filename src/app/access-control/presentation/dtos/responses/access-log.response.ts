@@ -73,6 +73,18 @@ export class AccessLogResponse {
   @Expose()
   observations?: string;
 
+  @ApiPropertyOptional({
+    example: 'condominiums/condo-1/access-identifications/uuid_ine.jpg',
+  })
+  @Expose()
+  inePhotoKey?: string;
+
+  @ApiPropertyOptional({
+    example: 'https://storage.example.com/presigned-url',
+  })
+  @Expose()
+  inePhotoUrl?: string;
+
   @ApiProperty({ example: '2026-09-13T12:30:00.000Z' })
   @Expose()
   date: Date;

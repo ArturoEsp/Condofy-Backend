@@ -46,6 +46,7 @@ export class StandGeneralProvidersController {
       vehiclePlate: dto.vehiclePlate,
       companyPhone: dto.companyPhone,
       notes: dto.notes,
+      inePhotoKey: dto.inePhotoKey,
       notifyResidents: dto.notifyResidents,
     });
 

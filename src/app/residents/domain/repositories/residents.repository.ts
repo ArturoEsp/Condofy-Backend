@@ -1,4 +1,5 @@
 import { ResidentEntity } from '../entities/resident.entity';
+import { UserStatus } from '@/core/infrastructure/persistence/prisma/generated/enums';
 
 export type CreateResident = Omit<
   ResidentEntity,
@@ -17,6 +18,7 @@ export type ParamsFindMany = {
   fullText: string;
   condominiumId: string;
   houseId: string;
+  status: UserStatus;
   orderBy: 'asc' | 'desc';
 };
 

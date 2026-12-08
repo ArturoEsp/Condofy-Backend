@@ -17,6 +17,8 @@ export class GeneralProviderResponseMapper {
       vehiclePlate: entity.vehiclePlate || undefined,
       companyPhone: entity.companyPhone || undefined,
       notes: entity.notes || undefined,
+      inePhotoKey: entity.inePhotoKey || undefined,
+      inePhotoUrl: entity.inePhotoUrl || undefined,
       status: entity.status,
       enteredAt: entity.enteredAt,
       entryGuardId: entity.entryGuardId,
@@ -41,6 +43,17 @@ export class GeneralProviderResponseMapper {
       exitNotes: entity.exitNotes || undefined,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,
+    };
+  }
+
+  static toResidentResponse(
+    entity: GeneralProviderAccessEntity,
+  ): GeneralProviderResponse {
+    const response = this.toResponse(entity);
+    return {
+      ...response,
+      inePhotoKey: undefined,
+      inePhotoUrl: undefined,
     };
   }
 

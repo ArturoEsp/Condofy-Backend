@@ -7,6 +7,7 @@ import {
   GeneralProvidersRepository,
   PaginatedGeneralProvidersResult,
 } from '../../domain/repositories/general-providers.repository';
+import { AccessIdentificationStorageService } from '../../domain/services/access-identification-storage.service';
 
 export interface StandGetGeneralProvidersHistoryDto {
   condominiumId: string;
@@ -21,11 +22,25 @@ export interface StandGetGeneralProvidersHistoryDto {
 export class StandGetGeneralProvidersHistoryUseCase {
   constructor(
     private readonly generalProvidersRepository: GeneralProvidersRepository,
+    private readonly accessIdStorageService: AccessIdentificationStorageService,
   ) {}
 
   async execute(
     dto: StandGetGeneralProvidersHistoryDto,
   ): Promise<PaginatedGeneralProvidersResult> {
-    return await this.generalProvidersRepository.findHistory(dto);
+    const result = await this.generalProvidersRepository.findHistory(dto);
+
+    await Promise.all(
+      result.providers.map(async (provider) => {
+        if (provider.inePhotoKey) {
+          provider.inePhotoUrl =
+            await this.accessIdStorageService.resolvePresignedUrl(
+              provider.inePhotoKey,
+            );
+        }
+      }),
+    );
+
+    return result;
   }
 }

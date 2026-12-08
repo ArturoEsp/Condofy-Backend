@@ -34,6 +34,10 @@ export class CondominiumDetailsResponse {
   @Expose()
   contactEmail?: string;
 
+  @ApiPropertyOptional({ nullable: true, example: 5 })
+  @Expose()
+  maxUsersPerHouse?: number | null;
+
   @ApiProperty()
   @Expose()
   createdAt: string;

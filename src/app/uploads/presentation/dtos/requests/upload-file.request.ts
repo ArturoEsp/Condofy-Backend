@@ -7,20 +7,9 @@ import {
   IsOptional,
   IsString,
 } from 'class-validator';
+import { UploadModule } from '@/common/enums/upload-module.enum';
 
-export enum UploadModule {
-  VISITORS = 'visitors',
-  PARCELS = 'parcels',
-  PAYMENTS = 'payments',
-  BRANDING = 'branding',
-  DOCUMENTS = 'documents',
-  ANNOUNCEMENTS = 'announcements',
-  AMENITIES = 'amenities',
-  PROVIDERS = 'providers',
-  SERVICE_PROVIDERS = 'service-providers',
-  TICKETS = 'tickets',
-  GENERAL = 'general',
-}
+export { UploadModule };
 
 export class UploadFileRequest {
   @ApiProperty({
@@ -31,7 +20,7 @@ export class UploadFileRequest {
   })
   @IsEnum(UploadModule, {
     message:
-      'El módulo debe ser uno de: visitors, parcels, payments, branding, documents, announcements, amenities, providers, service-providers, tickets, general',
+      'El módulo debe ser uno de: visitors, parcels, payments, branding, documents, announcements, amenities, providers, service-providers, tickets, access-identifications, general',
   })
   @IsNotEmpty({ message: 'El módulo es requerido' })
   module: UploadModule;

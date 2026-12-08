@@ -21,6 +21,8 @@ export interface GeneralProviderAccessEntity {
   vehiclePlate?: string | null;
   companyPhone?: string | null;
   notes?: string | null;
+  inePhotoKey?: string | null;
+  inePhotoUrl?: string;
   status: GeneralProviderStatus;
   enteredAt: Date;
   entryGuardId: string;

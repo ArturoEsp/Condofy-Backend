@@ -16,6 +16,8 @@ import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiEndpoint } from '@/common/decorators/api-endpoint.decorator';
 import { CondominiumId } from '@/common/decorators/condominium.decorator';
+import { CurrentUser } from '@/common/decorators/current-user.decorator';
+import { AuthUserEntity } from '@/app/auth/domain/entities/auth-user.entity';
 import { PROVIDES_NAMES } from '@/common/enums/provides-names.enums';
 import { StorageService } from '@/core/domain/services/storage.service';
 import {
@@ -38,6 +40,7 @@ const ALLOWED_MIME_TYPES = [
 ];
 
 const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024; // 20 MB
+const ACCESS_ID_ALLOWED_ROLES = new Set(['STAND', 'ADMIN', 'SUPERADMIN']);
 
 @ApiTags('Uploads')
 @Controller(':condominiumKey/uploads')
@@ -81,11 +84,21 @@ export class UploadsController {
   @ApiEndpoint(Docs.uploadFileDoc)
   async uploadFile(
     @CondominiumId() condominiumId: string,
+    @CurrentUser() user: AuthUserEntity,
     @UploadedFile() file: Express.Multer.File,
     @Body() dto: UploadFileRequest,
   ): Promise<UploadFileResponse> {
     if (!file) {
       throw new BadRequestException('No se ha proporcionado ningún archivo');
+    }
+
+    if (
+      dto.module === UploadModule.ACCESS_IDENTIFICATIONS &&
+      !ACCESS_ID_ALLOWED_ROLES.has(user?.role)
+    ) {
+      throw new ForbiddenException(
+        'No tienes permiso para subir documentos de identificación en este módulo',
+      );
     }
 
     if (!ALLOWED_MIME_TYPES.includes(file.mimetype)) {
@@ -101,11 +114,13 @@ export class UploadsController {
     }
 
     const isPublic =
-      dto.isPublic !== undefined
-        ? dto.isPublic
-        : dto.module === UploadModule.BRANDING ||
-          dto.module === UploadModule.PROVIDERS ||
-          dto.module === UploadModule.SERVICE_PROVIDERS;
+      dto.module === UploadModule.ACCESS_IDENTIFICATIONS
+        ? false
+        : dto.isPublic !== undefined
+          ? dto.isPublic
+          : dto.module === UploadModule.BRANDING ||
+            dto.module === UploadModule.PROVIDERS ||
+            dto.module === UploadModule.SERVICE_PROVIDERS;
 
     const path = this.storageService.buildStoragePath({
       condominiumId,
@@ -139,6 +154,7 @@ export class UploadsController {
   @ApiEndpoint(Docs.getPresignedUrlDoc)
   async getPresignedUrl(
     @CondominiumId() condominiumId: string,
+    @CurrentUser() user: AuthUserEntity,
     @Query('key') key: string,
     @Query('expiresIn') expiresIn?: string,
   ): Promise<{ url: string }> {
@@ -153,6 +169,16 @@ export class UploadsController {
       );
     }
 
+    const accessIdPrefix = `${expectedTenantPrefix}${UploadModule.ACCESS_IDENTIFICATIONS}/`;
+    if (
+      key.startsWith(accessIdPrefix) &&
+      !ACCESS_ID_ALLOWED_ROLES.has(user?.role)
+    ) {
+      throw new ForbiddenException(
+        'No tienes permiso para consultar documentos de identificación',
+      );
+    }
+
     const seconds = expiresIn ? parseInt(expiresIn, 10) : 900;
     const url = await this.storageService.getPresignedUrl(key, seconds);
 
@@ -163,6 +189,7 @@ export class UploadsController {
   @ApiEndpoint(Docs.deleteFileDoc)
   async deleteFile(
     @CondominiumId() condominiumId: string,
+    @CurrentUser() user: AuthUserEntity,
     @Query('key') key: string,
   ): Promise<{ success: boolean; message: string }> {
     if (!key) {
@@ -173,6 +200,16 @@ export class UploadsController {
     if (!key.startsWith(expectedTenantPrefix)) {
       throw new ForbiddenException(
         'No tienes permiso para eliminar archivos que no pertenecen a este condominio',
+      );
+    }
+
+    const accessIdPrefix = `${expectedTenantPrefix}${UploadModule.ACCESS_IDENTIFICATIONS}/`;
+    if (
+      key.startsWith(accessIdPrefix) &&
+      !ACCESS_ID_ALLOWED_ROLES.has(user?.role)
+    ) {
+      throw new ForbiddenException(
+        'No tienes permiso para eliminar documentos de identificación',
       );
     }
 

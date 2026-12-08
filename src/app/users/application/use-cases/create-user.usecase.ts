@@ -10,8 +10,10 @@ export class CreateUserUseCase {
   ) {}
 
   async execute(data: CreateUserCommand) {
-    const { password, ...rest } = data;
-    const existEmail = await this.usersRepository.findOneByEmail(data.email);
+    const { password, email, ...rest } = data;
+    const normalizedEmail = email.trim().toLowerCase();
+    const existEmail =
+      await this.usersRepository.findOneByEmail(normalizedEmail);
 
     if (existEmail) throw new EmailExistException();
 
@@ -19,6 +21,7 @@ export class CreateUserUseCase {
 
     return await this.usersRepository.create({
       ...rest,
+      email: normalizedEmail,
       passwordHash,
     });
   }

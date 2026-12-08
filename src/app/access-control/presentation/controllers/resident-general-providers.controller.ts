@@ -24,6 +24,8 @@ export class ResidentGeneralProvidersController {
         condominiumId,
       );
 
-    return providers.map((p) => GeneralProviderResponseMapper.toResponse(p));
+    return providers.map((p) =>
+      GeneralProviderResponseMapper.toResidentResponse(p),
+    );
   }
 }

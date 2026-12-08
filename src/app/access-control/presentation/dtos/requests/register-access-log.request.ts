@@ -33,4 +33,12 @@ export class RegisterAccessLogRequest {
   @IsOptional()
   @IsString()
   observations?: string;
+
+  @ApiPropertyOptional({
+    description: 'Clave de almacenamiento S3/R2 de la fotografía de INE',
+    example: 'condominiums/condo-1/access-identifications/uuid_ine.jpg',
+  })
+  @IsOptional()
+  @IsString()
+  inePhotoKey?: string;
 }

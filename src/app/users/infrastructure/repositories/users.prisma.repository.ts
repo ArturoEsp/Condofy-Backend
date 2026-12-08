@@ -30,8 +30,14 @@ export class UsersPrismaRepository implements UsersRepository {
   }
 
   async findOneByEmail(email: string) {
-    return await this.prismaService.user.findUnique({
-      where: { email },
+    const normalizedEmail = email.trim();
+    return await this.prismaService.user.findFirst({
+      where: {
+        email: {
+          equals: normalizedEmail,
+          mode: 'insensitive',
+        },
+      },
     });
   }
 
