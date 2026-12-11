@@ -14,6 +14,7 @@ import { CreateResidentInHouseRequest } from '../dtos/requests/create-resident-i
 import { UpdateResidentRequest } from '../dtos/requests/update-resident.request';
 import { AdminUpdateResidentPasswordRequest } from '../dtos/requests/admin-update-resident-password.request';
 import { GetListResidentsUseCase } from '../../application/use-cases/get-list-residents.usecase';
+import { GetResidentsStatsUseCase } from '../../application/use-cases/get-residents-stats.usecase';
 import { GetMyHouseUseCase } from '../../application/use-cases/get-my-house.usecase';
 import { ParamsListResidentRequest } from '../dtos/requests/params-list-residents.request';
 import { AuthUserEntity } from '@/app/auth/domain/entities/auth-user.entity';
@@ -24,6 +25,7 @@ export class ResidentsCondominiumController {
   constructor(
     private readonly createResidentUseCase: CreateResidentUseCase,
     private readonly listResidentsUseCase: GetListResidentsUseCase,
+    private readonly getResidentsStatsUseCase: GetResidentsStatsUseCase,
     private readonly getMyHouseUseCase: GetMyHouseUseCase,
     private readonly adminSendResidentResetPasswordUseCase: AdminSendResidentResetPasswordUseCase,
     private readonly adminUpdateResidentPasswordUseCase: AdminUpdateResidentPasswordUseCase,
@@ -50,6 +52,13 @@ export class ResidentsCondominiumController {
     @Query() params: ParamsListResidentRequest,
   ) {
     return await this.listResidentsUseCase.execute(params, condominiumId);
+  }
+
+  @Get('stats')
+  @Roles('ADMIN')
+  @ApiEndpoint(Docs.getResidentsStats)
+  async getResidentsStats(@CondominiumId() condominiumId: string) {
+    return await this.getResidentsStatsUseCase.execute(condominiumId);
   }
 
   @Get('my-house')

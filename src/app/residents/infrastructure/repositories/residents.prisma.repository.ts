@@ -3,7 +3,12 @@ import { ResidentEntity } from '../../domain/entities/resident.entity';
 import ResidentsRepository, {
   CreateResident,
   ParamsFindMany,
+  ResidentsStats,
 } from '../../domain/repositories/residents.repository';
+import {
+  ResidentType,
+  UserStatus,
+} from '@/core/infrastructure/persistence/prisma/generated/enums';
 import { Injectable } from '@nestjs/common';
 import { ResidentEntityMapper } from '../mappers/resident.mapper';
 
@@ -135,5 +140,45 @@ export class ResidentsPrismaRepository implements ResidentsRepository {
         }),
       },
     });
+  }
+
+  async getStats(condominiumId: string): Promise<ResidentsStats> {
+    const [
+      totalResidents,
+      activeResidents,
+      primaryResidents,
+      tenantsAndFamilyResidents,
+    ] = await Promise.all([
+      this.prismaService.residentProfile.count({
+        where: { condominiumId },
+      }),
+      this.prismaService.residentProfile.count({
+        where: {
+          condominiumId,
+          user: { status: UserStatus.ACTIVE },
+        },
+      }),
+      this.prismaService.residentProfile.count({
+        where: {
+          condominiumId,
+          residentType: ResidentType.PRIMARY,
+        },
+      }),
+      this.prismaService.residentProfile.count({
+        where: {
+          condominiumId,
+          residentType: {
+            in: [ResidentType.TENANT, ResidentType.FAMILY_MEMBER],
+          },
+        },
+      }),
+    ]);
+
+    return {
+      totalResidents,
+      activeResidents,
+      primaryResidents,
+      tenantsAndFamilyResidents,
+    };
   }
 }
