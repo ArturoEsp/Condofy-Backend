@@ -44,6 +44,7 @@ import { ResidentGetActiveGeneralProvidersUseCase } from './application/use-case
 import { GeneralProvidersPrismaRepository } from './infrastructure/repositories/general-providers.prisma.repository';
 import { StandContactsPrismaRepository } from './infrastructure/repositories/stand-contacts.prisma.repository';
 import { SecurityConfigPrismaRepository } from './infrastructure/repositories/security-config.prisma.repository';
+import { UserSessionPrismaRepository } from '../auth/infrastructure/repositories/user-session.prisma.repository';
 import { AccessIdentificationStorageHelper } from './infrastructure/services/access-identification-storage.helper';
 
 import { CreateStandContactUseCase } from './application/use-cases/create-stand-contact.usecase';
@@ -97,6 +98,10 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     {
       provide: PROVIDES_NAMES.SecurityConfigRepository,
       useClass: SecurityConfigPrismaRepository,
+    },
+    {
+      provide: PROVIDES_NAMES.UserSessionsRepository,
+      useClass: UserSessionPrismaRepository,
     },
     {
       provide: PROVIDES_NAMES.AccessIdentificationStorageService,
@@ -247,16 +252,22 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     },
     {
       provide: UpdateGuardStatusUseCase,
-      inject: [PROVIDES_NAMES.UsersRepository],
-      useFactory: (usersRepo) => {
-        return new UpdateGuardStatusUseCase(usersRepo);
+      inject: [
+        PROVIDES_NAMES.UsersRepository,
+        PROVIDES_NAMES.UserSessionsRepository,
+      ],
+      useFactory: (usersRepo, userSessionsRepo) => {
+        return new UpdateGuardStatusUseCase(usersRepo, userSessionsRepo);
       },
     },
     {
       provide: DeleteGuardUseCase,
-      inject: [PROVIDES_NAMES.UsersRepository],
-      useFactory: (usersRepo) => {
-        return new DeleteGuardUseCase(usersRepo);
+      inject: [
+        PROVIDES_NAMES.UsersRepository,
+        PROVIDES_NAMES.UserSessionsRepository,
+      ],
+      useFactory: (usersRepo, userSessionsRepo) => {
+        return new DeleteGuardUseCase(usersRepo, userSessionsRepo);
       },
     },
     {
