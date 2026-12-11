@@ -6,6 +6,7 @@ import * as docs from '../docs/houses.docs';
 import { ApiEndpoint } from '@/common/decorators/api-endpoint.decorator';
 import { CondominiumId } from '@/common/decorators/condominium.decorator';
 import { ListHousesUseCase } from '../../application/use-cases/list-houses.usecase';
+import { GetHousesStatsUseCase } from '../../application/use-cases/get-houses-stats.usecase';
 import { CreateHouseRequest } from '../dtos/requests/create-house.request';
 import { ParamsListHousesRequest } from '../dtos/requests/params-list-houses.request';
 import { UpdateHouseUseCase } from '../../application/use-cases/update-house.usecase';
@@ -17,6 +18,7 @@ export class HousesCondominiumController {
   constructor(
     private readonly createHouseUseCase: CreateHouseUseCase,
     private readonly listHousesUseCase: ListHousesUseCase,
+    private readonly getHousesStatsUseCase: GetHousesStatsUseCase,
     private readonly updateHouseUseCase: UpdateHouseUseCase,
   ) {}
 
@@ -39,6 +41,12 @@ export class HousesCondominiumController {
     @Query() params: ParamsListHousesRequest,
   ) {
     return await this.listHousesUseCase.execute(params, condominiumId);
+  }
+
+  @Get('stats')
+  @ApiEndpoint(docs.getHousesStats)
+  async getHousesStats(@CondominiumId() condominiumId: string) {
+    return await this.getHousesStatsUseCase.execute(condominiumId);
   }
 
   @Put(':id')

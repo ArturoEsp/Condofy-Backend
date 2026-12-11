@@ -7,6 +7,13 @@ export type CreateHouse = Omit<
 
 export type UpdateHouse = Partial<CreateHouse>;
 
+export type HousesStats = {
+  totalHouses: number;
+  occupiedHouses: number;
+  emptyHouses: number;
+  totalResidents: number;
+};
+
 export type ParamsFindMany = {
   size: number;
   page: number;
@@ -25,5 +32,6 @@ export default interface HousesRepository {
   ): Promise<HouseEntity | null>;
   findMany(params: Partial<ParamsFindMany>): Promise<HouseEntity[]>;
   count(params: Partial<ParamsFindMany>): Promise<number>;
+  getStats(condominiumId: string): Promise<HousesStats>;
   delete(id: string): Promise<void>;
 }
