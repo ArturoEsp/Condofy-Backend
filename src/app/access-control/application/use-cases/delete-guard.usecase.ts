@@ -1,9 +1,19 @@
 import UsersRepository from '@/app/users/domain/repositories/users.repository';
-import { UserRole } from '@/core/infrastructure/persistence/prisma/generated/enums';
-import { GuardNotFoundException } from './update-guard-status.usecase';
+import UserSessionRepository from '@/app/auth/domain/repositories/user-session.repository';
+import {
+  UserRole,
+  UserStatus,
+} from '@/core/infrastructure/persistence/prisma/generated/enums';
+import {
+  GuardNotFoundException,
+  InvalidGuardStatusTransitionException,
+} from './update-guard-status.usecase';
 
 export class DeleteGuardUseCase {
-  constructor(private readonly usersRepository: UsersRepository) {}
+  constructor(
+    private readonly usersRepository: UsersRepository,
+    private readonly userSessionsRepository: UserSessionRepository,
+  ) {}
 
   async execute(id: string, condominiumId: string) {
     const user = await this.usersRepository.findOneById(id);
@@ -15,7 +25,18 @@ export class DeleteGuardUseCase {
       throw new GuardNotFoundException();
     }
 
-    await this.usersRepository.delete(id);
-    return { success: true, message: 'Guardia eliminado exitosamente' };
+    if (user.status !== UserStatus.SUSPENDED) {
+      throw new InvalidGuardStatusTransitionException(
+        'Para ocultar un guardia primero debes suspenderlo.',
+      );
+    }
+
+    await this.usersRepository.update(id, { status: UserStatus.INACTIVE });
+    await this.userSessionsRepository.deleteByUserId(id);
+
+    return {
+      success: true,
+      message: 'Guardia ocultado exitosamente',
+    };
   }
 }

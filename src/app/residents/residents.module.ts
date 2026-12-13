@@ -13,6 +13,7 @@ import { HouseUserLimitService } from './application/services/house-user-limit.s
 import { CreateResidentUseCase } from './application/use-cases/create-resident.usecase';
 import { CreateUserUseCase } from '../users/application/use-cases/create-user.usecase';
 import { GetListResidentsUseCase } from './application/use-cases/get-list-residents.usecase';
+import { GetResidentsStatsUseCase } from './application/use-cases/get-residents-stats.usecase';
 import { GetMyHouseUseCase } from './application/use-cases/get-my-house.usecase';
 import { CreateFamilyMemberUseCase } from './application/use-cases/create-family-member.usecase';
 import { ListFamilyMembersUseCase } from './application/use-cases/list-family-members.usecase';
@@ -83,6 +84,13 @@ import { ResidentFamilyController } from './presentation/controllers/resident-fa
       inject: [PROVIDES_NAMES.ResidentsRepository],
       useFactory: (repository) => {
         return new GetListResidentsUseCase(repository);
+      },
+    },
+    {
+      provide: GetResidentsStatsUseCase,
+      inject: [PROVIDES_NAMES.ResidentsRepository],
+      useFactory: (repository) => {
+        return new GetResidentsStatsUseCase(repository);
       },
     },
     {

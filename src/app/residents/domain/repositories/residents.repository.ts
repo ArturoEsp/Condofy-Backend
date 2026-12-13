@@ -12,6 +12,13 @@ export type CreateResident = Omit<
   | 'canCreateVisits'
 > & { userId: string; canCreateVisits?: boolean };
 
+export type ResidentsStats = {
+  totalResidents: number;
+  activeResidents: number;
+  primaryResidents: number;
+  tenantsAndFamilyResidents: number;
+};
+
 export type ParamsFindMany = {
   size: number;
   page: number;
@@ -31,4 +38,5 @@ export default interface ResidentsRepository {
   findManyByHouseId(houseId: string): Promise<ResidentEntity[]>;
   findMany(params: Partial<ParamsFindMany>): Promise<ResidentEntity[]>;
   count(params: Partial<ParamsFindMany>): Promise<number>;
+  getStats(condominiumId: string): Promise<ResidentsStats>;
 }

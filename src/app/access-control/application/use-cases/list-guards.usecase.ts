@@ -1,5 +1,8 @@
 import UsersRepository from '@/app/users/domain/repositories/users.repository';
-import { UserRole } from '@/core/infrastructure/persistence/prisma/generated/enums';
+import {
+  UserRole,
+  UserStatus,
+} from '@/core/infrastructure/persistence/prisma/generated/enums';
 
 export class ListGuardsUseCase {
   constructor(private readonly usersRepository: UsersRepository) {}
@@ -9,6 +12,7 @@ export class ListGuardsUseCase {
       where: {
         role: UserRole.STAND,
         condominiumId,
+        status: { not: UserStatus.INACTIVE },
       },
       orderBy: {
         createdAt: 'desc',
