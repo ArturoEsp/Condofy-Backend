@@ -13,6 +13,7 @@ import { BatchExitRequest } from '../dtos/requests/batch-exit.request';
 import { RegisterParcelRequest } from '../dtos/requests/register-parcel.request';
 import { DeliverParcelRequest } from '../dtos/requests/deliver-parcel.request';
 import { NotifyParcelRequest } from '../dtos/requests/notify-parcel.request';
+import { CancelParcelRequest } from '../dtos/requests/cancel-parcel.request';
 import { StandRegisterAccessLogUseCase } from '../../application/use-cases/stand-register-access-log.usecase';
 import { StandGetAccessLogsUseCase } from '../../application/use-cases/stand-get-access-logs.usecase';
 import { StandGetActiveEntriesUseCase } from '../../application/use-cases/stand-get-active-entries.usecase';
@@ -24,6 +25,7 @@ import { StandDeliverParcelUseCase } from '../../application/use-cases/stand-del
 import { StandGetParcelsUseCase } from '../../application/use-cases/stand-get-parcels.usecase';
 import { StandGetParcelStatsUseCase } from '../../application/use-cases/stand-get-parcel-stats.usecase';
 import { StandNotifyParcelUseCase } from '../../application/use-cases/stand-notify-parcel.usecase';
+import { StandCancelParcelUseCase } from '../../application/use-cases/stand-cancel-parcel.usecase';
 import { ParcelResponseMapper } from '../../infrastructure/mappers/parcel.mapper';
 import { ParcelStatus } from '@/core/infrastructure/persistence/prisma/generated/client';
 import { AccessAuthorizationNotFoundException } from '../../application/exceptions/access-authorization-not-found.exception';
@@ -44,6 +46,7 @@ export class StandAccessControlController {
     private readonly standGetParcelsUseCase: StandGetParcelsUseCase,
     private readonly standGetParcelStatsUseCase: StandGetParcelStatsUseCase,
     private readonly standNotifyParcelUseCase: StandNotifyParcelUseCase,
+    private readonly standCancelParcelUseCase: StandCancelParcelUseCase,
   ) {}
 
   @Post('access-logs')
@@ -218,5 +221,23 @@ export class StandAccessControlController {
       recipientPhone: dto.recipientPhone,
       condominiumName: user.condominiumKey,
     });
+  }
+
+  @Post('parcels/:id/cancel')
+  @ApiEndpoint(Docs.standCancelParcel)
+  async cancelParcel(
+    @CondominiumId() condominiumId: string,
+    @CurrentUser() user: AuthUserEntity,
+    @Param('id') id: string,
+    @Body() dto: CancelParcelRequest,
+  ) {
+    const parcel = await this.standCancelParcelUseCase.execute({
+      condominiumId,
+      parcelId: id,
+      cancelledById: user.id,
+      cancellationReason: dto.cancellationReason,
+    });
+
+    return ParcelResponseMapper.toResponse(parcel);
   }
 }

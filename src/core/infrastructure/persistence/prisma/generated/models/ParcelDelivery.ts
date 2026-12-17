@@ -54,6 +54,9 @@ export type ParcelDeliveryMinAggregateOutputType = {
   deliveredById: string | null
   deliveredToName: string | null
   deliveryNotes: string | null
+  cancelledAt: Date | null
+  cancelledById: string | null
+  cancellationReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -78,6 +81,9 @@ export type ParcelDeliveryMaxAggregateOutputType = {
   deliveredById: string | null
   deliveredToName: string | null
   deliveryNotes: string | null
+  cancelledAt: Date | null
+  cancelledById: string | null
+  cancellationReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -102,6 +108,9 @@ export type ParcelDeliveryCountAggregateOutputType = {
   deliveredById: number
   deliveredToName: number
   deliveryNotes: number
+  cancelledAt: number
+  cancelledById: number
+  cancellationReason: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -136,6 +145,9 @@ export type ParcelDeliveryMinAggregateInputType = {
   deliveredById?: true
   deliveredToName?: true
   deliveryNotes?: true
+  cancelledAt?: true
+  cancelledById?: true
+  cancellationReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -160,6 +172,9 @@ export type ParcelDeliveryMaxAggregateInputType = {
   deliveredById?: true
   deliveredToName?: true
   deliveryNotes?: true
+  cancelledAt?: true
+  cancelledById?: true
+  cancellationReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -184,6 +199,9 @@ export type ParcelDeliveryCountAggregateInputType = {
   deliveredById?: true
   deliveredToName?: true
   deliveryNotes?: true
+  cancelledAt?: true
+  cancelledById?: true
+  cancellationReason?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -295,6 +313,9 @@ export type ParcelDeliveryGroupByOutputType = {
   deliveredById: string | null
   deliveredToName: string | null
   deliveryNotes: string | null
+  cancelledAt: Date | null
+  cancelledById: string | null
+  cancellationReason: string | null
   createdAt: Date
   updatedAt: Date
   _count: ParcelDeliveryCountAggregateOutputType | null
@@ -342,12 +363,16 @@ export type ParcelDeliveryWhereInput = {
   deliveredById?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   deliveredToName?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   deliveryNotes?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
+  cancelledAt?: Prisma.DateTimeNullableFilter<"ParcelDelivery"> | Date | string | null
+  cancelledById?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
+  cancellationReason?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ParcelDelivery"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ParcelDelivery"> | Date | string
   condominium?: Prisma.XOR<Prisma.CondominiumScalarRelationFilter, Prisma.CondominiumWhereInput>
   house?: Prisma.XOR<Prisma.HouseScalarRelationFilter, Prisma.HouseWhereInput>
   receivedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   deliveredBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  cancelledBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type ParcelDeliveryOrderByWithRelationInput = {
@@ -370,12 +395,16 @@ export type ParcelDeliveryOrderByWithRelationInput = {
   deliveredById?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveredToName?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelledById?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancellationReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   condominium?: Prisma.CondominiumOrderByWithRelationInput
   house?: Prisma.HouseOrderByWithRelationInput
   receivedBy?: Prisma.UserOrderByWithRelationInput
   deliveredBy?: Prisma.UserOrderByWithRelationInput
+  cancelledBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type ParcelDeliveryWhereUniqueInput = Prisma.AtLeast<{
@@ -401,12 +430,16 @@ export type ParcelDeliveryWhereUniqueInput = Prisma.AtLeast<{
   deliveredById?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   deliveredToName?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   deliveryNotes?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
+  cancelledAt?: Prisma.DateTimeNullableFilter<"ParcelDelivery"> | Date | string | null
+  cancelledById?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
+  cancellationReason?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ParcelDelivery"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ParcelDelivery"> | Date | string
   condominium?: Prisma.XOR<Prisma.CondominiumScalarRelationFilter, Prisma.CondominiumWhereInput>
   house?: Prisma.XOR<Prisma.HouseScalarRelationFilter, Prisma.HouseWhereInput>
   receivedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   deliveredBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  cancelledBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type ParcelDeliveryOrderByWithAggregationInput = {
@@ -429,6 +462,9 @@ export type ParcelDeliveryOrderByWithAggregationInput = {
   deliveredById?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveredToName?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelledById?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancellationReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ParcelDeliveryCountOrderByAggregateInput
@@ -461,6 +497,9 @@ export type ParcelDeliveryScalarWhereWithAggregatesInput = {
   deliveredById?: Prisma.StringNullableWithAggregatesFilter<"ParcelDelivery"> | string | null
   deliveredToName?: Prisma.StringNullableWithAggregatesFilter<"ParcelDelivery"> | string | null
   deliveryNotes?: Prisma.StringNullableWithAggregatesFilter<"ParcelDelivery"> | string | null
+  cancelledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ParcelDelivery"> | Date | string | null
+  cancelledById?: Prisma.StringNullableWithAggregatesFilter<"ParcelDelivery"> | string | null
+  cancellationReason?: Prisma.StringNullableWithAggregatesFilter<"ParcelDelivery"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ParcelDelivery"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ParcelDelivery"> | Date | string
 }
@@ -481,12 +520,15 @@ export type ParcelDeliveryCreateInput = {
   deliveredAt?: Date | string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   condominium: Prisma.CondominiumCreateNestedOneWithoutParcelsInput
   house: Prisma.HouseCreateNestedOneWithoutParcelsInput
   receivedBy: Prisma.UserCreateNestedOneWithoutParcelsReceivedInput
   deliveredBy?: Prisma.UserCreateNestedOneWithoutParcelsDeliveredInput
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutParcelsCancelledInput
 }
 
 export type ParcelDeliveryUncheckedCreateInput = {
@@ -509,6 +551,9 @@ export type ParcelDeliveryUncheckedCreateInput = {
   deliveredById?: string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -529,12 +574,15 @@ export type ParcelDeliveryUpdateInput = {
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   condominium?: Prisma.CondominiumUpdateOneRequiredWithoutParcelsNestedInput
   house?: Prisma.HouseUpdateOneRequiredWithoutParcelsNestedInput
   receivedBy?: Prisma.UserUpdateOneRequiredWithoutParcelsReceivedNestedInput
   deliveredBy?: Prisma.UserUpdateOneWithoutParcelsDeliveredNestedInput
+  cancelledBy?: Prisma.UserUpdateOneWithoutParcelsCancelledNestedInput
 }
 
 export type ParcelDeliveryUncheckedUpdateInput = {
@@ -557,6 +605,9 @@ export type ParcelDeliveryUncheckedUpdateInput = {
   deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -581,6 +632,9 @@ export type ParcelDeliveryCreateManyInput = {
   deliveredById?: string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -601,6 +655,8 @@ export type ParcelDeliveryUpdateManyMutationInput = {
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -625,6 +681,9 @@ export type ParcelDeliveryUncheckedUpdateManyInput = {
   deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -659,6 +718,9 @@ export type ParcelDeliveryCountOrderByAggregateInput = {
   deliveredById?: Prisma.SortOrder
   deliveredToName?: Prisma.SortOrder
   deliveryNotes?: Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrder
+  cancelledById?: Prisma.SortOrder
+  cancellationReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -687,6 +749,9 @@ export type ParcelDeliveryMaxOrderByAggregateInput = {
   deliveredById?: Prisma.SortOrder
   deliveredToName?: Prisma.SortOrder
   deliveryNotes?: Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrder
+  cancelledById?: Prisma.SortOrder
+  cancellationReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -711,6 +776,9 @@ export type ParcelDeliveryMinOrderByAggregateInput = {
   deliveredById?: Prisma.SortOrder
   deliveredToName?: Prisma.SortOrder
   deliveryNotes?: Prisma.SortOrder
+  cancelledAt?: Prisma.SortOrder
+  cancelledById?: Prisma.SortOrder
+  cancellationReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -775,6 +843,13 @@ export type ParcelDeliveryCreateNestedManyWithoutDeliveredByInput = {
   connect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
 }
 
+export type ParcelDeliveryCreateNestedManyWithoutCancelledByInput = {
+  create?: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutCancelledByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput> | Prisma.ParcelDeliveryCreateWithoutCancelledByInput[] | Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput[]
+  connectOrCreate?: Prisma.ParcelDeliveryCreateOrConnectWithoutCancelledByInput | Prisma.ParcelDeliveryCreateOrConnectWithoutCancelledByInput[]
+  createMany?: Prisma.ParcelDeliveryCreateManyCancelledByInputEnvelope
+  connect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+}
+
 export type ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput = {
   create?: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutReceivedByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutReceivedByInput> | Prisma.ParcelDeliveryCreateWithoutReceivedByInput[] | Prisma.ParcelDeliveryUncheckedCreateWithoutReceivedByInput[]
   connectOrCreate?: Prisma.ParcelDeliveryCreateOrConnectWithoutReceivedByInput | Prisma.ParcelDeliveryCreateOrConnectWithoutReceivedByInput[]
@@ -786,6 +861,13 @@ export type ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput = {
   create?: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutDeliveredByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutDeliveredByInput> | Prisma.ParcelDeliveryCreateWithoutDeliveredByInput[] | Prisma.ParcelDeliveryUncheckedCreateWithoutDeliveredByInput[]
   connectOrCreate?: Prisma.ParcelDeliveryCreateOrConnectWithoutDeliveredByInput | Prisma.ParcelDeliveryCreateOrConnectWithoutDeliveredByInput[]
   createMany?: Prisma.ParcelDeliveryCreateManyDeliveredByInputEnvelope
+  connect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+}
+
+export type ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput = {
+  create?: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutCancelledByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput> | Prisma.ParcelDeliveryCreateWithoutCancelledByInput[] | Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput[]
+  connectOrCreate?: Prisma.ParcelDeliveryCreateOrConnectWithoutCancelledByInput | Prisma.ParcelDeliveryCreateOrConnectWithoutCancelledByInput[]
+  createMany?: Prisma.ParcelDeliveryCreateManyCancelledByInputEnvelope
   connect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
 }
 
@@ -817,6 +899,20 @@ export type ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput = {
   deleteMany?: Prisma.ParcelDeliveryScalarWhereInput | Prisma.ParcelDeliveryScalarWhereInput[]
 }
 
+export type ParcelDeliveryUpdateManyWithoutCancelledByNestedInput = {
+  create?: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutCancelledByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput> | Prisma.ParcelDeliveryCreateWithoutCancelledByInput[] | Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput[]
+  connectOrCreate?: Prisma.ParcelDeliveryCreateOrConnectWithoutCancelledByInput | Prisma.ParcelDeliveryCreateOrConnectWithoutCancelledByInput[]
+  upsert?: Prisma.ParcelDeliveryUpsertWithWhereUniqueWithoutCancelledByInput | Prisma.ParcelDeliveryUpsertWithWhereUniqueWithoutCancelledByInput[]
+  createMany?: Prisma.ParcelDeliveryCreateManyCancelledByInputEnvelope
+  set?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+  disconnect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+  delete?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+  connect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+  update?: Prisma.ParcelDeliveryUpdateWithWhereUniqueWithoutCancelledByInput | Prisma.ParcelDeliveryUpdateWithWhereUniqueWithoutCancelledByInput[]
+  updateMany?: Prisma.ParcelDeliveryUpdateManyWithWhereWithoutCancelledByInput | Prisma.ParcelDeliveryUpdateManyWithWhereWithoutCancelledByInput[]
+  deleteMany?: Prisma.ParcelDeliveryScalarWhereInput | Prisma.ParcelDeliveryScalarWhereInput[]
+}
+
 export type ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput = {
   create?: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutReceivedByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutReceivedByInput> | Prisma.ParcelDeliveryCreateWithoutReceivedByInput[] | Prisma.ParcelDeliveryUncheckedCreateWithoutReceivedByInput[]
   connectOrCreate?: Prisma.ParcelDeliveryCreateOrConnectWithoutReceivedByInput | Prisma.ParcelDeliveryCreateOrConnectWithoutReceivedByInput[]
@@ -842,6 +938,20 @@ export type ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput = {
   connect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
   update?: Prisma.ParcelDeliveryUpdateWithWhereUniqueWithoutDeliveredByInput | Prisma.ParcelDeliveryUpdateWithWhereUniqueWithoutDeliveredByInput[]
   updateMany?: Prisma.ParcelDeliveryUpdateManyWithWhereWithoutDeliveredByInput | Prisma.ParcelDeliveryUpdateManyWithWhereWithoutDeliveredByInput[]
+  deleteMany?: Prisma.ParcelDeliveryScalarWhereInput | Prisma.ParcelDeliveryScalarWhereInput[]
+}
+
+export type ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput = {
+  create?: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutCancelledByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput> | Prisma.ParcelDeliveryCreateWithoutCancelledByInput[] | Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput[]
+  connectOrCreate?: Prisma.ParcelDeliveryCreateOrConnectWithoutCancelledByInput | Prisma.ParcelDeliveryCreateOrConnectWithoutCancelledByInput[]
+  upsert?: Prisma.ParcelDeliveryUpsertWithWhereUniqueWithoutCancelledByInput | Prisma.ParcelDeliveryUpsertWithWhereUniqueWithoutCancelledByInput[]
+  createMany?: Prisma.ParcelDeliveryCreateManyCancelledByInputEnvelope
+  set?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+  disconnect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+  delete?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+  connect?: Prisma.ParcelDeliveryWhereUniqueInput | Prisma.ParcelDeliveryWhereUniqueInput[]
+  update?: Prisma.ParcelDeliveryUpdateWithWhereUniqueWithoutCancelledByInput | Prisma.ParcelDeliveryUpdateWithWhereUniqueWithoutCancelledByInput[]
+  updateMany?: Prisma.ParcelDeliveryUpdateManyWithWhereWithoutCancelledByInput | Prisma.ParcelDeliveryUpdateManyWithWhereWithoutCancelledByInput[]
   deleteMany?: Prisma.ParcelDeliveryScalarWhereInput | Prisma.ParcelDeliveryScalarWhereInput[]
 }
 
@@ -911,11 +1021,14 @@ export type ParcelDeliveryCreateWithoutCondominiumInput = {
   deliveredAt?: Date | string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   house: Prisma.HouseCreateNestedOneWithoutParcelsInput
   receivedBy: Prisma.UserCreateNestedOneWithoutParcelsReceivedInput
   deliveredBy?: Prisma.UserCreateNestedOneWithoutParcelsDeliveredInput
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutParcelsCancelledInput
 }
 
 export type ParcelDeliveryUncheckedCreateWithoutCondominiumInput = {
@@ -937,6 +1050,9 @@ export type ParcelDeliveryUncheckedCreateWithoutCondominiumInput = {
   deliveredById?: string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -990,6 +1106,9 @@ export type ParcelDeliveryScalarWhereInput = {
   deliveredById?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   deliveredToName?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   deliveryNotes?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
+  cancelledAt?: Prisma.DateTimeNullableFilter<"ParcelDelivery"> | Date | string | null
+  cancelledById?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
+  cancellationReason?: Prisma.StringNullableFilter<"ParcelDelivery"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ParcelDelivery"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ParcelDelivery"> | Date | string
 }
@@ -1010,11 +1129,14 @@ export type ParcelDeliveryCreateWithoutReceivedByInput = {
   deliveredAt?: Date | string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   condominium: Prisma.CondominiumCreateNestedOneWithoutParcelsInput
   house: Prisma.HouseCreateNestedOneWithoutParcelsInput
   deliveredBy?: Prisma.UserCreateNestedOneWithoutParcelsDeliveredInput
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutParcelsCancelledInput
 }
 
 export type ParcelDeliveryUncheckedCreateWithoutReceivedByInput = {
@@ -1036,6 +1158,9 @@ export type ParcelDeliveryUncheckedCreateWithoutReceivedByInput = {
   deliveredById?: string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1066,11 +1191,14 @@ export type ParcelDeliveryCreateWithoutDeliveredByInput = {
   deliveredAt?: Date | string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   condominium: Prisma.CondominiumCreateNestedOneWithoutParcelsInput
   house: Prisma.HouseCreateNestedOneWithoutParcelsInput
   receivedBy: Prisma.UserCreateNestedOneWithoutParcelsReceivedInput
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutParcelsCancelledInput
 }
 
 export type ParcelDeliveryUncheckedCreateWithoutDeliveredByInput = {
@@ -1092,6 +1220,9 @@ export type ParcelDeliveryUncheckedCreateWithoutDeliveredByInput = {
   deliveredAt?: Date | string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1103,6 +1234,68 @@ export type ParcelDeliveryCreateOrConnectWithoutDeliveredByInput = {
 
 export type ParcelDeliveryCreateManyDeliveredByInputEnvelope = {
   data: Prisma.ParcelDeliveryCreateManyDeliveredByInput | Prisma.ParcelDeliveryCreateManyDeliveredByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ParcelDeliveryCreateWithoutCancelledByInput = {
+  id?: string
+  courier: $Enums.CourierCompany
+  customCourier?: string | null
+  trackingNumber?: string | null
+  packageCount?: number
+  photoUrl?: string | null
+  notes?: string | null
+  pickupCode: string
+  status?: $Enums.ParcelStatus
+  receivedAt?: Date | string
+  notifiedAt?: Date | string | null
+  notificationSent?: boolean
+  deliveredAt?: Date | string | null
+  deliveredToName?: string | null
+  deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  condominium: Prisma.CondominiumCreateNestedOneWithoutParcelsInput
+  house: Prisma.HouseCreateNestedOneWithoutParcelsInput
+  receivedBy: Prisma.UserCreateNestedOneWithoutParcelsReceivedInput
+  deliveredBy?: Prisma.UserCreateNestedOneWithoutParcelsDeliveredInput
+}
+
+export type ParcelDeliveryUncheckedCreateWithoutCancelledByInput = {
+  id?: string
+  condominiumId: string
+  houseId: string
+  courier: $Enums.CourierCompany
+  customCourier?: string | null
+  trackingNumber?: string | null
+  packageCount?: number
+  photoUrl?: string | null
+  notes?: string | null
+  pickupCode: string
+  status?: $Enums.ParcelStatus
+  receivedAt?: Date | string
+  receivedById: string
+  notifiedAt?: Date | string | null
+  notificationSent?: boolean
+  deliveredAt?: Date | string | null
+  deliveredById?: string | null
+  deliveredToName?: string | null
+  deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ParcelDeliveryCreateOrConnectWithoutCancelledByInput = {
+  where: Prisma.ParcelDeliveryWhereUniqueInput
+  create: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutCancelledByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput>
+}
+
+export type ParcelDeliveryCreateManyCancelledByInputEnvelope = {
+  data: Prisma.ParcelDeliveryCreateManyCancelledByInput | Prisma.ParcelDeliveryCreateManyCancelledByInput[]
   skipDuplicates?: boolean
 }
 
@@ -1138,6 +1331,22 @@ export type ParcelDeliveryUpdateManyWithWhereWithoutDeliveredByInput = {
   data: Prisma.XOR<Prisma.ParcelDeliveryUpdateManyMutationInput, Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByInput>
 }
 
+export type ParcelDeliveryUpsertWithWhereUniqueWithoutCancelledByInput = {
+  where: Prisma.ParcelDeliveryWhereUniqueInput
+  update: Prisma.XOR<Prisma.ParcelDeliveryUpdateWithoutCancelledByInput, Prisma.ParcelDeliveryUncheckedUpdateWithoutCancelledByInput>
+  create: Prisma.XOR<Prisma.ParcelDeliveryCreateWithoutCancelledByInput, Prisma.ParcelDeliveryUncheckedCreateWithoutCancelledByInput>
+}
+
+export type ParcelDeliveryUpdateWithWhereUniqueWithoutCancelledByInput = {
+  where: Prisma.ParcelDeliveryWhereUniqueInput
+  data: Prisma.XOR<Prisma.ParcelDeliveryUpdateWithoutCancelledByInput, Prisma.ParcelDeliveryUncheckedUpdateWithoutCancelledByInput>
+}
+
+export type ParcelDeliveryUpdateManyWithWhereWithoutCancelledByInput = {
+  where: Prisma.ParcelDeliveryScalarWhereInput
+  data: Prisma.XOR<Prisma.ParcelDeliveryUpdateManyMutationInput, Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByInput>
+}
+
 export type ParcelDeliveryCreateWithoutHouseInput = {
   id?: string
   courier: $Enums.CourierCompany
@@ -1154,11 +1363,14 @@ export type ParcelDeliveryCreateWithoutHouseInput = {
   deliveredAt?: Date | string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   condominium: Prisma.CondominiumCreateNestedOneWithoutParcelsInput
   receivedBy: Prisma.UserCreateNestedOneWithoutParcelsReceivedInput
   deliveredBy?: Prisma.UserCreateNestedOneWithoutParcelsDeliveredInput
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutParcelsCancelledInput
 }
 
 export type ParcelDeliveryUncheckedCreateWithoutHouseInput = {
@@ -1180,6 +1392,9 @@ export type ParcelDeliveryUncheckedCreateWithoutHouseInput = {
   deliveredById?: string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1229,6 +1444,9 @@ export type ParcelDeliveryCreateManyCondominiumInput = {
   deliveredById?: string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1249,11 +1467,14 @@ export type ParcelDeliveryUpdateWithoutCondominiumInput = {
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   house?: Prisma.HouseUpdateOneRequiredWithoutParcelsNestedInput
   receivedBy?: Prisma.UserUpdateOneRequiredWithoutParcelsReceivedNestedInput
   deliveredBy?: Prisma.UserUpdateOneWithoutParcelsDeliveredNestedInput
+  cancelledBy?: Prisma.UserUpdateOneWithoutParcelsCancelledNestedInput
 }
 
 export type ParcelDeliveryUncheckedUpdateWithoutCondominiumInput = {
@@ -1275,6 +1496,9 @@ export type ParcelDeliveryUncheckedUpdateWithoutCondominiumInput = {
   deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1298,6 +1522,9 @@ export type ParcelDeliveryUncheckedUpdateManyWithoutCondominiumInput = {
   deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1321,6 +1548,9 @@ export type ParcelDeliveryCreateManyReceivedByInput = {
   deliveredById?: string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1344,6 +1574,35 @@ export type ParcelDeliveryCreateManyDeliveredByInput = {
   deliveredAt?: Date | string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ParcelDeliveryCreateManyCancelledByInput = {
+  id?: string
+  condominiumId: string
+  houseId: string
+  courier: $Enums.CourierCompany
+  customCourier?: string | null
+  trackingNumber?: string | null
+  packageCount?: number
+  photoUrl?: string | null
+  notes?: string | null
+  pickupCode: string
+  status?: $Enums.ParcelStatus
+  receivedAt?: Date | string
+  receivedById: string
+  notifiedAt?: Date | string | null
+  notificationSent?: boolean
+  deliveredAt?: Date | string | null
+  deliveredById?: string | null
+  deliveredToName?: string | null
+  deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1364,11 +1623,14 @@ export type ParcelDeliveryUpdateWithoutReceivedByInput = {
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   condominium?: Prisma.CondominiumUpdateOneRequiredWithoutParcelsNestedInput
   house?: Prisma.HouseUpdateOneRequiredWithoutParcelsNestedInput
   deliveredBy?: Prisma.UserUpdateOneWithoutParcelsDeliveredNestedInput
+  cancelledBy?: Prisma.UserUpdateOneWithoutParcelsCancelledNestedInput
 }
 
 export type ParcelDeliveryUncheckedUpdateWithoutReceivedByInput = {
@@ -1390,6 +1652,9 @@ export type ParcelDeliveryUncheckedUpdateWithoutReceivedByInput = {
   deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1413,6 +1678,9 @@ export type ParcelDeliveryUncheckedUpdateManyWithoutReceivedByInput = {
   deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1433,11 +1701,14 @@ export type ParcelDeliveryUpdateWithoutDeliveredByInput = {
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   condominium?: Prisma.CondominiumUpdateOneRequiredWithoutParcelsNestedInput
   house?: Prisma.HouseUpdateOneRequiredWithoutParcelsNestedInput
   receivedBy?: Prisma.UserUpdateOneRequiredWithoutParcelsReceivedNestedInput
+  cancelledBy?: Prisma.UserUpdateOneWithoutParcelsCancelledNestedInput
 }
 
 export type ParcelDeliveryUncheckedUpdateWithoutDeliveredByInput = {
@@ -1459,6 +1730,9 @@ export type ParcelDeliveryUncheckedUpdateWithoutDeliveredByInput = {
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1482,6 +1756,87 @@ export type ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByInput = {
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ParcelDeliveryUpdateWithoutCancelledByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  courier?: Prisma.EnumCourierCompanyFieldUpdateOperationsInput | $Enums.CourierCompany
+  customCourier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickupCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumParcelStatusFieldUpdateOperationsInput | $Enums.ParcelStatus
+  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  condominium?: Prisma.CondominiumUpdateOneRequiredWithoutParcelsNestedInput
+  house?: Prisma.HouseUpdateOneRequiredWithoutParcelsNestedInput
+  receivedBy?: Prisma.UserUpdateOneRequiredWithoutParcelsReceivedNestedInput
+  deliveredBy?: Prisma.UserUpdateOneWithoutParcelsDeliveredNestedInput
+}
+
+export type ParcelDeliveryUncheckedUpdateWithoutCancelledByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  condominiumId?: Prisma.StringFieldUpdateOperationsInput | string
+  houseId?: Prisma.StringFieldUpdateOperationsInput | string
+  courier?: Prisma.EnumCourierCompanyFieldUpdateOperationsInput | $Enums.CourierCompany
+  customCourier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickupCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumParcelStatusFieldUpdateOperationsInput | $Enums.ParcelStatus
+  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedById?: Prisma.StringFieldUpdateOperationsInput | string
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ParcelDeliveryUncheckedUpdateManyWithoutCancelledByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  condominiumId?: Prisma.StringFieldUpdateOperationsInput | string
+  houseId?: Prisma.StringFieldUpdateOperationsInput | string
+  courier?: Prisma.EnumCourierCompanyFieldUpdateOperationsInput | $Enums.CourierCompany
+  customCourier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  packageCount?: Prisma.IntFieldUpdateOperationsInput | number
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickupCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumParcelStatusFieldUpdateOperationsInput | $Enums.ParcelStatus
+  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedById?: Prisma.StringFieldUpdateOperationsInput | string
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1505,6 +1860,9 @@ export type ParcelDeliveryCreateManyHouseInput = {
   deliveredById?: string | null
   deliveredToName?: string | null
   deliveryNotes?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1525,11 +1883,14 @@ export type ParcelDeliveryUpdateWithoutHouseInput = {
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   condominium?: Prisma.CondominiumUpdateOneRequiredWithoutParcelsNestedInput
   receivedBy?: Prisma.UserUpdateOneRequiredWithoutParcelsReceivedNestedInput
   deliveredBy?: Prisma.UserUpdateOneWithoutParcelsDeliveredNestedInput
+  cancelledBy?: Prisma.UserUpdateOneWithoutParcelsCancelledNestedInput
 }
 
 export type ParcelDeliveryUncheckedUpdateWithoutHouseInput = {
@@ -1551,6 +1912,9 @@ export type ParcelDeliveryUncheckedUpdateWithoutHouseInput = {
   deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1574,6 +1938,9 @@ export type ParcelDeliveryUncheckedUpdateManyWithoutHouseInput = {
   deliveredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveredToName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1600,12 +1967,16 @@ export type ParcelDeliverySelect<ExtArgs extends runtime.Types.Extensions.Intern
   deliveredById?: boolean
   deliveredToName?: boolean
   deliveryNotes?: boolean
+  cancelledAt?: boolean
+  cancelledById?: boolean
+  cancellationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   condominium?: boolean | Prisma.CondominiumDefaultArgs<ExtArgs>
   house?: boolean | Prisma.HouseDefaultArgs<ExtArgs>
   receivedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   deliveredBy?: boolean | Prisma.ParcelDelivery$deliveredByArgs<ExtArgs>
+  cancelledBy?: boolean | Prisma.ParcelDelivery$cancelledByArgs<ExtArgs>
 }, ExtArgs["result"]["parcelDelivery"]>
 
 export type ParcelDeliverySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1628,12 +1999,16 @@ export type ParcelDeliverySelectCreateManyAndReturn<ExtArgs extends runtime.Type
   deliveredById?: boolean
   deliveredToName?: boolean
   deliveryNotes?: boolean
+  cancelledAt?: boolean
+  cancelledById?: boolean
+  cancellationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   condominium?: boolean | Prisma.CondominiumDefaultArgs<ExtArgs>
   house?: boolean | Prisma.HouseDefaultArgs<ExtArgs>
   receivedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   deliveredBy?: boolean | Prisma.ParcelDelivery$deliveredByArgs<ExtArgs>
+  cancelledBy?: boolean | Prisma.ParcelDelivery$cancelledByArgs<ExtArgs>
 }, ExtArgs["result"]["parcelDelivery"]>
 
 export type ParcelDeliverySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1656,12 +2031,16 @@ export type ParcelDeliverySelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   deliveredById?: boolean
   deliveredToName?: boolean
   deliveryNotes?: boolean
+  cancelledAt?: boolean
+  cancelledById?: boolean
+  cancellationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   condominium?: boolean | Prisma.CondominiumDefaultArgs<ExtArgs>
   house?: boolean | Prisma.HouseDefaultArgs<ExtArgs>
   receivedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   deliveredBy?: boolean | Prisma.ParcelDelivery$deliveredByArgs<ExtArgs>
+  cancelledBy?: boolean | Prisma.ParcelDelivery$cancelledByArgs<ExtArgs>
 }, ExtArgs["result"]["parcelDelivery"]>
 
 export type ParcelDeliverySelectScalar = {
@@ -1684,28 +2063,34 @@ export type ParcelDeliverySelectScalar = {
   deliveredById?: boolean
   deliveredToName?: boolean
   deliveryNotes?: boolean
+  cancelledAt?: boolean
+  cancelledById?: boolean
+  cancellationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ParcelDeliveryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "condominiumId" | "houseId" | "courier" | "customCourier" | "trackingNumber" | "packageCount" | "photoUrl" | "notes" | "pickupCode" | "status" | "receivedAt" | "receivedById" | "notifiedAt" | "notificationSent" | "deliveredAt" | "deliveredById" | "deliveredToName" | "deliveryNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["parcelDelivery"]>
+export type ParcelDeliveryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "condominiumId" | "houseId" | "courier" | "customCourier" | "trackingNumber" | "packageCount" | "photoUrl" | "notes" | "pickupCode" | "status" | "receivedAt" | "receivedById" | "notifiedAt" | "notificationSent" | "deliveredAt" | "deliveredById" | "deliveredToName" | "deliveryNotes" | "cancelledAt" | "cancelledById" | "cancellationReason" | "createdAt" | "updatedAt", ExtArgs["result"]["parcelDelivery"]>
 export type ParcelDeliveryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   condominium?: boolean | Prisma.CondominiumDefaultArgs<ExtArgs>
   house?: boolean | Prisma.HouseDefaultArgs<ExtArgs>
   receivedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   deliveredBy?: boolean | Prisma.ParcelDelivery$deliveredByArgs<ExtArgs>
+  cancelledBy?: boolean | Prisma.ParcelDelivery$cancelledByArgs<ExtArgs>
 }
 export type ParcelDeliveryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   condominium?: boolean | Prisma.CondominiumDefaultArgs<ExtArgs>
   house?: boolean | Prisma.HouseDefaultArgs<ExtArgs>
   receivedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   deliveredBy?: boolean | Prisma.ParcelDelivery$deliveredByArgs<ExtArgs>
+  cancelledBy?: boolean | Prisma.ParcelDelivery$cancelledByArgs<ExtArgs>
 }
 export type ParcelDeliveryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   condominium?: boolean | Prisma.CondominiumDefaultArgs<ExtArgs>
   house?: boolean | Prisma.HouseDefaultArgs<ExtArgs>
   receivedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   deliveredBy?: boolean | Prisma.ParcelDelivery$deliveredByArgs<ExtArgs>
+  cancelledBy?: boolean | Prisma.ParcelDelivery$cancelledByArgs<ExtArgs>
 }
 
 export type $ParcelDeliveryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1715,6 +2100,7 @@ export type $ParcelDeliveryPayload<ExtArgs extends runtime.Types.Extensions.Inte
     house: Prisma.$HousePayload<ExtArgs>
     receivedBy: Prisma.$UserPayload<ExtArgs>
     deliveredBy: Prisma.$UserPayload<ExtArgs> | null
+    cancelledBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1736,6 +2122,9 @@ export type $ParcelDeliveryPayload<ExtArgs extends runtime.Types.Extensions.Inte
     deliveredById: string | null
     deliveredToName: string | null
     deliveryNotes: string | null
+    cancelledAt: Date | null
+    cancelledById: string | null
+    cancellationReason: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["parcelDelivery"]>
@@ -2136,6 +2525,7 @@ export interface Prisma__ParcelDeliveryClient<T, Null = never, ExtArgs extends r
   house<T extends Prisma.HouseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HouseDefaultArgs<ExtArgs>>): Prisma.Prisma__HouseClient<runtime.Types.Result.GetResult<Prisma.$HousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   receivedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   deliveredBy<T extends Prisma.ParcelDelivery$deliveredByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ParcelDelivery$deliveredByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  cancelledBy<T extends Prisma.ParcelDelivery$cancelledByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ParcelDelivery$cancelledByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2184,6 +2574,9 @@ export interface ParcelDeliveryFieldRefs {
   readonly deliveredById: Prisma.FieldRef<"ParcelDelivery", 'String'>
   readonly deliveredToName: Prisma.FieldRef<"ParcelDelivery", 'String'>
   readonly deliveryNotes: Prisma.FieldRef<"ParcelDelivery", 'String'>
+  readonly cancelledAt: Prisma.FieldRef<"ParcelDelivery", 'DateTime'>
+  readonly cancelledById: Prisma.FieldRef<"ParcelDelivery", 'String'>
+  readonly cancellationReason: Prisma.FieldRef<"ParcelDelivery", 'String'>
   readonly createdAt: Prisma.FieldRef<"ParcelDelivery", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ParcelDelivery", 'DateTime'>
 }
@@ -2590,6 +2983,25 @@ export type ParcelDeliveryDeleteManyArgs<ExtArgs extends runtime.Types.Extension
  * ParcelDelivery.deliveredBy
  */
 export type ParcelDelivery$deliveredByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * ParcelDelivery.cancelledBy
+ */
+export type ParcelDelivery$cancelledByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the User
    */

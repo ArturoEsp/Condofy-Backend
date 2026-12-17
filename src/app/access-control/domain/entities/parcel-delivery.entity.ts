@@ -12,6 +12,8 @@ export interface ParcelHouseInfo {
 export interface ParcelUserInfo {
   id: string;
   email: string;
+  firstName?: string | null;
+  lastName?: string | null;
 }
 
 export class ParcelDeliveryEntity {
@@ -37,6 +39,10 @@ export class ParcelDeliveryEntity {
   deliveredBy?: ParcelUserInfo | null;
   deliveredToName?: string | null;
   deliveryNotes?: string | null;
+  cancelledAt?: Date | null;
+  cancelledById?: string | null;
+  cancelledBy?: ParcelUserInfo | null;
+  cancellationReason?: string | null;
   createdAt: Date;
   updatedAt: Date;
 

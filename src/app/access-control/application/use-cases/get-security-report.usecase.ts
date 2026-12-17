@@ -260,6 +260,7 @@ export class GetSecurityReportUseCase {
           OR: [
             { receivedAt: { gte: windowStart, lte: windowEnd } },
             { deliveredAt: { gte: windowStart, lte: windowEnd } },
+            { cancelledAt: { gte: windowStart, lte: windowEnd } },
           ],
         },
         include: {
@@ -268,6 +269,9 @@ export class GetSecurityReportUseCase {
             select: { id: true, firstName: true, lastName: true, email: true },
           },
           deliveredBy: {
+            select: { id: true, firstName: true, lastName: true, email: true },
+          },
+          cancelledBy: {
             select: { id: true, firstName: true, lastName: true, email: true },
           },
         },
@@ -292,13 +296,19 @@ export class GetSecurityReportUseCase {
         const guardDelivered = p.deliveredBy
           ? this.formatGuardName(p.deliveredBy)
           : null;
+        const guardCancelled = p.cancelledBy
+          ? this.formatGuardName(p.cancelledBy)
+          : null;
 
         const isDelivered = p.status === 'DELIVERED';
+        const isCancelled = p.status === 'CANCELLED';
         const statusLabel = isDelivered
           ? 'Entregado al Residente'
-          : p.status === 'IN_CUSTODY'
-            ? 'En Custodia en Caseta'
-            : 'Devuelto a Mensajería';
+          : isCancelled
+            ? 'Registro Cancelado'
+            : p.status === 'IN_CUSTODY'
+              ? 'En Custodia en Caseta'
+              : 'Devuelto a Mensajería';
 
         const commentsParts: string[] = [];
         commentsParts.push(`PIN Entrega: ${p.pickupCode}`);
@@ -311,11 +321,19 @@ export class GetSecurityReportUseCase {
         if (isDelivered && p.deliveredToName) {
           commentsParts.push(`Recogió: ${p.deliveredToName.trim()}`);
         }
+        if (isCancelled && p.cancellationReason) {
+          commentsParts.push(
+            `Motivo de cancelación: ${p.cancellationReason.trim()}`,
+          );
+        }
         const comments = commentsParts.join(' | ');
 
         let guardStr = `Recibió: ${guardReceived}`;
         if (guardDelivered) {
           guardStr += ` | Entregó: ${guardDelivered}`;
+        }
+        if (guardCancelled) {
+          guardStr += ` | Canceló: ${guardCancelled}`;
         }
 
         rawItems.push({
@@ -323,7 +341,9 @@ export class GetSecurityReportUseCase {
           module: 'PARCEL',
           eventType: isDelivered
             ? 'Paquetería Entregada'
-            : 'Paquetería Recibida',
+            : isCancelled
+              ? 'Paquetería Cancelada'
+              : 'Paquetería Recibida',
           timestamp: p.receivedAt.toISOString(),
           formattedDate: this.formatDateTime(p.receivedAt),
           houseNumber: houseStr,

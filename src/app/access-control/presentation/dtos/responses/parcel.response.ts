@@ -27,6 +27,14 @@ export class ParcelUserResponse {
   @ApiProperty({ example: 'guardia@condofy.com' })
   @Expose()
   email: string;
+
+  @ApiPropertyOptional({ example: 'Carlos' })
+  @Expose()
+  firstName?: string | null;
+
+  @ApiPropertyOptional({ example: 'Pérez' })
+  @Expose()
+  lastName?: string | null;
 }
 
 export class ParcelResponse {
@@ -121,6 +129,25 @@ export class ParcelResponse {
   @Expose()
   deliveryNotes?: string | null;
 
+  @ApiPropertyOptional({ example: '2026-09-15T12:15:00.000Z' })
+  @Expose()
+  cancelledAt?: Date | null;
+
+  @ApiPropertyOptional({ example: 'usr-guardia-id' })
+  @Expose()
+  cancelledById?: string | null;
+
+  @ApiPropertyOptional({ type: () => ParcelUserResponse })
+  @Expose()
+  @Type(() => ParcelUserResponse)
+  cancelledBy?: ParcelUserResponse | null;
+
+  @ApiPropertyOptional({
+    example: 'Se registró erróneamente a Casa 12, corresponde a Casa 21.',
+  })
+  @Expose()
+  cancellationReason?: string | null;
+
   @ApiProperty({ example: '2026-09-15T11:30:00.000Z' })
   @Expose()
   createdAt: Date;
@@ -165,4 +192,8 @@ export class ParcelStatsResponse {
   @ApiProperty({ example: 87 })
   @Expose()
   totalDeliveredCount: number;
+
+  @ApiProperty({ example: 1 })
+  @Expose()
+  cancelledCount: number;
 }

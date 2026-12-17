@@ -25,6 +25,13 @@ export interface DeliverParcelData {
   deliveryNotes?: string;
 }
 
+export interface CancelParcelData {
+  parcelId: string;
+  condominiumId: string;
+  cancelledById: string;
+  cancellationReason: string;
+}
+
 export interface ParamsFindParcels {
   condominiumId: string;
   houseId?: string;
@@ -46,6 +53,7 @@ export interface ParcelStatsResult {
   inCustodyCount: number;
   deliveredTodayCount: number;
   totalDeliveredCount: number;
+  cancelledCount: number;
 }
 
 export default interface ParcelDeliveryRepository {
@@ -59,6 +67,7 @@ export default interface ParcelDeliveryRepository {
     pickupCode: string,
   ): Promise<ParcelDeliveryEntity | null>;
   deliver(data: DeliverParcelData): Promise<ParcelDeliveryEntity>;
+  cancel(data: CancelParcelData): Promise<ParcelDeliveryEntity>;
   markNotified(id: string): Promise<void>;
   findParcels(params: ParamsFindParcels): Promise<ParcelsListResult>;
   getStats(condominiumId: string): Promise<ParcelStatsResult>;
