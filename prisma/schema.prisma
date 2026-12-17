@@ -145,6 +145,7 @@ enum ParcelStatus {
   IN_CUSTODY
   DELIVERED
   RETURNED
+  CANCELLED
 }
 
 enum CourierCompany {
@@ -329,6 +330,7 @@ model User {
   accessLogs                AccessLog[]
   parcelsReceived           ParcelDelivery[]        @relation("ParcelReceivedBy")
   parcelsDelivered          ParcelDelivery[]        @relation("ParcelDeliveredBy")
+  parcelsCancelled          ParcelDelivery[]        @relation("ParcelCancelledBy")
   providerEntriesRegistered GeneralProviderAccess[] @relation("ProviderEntryGuard")
   providerExitsRegistered   GeneralProviderAccess[] @relation("ProviderExitGuard")
   passwordResetTokens       PasswordResetToken[]
@@ -542,13 +544,17 @@ model ParcelDelivery {
   receivedBy       User           @relation("ParcelReceivedBy", fields: [receivedById], references: [id])
   notifiedAt       DateTime?
   notificationSent Boolean        @default(false)
-  deliveredAt      DateTime?
-  deliveredById    String?
-  deliveredBy      User?          @relation("ParcelDeliveredBy", fields: [deliveredById], references: [id])
-  deliveredToName  String?
-  deliveryNotes    String?
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+  deliveredAt        DateTime?
+  deliveredById      String?
+  deliveredBy        User?          @relation("ParcelDeliveredBy", fields: [deliveredById], references: [id])
+  deliveredToName    String?
+  deliveryNotes      String?
+  cancelledAt        DateTime?
+  cancelledById      String?
+  cancelledBy        User?          @relation("ParcelCancelledBy", fields: [cancelledById], references: [id])
+  cancellationReason String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
 
   @@index([condominiumId, status])
   @@index([houseId, status])

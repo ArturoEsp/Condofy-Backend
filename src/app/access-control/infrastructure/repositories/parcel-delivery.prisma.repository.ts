@@ -1,13 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.service';
 import ParcelDeliveryRepository, {
+  CancelParcelData,
   CreateParcelData,
   DeliverParcelData,
   ParamsFindParcels,
   ParcelsListResult,
   ParcelStatsResult,
 } from '../../domain/repositories/parcel-delivery.repository';
-import { ParcelDeliveryEntity } from '../../domain/entities/parcel-delivery.entity';
+import {
+  ParcelDeliveryEntity,
+  ParcelUserInfo,
+} from '../../domain/entities/parcel-delivery.entity';
 import {
   ParcelStatus,
   Prisma,
@@ -15,7 +19,24 @@ import {
 
 @Injectable()
 export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository {
+  private readonly userSelect = {
+    id: true,
+    email: true,
+    firstName: true,
+    lastName: true,
+  } as const;
+
   constructor(private readonly prismaService: PrismaService) {}
+
+  private mapUser(user: any): ParcelUserInfo | undefined {
+    if (!user) return undefined;
+    return {
+      id: user.id,
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+    };
+  }
 
   private mapToEntity(parcel: any): ParcelDeliveryEntity {
     return new ParcelDeliveryEntity({
@@ -39,24 +60,18 @@ export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository 
       status: parcel.status,
       receivedAt: parcel.receivedAt,
       receivedById: parcel.receivedById,
-      receivedBy: parcel.receivedBy
-        ? {
-            id: parcel.receivedBy.id,
-            email: parcel.receivedBy.email,
-          }
-        : undefined,
+      receivedBy: this.mapUser(parcel.receivedBy),
       notifiedAt: parcel.notifiedAt,
       notificationSent: parcel.notificationSent,
       deliveredAt: parcel.deliveredAt,
       deliveredById: parcel.deliveredById,
-      deliveredBy: parcel.deliveredBy
-        ? {
-            id: parcel.deliveredBy.id,
-            email: parcel.deliveredBy.email,
-          }
-        : undefined,
+      deliveredBy: this.mapUser(parcel.deliveredBy),
       deliveredToName: parcel.deliveredToName,
       deliveryNotes: parcel.deliveryNotes,
+      cancelledAt: parcel.cancelledAt,
+      cancelledById: parcel.cancelledById,
+      cancelledBy: this.mapUser(parcel.cancelledBy),
+      cancellationReason: parcel.cancellationReason,
       createdAt: parcel.createdAt,
       updatedAt: parcel.updatedAt,
     });
@@ -80,7 +95,7 @@ export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository 
       include: {
         house: true,
         receivedBy: {
-          select: { id: true, email: true },
+          select: this.userSelect,
         },
       },
     });
@@ -97,10 +112,13 @@ export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository 
       include: {
         house: true,
         receivedBy: {
-          select: { id: true, email: true },
+          select: this.userSelect,
         },
         deliveredBy: {
-          select: { id: true, email: true },
+          select: this.userSelect,
+        },
+        cancelledBy: {
+          select: this.userSelect,
         },
       },
     });
@@ -121,10 +139,13 @@ export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository 
       include: {
         house: true,
         receivedBy: {
-          select: { id: true, email: true },
+          select: this.userSelect,
         },
         deliveredBy: {
-          select: { id: true, email: true },
+          select: this.userSelect,
+        },
+        cancelledBy: {
+          select: this.userSelect,
         },
       },
     });
@@ -147,10 +168,41 @@ export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository 
       include: {
         house: true,
         receivedBy: {
-          select: { id: true, email: true },
+          select: this.userSelect,
         },
         deliveredBy: {
-          select: { id: true, email: true },
+          select: this.userSelect,
+        },
+        cancelledBy: {
+          select: this.userSelect,
+        },
+      },
+    });
+
+    return this.mapToEntity(parcel);
+  }
+
+  async cancel(data: CancelParcelData): Promise<ParcelDeliveryEntity> {
+    const parcel = await this.prismaService.parcelDelivery.update({
+      where: {
+        id: data.parcelId,
+      },
+      data: {
+        status: ParcelStatus.CANCELLED,
+        cancelledAt: new Date(),
+        cancelledById: data.cancelledById,
+        cancellationReason: data.cancellationReason,
+      },
+      include: {
+        house: true,
+        receivedBy: {
+          select: this.userSelect,
+        },
+        deliveredBy: {
+          select: this.userSelect,
+        },
+        cancelledBy: {
+          select: this.userSelect,
         },
       },
     });
@@ -205,6 +257,12 @@ export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository 
                 },
               },
               {
+                cancellationReason: {
+                  contains: params.search,
+                  mode: 'insensitive',
+                },
+              },
+              {
                 house: {
                   houseNumber: {
                     contains: params.search,
@@ -226,10 +284,13 @@ export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository 
         include: {
           house: true,
           receivedBy: {
-            select: { id: true, email: true },
+            select: this.userSelect,
           },
           deliveredBy: {
-            select: { id: true, email: true },
+            select: this.userSelect,
+          },
+          cancelledBy: {
+            select: this.userSelect,
           },
         },
       }),
@@ -260,36 +321,47 @@ export class ParcelDeliveryPrismaRepository implements ParcelDeliveryRepository 
       startOfToday.getTime() + 24 * 60 * 60 * 1000 - 1,
     );
 
-    const [inCustodyCount, deliveredTodayCount, totalDeliveredCount] =
-      await Promise.all([
-        this.prismaService.parcelDelivery.count({
-          where: {
-            condominiumId,
-            status: ParcelStatus.IN_CUSTODY,
+    const [
+      inCustodyCount,
+      deliveredTodayCount,
+      totalDeliveredCount,
+      cancelledCount,
+    ] = await Promise.all([
+      this.prismaService.parcelDelivery.count({
+        where: {
+          condominiumId,
+          status: ParcelStatus.IN_CUSTODY,
+        },
+      }),
+      this.prismaService.parcelDelivery.count({
+        where: {
+          condominiumId,
+          status: ParcelStatus.DELIVERED,
+          deliveredAt: {
+            gte: startOfToday,
+            lte: endOfToday,
           },
-        }),
-        this.prismaService.parcelDelivery.count({
-          where: {
-            condominiumId,
-            status: ParcelStatus.DELIVERED,
-            deliveredAt: {
-              gte: startOfToday,
-              lte: endOfToday,
-            },
-          },
-        }),
-        this.prismaService.parcelDelivery.count({
-          where: {
-            condominiumId,
-            status: ParcelStatus.DELIVERED,
-          },
-        }),
-      ]);
+        },
+      }),
+      this.prismaService.parcelDelivery.count({
+        where: {
+          condominiumId,
+          status: ParcelStatus.DELIVERED,
+        },
+      }),
+      this.prismaService.parcelDelivery.count({
+        where: {
+          condominiumId,
+          status: ParcelStatus.CANCELLED,
+        },
+      }),
+    ]);
 
     return {
       inCustodyCount,
       deliveredTodayCount,
       totalDeliveredCount,
+      cancelledCount,
     };
   }
 }

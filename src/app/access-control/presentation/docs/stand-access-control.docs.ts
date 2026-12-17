@@ -85,3 +85,10 @@ export const standNotifyParcel: ApiEndpointProps = {
   status: HttpStatus.OK,
   withToken: true,
 };
+
+export const standCancelParcel: ApiEndpointProps = {
+  summary:
+    'Cancelar paquete en custodia con justificación y notificar al residente',
+  status: HttpStatus.OK,
+  withToken: true,
+};

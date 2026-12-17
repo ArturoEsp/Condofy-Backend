@@ -1,8 +1,12 @@
-import { ParcelDeliveryEntity } from '../../domain/entities/parcel-delivery.entity';
+import {
+  ParcelDeliveryEntity,
+  ParcelUserInfo,
+} from '../../domain/entities/parcel-delivery.entity';
 import {
   ListParcelsResponse,
   ParcelResponse,
   ParcelStatsResponse,
+  ParcelUserResponse,
 } from '../../presentation/dtos/responses/parcel.response';
 import {
   ParcelsListResult,
@@ -10,6 +14,18 @@ import {
 } from '../../domain/repositories/parcel-delivery.repository';
 
 export class ParcelResponseMapper {
+  private static mapUser(
+    user?: ParcelUserInfo | null,
+  ): ParcelUserResponse | undefined {
+    if (!user) return undefined;
+    return {
+      id: user.id,
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+    };
+  }
+
   static toResponse(entity: ParcelDeliveryEntity): ParcelResponse {
     return {
       id: entity.id,
@@ -32,24 +48,18 @@ export class ParcelResponseMapper {
       status: entity.status,
       receivedAt: entity.receivedAt,
       receivedById: entity.receivedById,
-      receivedBy: entity.receivedBy
-        ? {
-            id: entity.receivedBy.id,
-            email: entity.receivedBy.email,
-          }
-        : undefined,
+      receivedBy: this.mapUser(entity.receivedBy),
       notifiedAt: entity.notifiedAt,
       notificationSent: entity.notificationSent,
       deliveredAt: entity.deliveredAt,
       deliveredById: entity.deliveredById,
-      deliveredBy: entity.deliveredBy
-        ? {
-            id: entity.deliveredBy.id,
-            email: entity.deliveredBy.email,
-          }
-        : undefined,
+      deliveredBy: this.mapUser(entity.deliveredBy),
       deliveredToName: entity.deliveredToName,
       deliveryNotes: entity.deliveryNotes,
+      cancelledAt: entity.cancelledAt,
+      cancelledById: entity.cancelledById,
+      cancelledBy: this.mapUser(entity.cancelledBy),
+      cancellationReason: entity.cancellationReason,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,
     };
@@ -70,6 +80,7 @@ export class ParcelResponseMapper {
       inCustodyCount: stats.inCustodyCount,
       deliveredTodayCount: stats.deliveredTodayCount,
       totalDeliveredCount: stats.totalDeliveredCount,
+      cancelledCount: stats.cancelledCount,
     };
   }
 }

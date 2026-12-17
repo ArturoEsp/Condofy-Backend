@@ -195,7 +195,8 @@ export type VisitorCategory = (typeof VisitorCategory)[keyof typeof VisitorCateg
 export const ParcelStatus = {
   IN_CUSTODY: 'IN_CUSTODY',
   DELIVERED: 'DELIVERED',
-  RETURNED: 'RETURNED'
+  RETURNED: 'RETURNED',
+  CANCELLED: 'CANCELLED'
 } as const
 
 export type ParcelStatus = (typeof ParcelStatus)[keyof typeof ParcelStatus]

@@ -4327,6 +4327,9 @@ export const ParcelDeliveryScalarFieldEnum = {
   deliveredById: 'deliveredById',
   deliveredToName: 'deliveredToName',
   deliveryNotes: 'deliveryNotes',
+  cancelledAt: 'cancelledAt',
+  cancelledById: 'cancelledById',
+  cancellationReason: 'cancellationReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

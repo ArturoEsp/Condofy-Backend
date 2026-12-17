@@ -245,6 +245,7 @@ export type UserWhereInput = {
   accessLogs?: Prisma.AccessLogListRelationFilter
   parcelsReceived?: Prisma.ParcelDeliveryListRelationFilter
   parcelsDelivered?: Prisma.ParcelDeliveryListRelationFilter
+  parcelsCancelled?: Prisma.ParcelDeliveryListRelationFilter
   providerEntriesRegistered?: Prisma.GeneralProviderAccessListRelationFilter
   providerExitsRegistered?: Prisma.GeneralProviderAccessListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
@@ -287,6 +288,7 @@ export type UserOrderByWithRelationInput = {
   accessLogs?: Prisma.AccessLogOrderByRelationAggregateInput
   parcelsReceived?: Prisma.ParcelDeliveryOrderByRelationAggregateInput
   parcelsDelivered?: Prisma.ParcelDeliveryOrderByRelationAggregateInput
+  parcelsCancelled?: Prisma.ParcelDeliveryOrderByRelationAggregateInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessOrderByRelationAggregateInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessOrderByRelationAggregateInput
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
@@ -332,6 +334,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   accessLogs?: Prisma.AccessLogListRelationFilter
   parcelsReceived?: Prisma.ParcelDeliveryListRelationFilter
   parcelsDelivered?: Prisma.ParcelDeliveryListRelationFilter
+  parcelsCancelled?: Prisma.ParcelDeliveryListRelationFilter
   providerEntriesRegistered?: Prisma.GeneralProviderAccessListRelationFilter
   providerExitsRegistered?: Prisma.GeneralProviderAccessListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
@@ -409,6 +412,7 @@ export type UserCreateInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -450,6 +454,7 @@ export type UserUncheckedCreateInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -491,6 +496,7 @@ export type UserUpdateInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -532,6 +538,7 @@ export type UserUncheckedUpdateInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -795,6 +802,12 @@ export type UserCreateNestedOneWithoutParcelsDeliveredInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserCreateNestedOneWithoutParcelsCancelledInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutParcelsCancelledInput, Prisma.UserUncheckedCreateWithoutParcelsCancelledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutParcelsCancelledInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserUpdateOneRequiredWithoutParcelsReceivedNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutParcelsReceivedInput, Prisma.UserUncheckedCreateWithoutParcelsReceivedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutParcelsReceivedInput
@@ -811,6 +824,16 @@ export type UserUpdateOneWithoutParcelsDeliveredNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutParcelsDeliveredInput, Prisma.UserUpdateWithoutParcelsDeliveredInput>, Prisma.UserUncheckedUpdateWithoutParcelsDeliveredInput>
+}
+
+export type UserUpdateOneWithoutParcelsCancelledNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutParcelsCancelledInput, Prisma.UserUncheckedCreateWithoutParcelsCancelledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutParcelsCancelledInput
+  upsert?: Prisma.UserUpsertWithoutParcelsCancelledInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutParcelsCancelledInput, Prisma.UserUpdateWithoutParcelsCancelledInput>, Prisma.UserUncheckedUpdateWithoutParcelsCancelledInput>
 }
 
 export type UserCreateNestedOneWithoutProviderEntriesRegisteredInput = {
@@ -1103,6 +1126,7 @@ export type UserCreateWithoutCondominiumInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -1143,6 +1167,7 @@ export type UserUncheckedCreateWithoutCondominiumInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -1228,6 +1253,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
@@ -1268,6 +1294,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
@@ -1324,6 +1351,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
@@ -1364,6 +1392,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -1403,6 +1432,7 @@ export type UserCreateWithoutUserSessionsInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -1443,6 +1473,7 @@ export type UserUncheckedCreateWithoutUserSessionsInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -1499,6 +1530,7 @@ export type UserUpdateWithoutUserSessionsInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -1539,6 +1571,7 @@ export type UserUncheckedUpdateWithoutUserSessionsInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1580,6 +1613,7 @@ export type UserCreateWithoutPushSubscriptionsInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -1620,6 +1654,7 @@ export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -1676,6 +1711,7 @@ export type UserUpdateWithoutPushSubscriptionsInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -1716,6 +1752,7 @@ export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1755,6 +1792,7 @@ export type UserCreateWithoutResidentProfileInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -1795,6 +1833,7 @@ export type UserUncheckedCreateWithoutResidentProfileInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -1851,6 +1890,7 @@ export type UserUpdateWithoutResidentProfileInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -1891,6 +1931,7 @@ export type UserUncheckedUpdateWithoutResidentProfileInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -1931,6 +1972,7 @@ export type UserCreateWithoutAccessLogsInput = {
   condominium?: Prisma.CondominiumCreateNestedOneWithoutAdminsInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -1971,6 +2013,7 @@ export type UserUncheckedCreateWithoutAccessLogsInput = {
   userSessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -2027,6 +2070,7 @@ export type UserUpdateWithoutAccessLogsInput = {
   condominium?: Prisma.CondominiumUpdateOneWithoutAdminsNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -2067,6 +2111,7 @@ export type UserUncheckedUpdateWithoutAccessLogsInput = {
   userSessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -2107,6 +2152,7 @@ export type UserCreateWithoutParcelsReceivedInput = {
   condominium?: Prisma.CondominiumCreateNestedOneWithoutAdminsInput
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -2147,6 +2193,7 @@ export type UserUncheckedCreateWithoutParcelsReceivedInput = {
   userSessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -2192,6 +2239,7 @@ export type UserCreateWithoutParcelsDeliveredInput = {
   condominium?: Prisma.CondominiumCreateNestedOneWithoutAdminsInput
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -2232,6 +2280,7 @@ export type UserUncheckedCreateWithoutParcelsDeliveredInput = {
   userSessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -2257,6 +2306,93 @@ export type UserUncheckedCreateWithoutParcelsDeliveredInput = {
 export type UserCreateOrConnectWithoutParcelsDeliveredInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutParcelsDeliveredInput, Prisma.UserUncheckedCreateWithoutParcelsDeliveredInput>
+}
+
+export type UserCreateWithoutParcelsCancelledInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  isEmailVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  residentProfile?: Prisma.ResidentProfileCreateNestedOneWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCreatedByInput
+  userSessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  condominium?: Prisma.CondominiumCreateNestedOneWithoutAdminsInput
+  accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
+  parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
+  parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
+  providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
+  extraIncomesCreated?: Prisma.ExtraIncomeCreateNestedManyWithoutCreatedByInput
+  extraordinaryFeesCreated?: Prisma.ExtraordinaryFeeCreateNestedManyWithoutCreatedByInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  announcementsRead?: Prisma.AnnouncementReaderCreateNestedManyWithoutUserInput
+  surveysCreated?: Prisma.SurveyCreateNestedManyWithoutCreatedByInput
+  surveyResponses?: Prisma.SurveyResponseCreateNestedManyWithoutUserInput
+  officialDocumentsCreated?: Prisma.OfficialDocumentCreateNestedManyWithoutCreatedByInput
+  officialDocumentAcks?: Prisma.OfficialDocumentAcknowledgmentCreateNestedManyWithoutUserInput
+  amenityReservations?: Prisma.AmenityReservationCreateNestedManyWithoutResidentInput
+  serviceProvidersCreated?: Prisma.ServiceProviderCreateNestedManyWithoutCreatedByInput
+  serviceProviderLikes?: Prisma.ServiceProviderLikeCreateNestedManyWithoutUserInput
+  ticketsCreated?: Prisma.TicketCreateNestedManyWithoutCreatorInput
+  ticketsAssigned?: Prisma.TicketCreateNestedManyWithoutAssignedAdminInput
+  ticketComments?: Prisma.TicketCommentCreateNestedManyWithoutAuthorInput
+  ticketHistoryActions?: Prisma.TicketHistoryCreateNestedManyWithoutChangedByInput
+}
+
+export type UserUncheckedCreateWithoutParcelsCancelledInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  isEmailVerified?: boolean
+  condominiumId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  residentProfile?: Prisma.ResidentProfileUncheckedCreateNestedOneWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  userSessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
+  parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
+  parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
+  providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  extraIncomesCreated?: Prisma.ExtraIncomeUncheckedCreateNestedManyWithoutCreatedByInput
+  extraordinaryFeesCreated?: Prisma.ExtraordinaryFeeUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  announcementsRead?: Prisma.AnnouncementReaderUncheckedCreateNestedManyWithoutUserInput
+  surveysCreated?: Prisma.SurveyUncheckedCreateNestedManyWithoutCreatedByInput
+  surveyResponses?: Prisma.SurveyResponseUncheckedCreateNestedManyWithoutUserInput
+  officialDocumentsCreated?: Prisma.OfficialDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+  officialDocumentAcks?: Prisma.OfficialDocumentAcknowledgmentUncheckedCreateNestedManyWithoutUserInput
+  amenityReservations?: Prisma.AmenityReservationUncheckedCreateNestedManyWithoutResidentInput
+  serviceProvidersCreated?: Prisma.ServiceProviderUncheckedCreateNestedManyWithoutCreatedByInput
+  serviceProviderLikes?: Prisma.ServiceProviderLikeUncheckedCreateNestedManyWithoutUserInput
+  ticketsCreated?: Prisma.TicketUncheckedCreateNestedManyWithoutCreatorInput
+  ticketsAssigned?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedAdminInput
+  ticketComments?: Prisma.TicketCommentUncheckedCreateNestedManyWithoutAuthorInput
+  ticketHistoryActions?: Prisma.TicketHistoryUncheckedCreateNestedManyWithoutChangedByInput
+}
+
+export type UserCreateOrConnectWithoutParcelsCancelledInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutParcelsCancelledInput, Prisma.UserUncheckedCreateWithoutParcelsCancelledInput>
 }
 
 export type UserUpsertWithoutParcelsReceivedInput = {
@@ -2288,6 +2424,7 @@ export type UserUpdateWithoutParcelsReceivedInput = {
   condominium?: Prisma.CondominiumUpdateOneWithoutAdminsNestedInput
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -2328,6 +2465,7 @@ export type UserUncheckedUpdateWithoutParcelsReceivedInput = {
   userSessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -2379,6 +2517,7 @@ export type UserUpdateWithoutParcelsDeliveredInput = {
   condominium?: Prisma.CondominiumUpdateOneWithoutAdminsNestedInput
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -2419,6 +2558,100 @@ export type UserUncheckedUpdateWithoutParcelsDeliveredInput = {
   userSessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
+  providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
+  providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  extraIncomesCreated?: Prisma.ExtraIncomeUncheckedUpdateManyWithoutCreatedByNestedInput
+  extraordinaryFeesCreated?: Prisma.ExtraordinaryFeeUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  announcementsRead?: Prisma.AnnouncementReaderUncheckedUpdateManyWithoutUserNestedInput
+  surveysCreated?: Prisma.SurveyUncheckedUpdateManyWithoutCreatedByNestedInput
+  surveyResponses?: Prisma.SurveyResponseUncheckedUpdateManyWithoutUserNestedInput
+  officialDocumentsCreated?: Prisma.OfficialDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+  officialDocumentAcks?: Prisma.OfficialDocumentAcknowledgmentUncheckedUpdateManyWithoutUserNestedInput
+  amenityReservations?: Prisma.AmenityReservationUncheckedUpdateManyWithoutResidentNestedInput
+  serviceProvidersCreated?: Prisma.ServiceProviderUncheckedUpdateManyWithoutCreatedByNestedInput
+  serviceProviderLikes?: Prisma.ServiceProviderLikeUncheckedUpdateManyWithoutUserNestedInput
+  ticketsCreated?: Prisma.TicketUncheckedUpdateManyWithoutCreatorNestedInput
+  ticketsAssigned?: Prisma.TicketUncheckedUpdateManyWithoutAssignedAdminNestedInput
+  ticketComments?: Prisma.TicketCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  ticketHistoryActions?: Prisma.TicketHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+}
+
+export type UserUpsertWithoutParcelsCancelledInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutParcelsCancelledInput, Prisma.UserUncheckedUpdateWithoutParcelsCancelledInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutParcelsCancelledInput, Prisma.UserUncheckedCreateWithoutParcelsCancelledInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutParcelsCancelledInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutParcelsCancelledInput, Prisma.UserUncheckedUpdateWithoutParcelsCancelledInput>
+}
+
+export type UserUpdateWithoutParcelsCancelledInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residentProfile?: Prisma.ResidentProfileUpdateOneWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCreatedByNestedInput
+  userSessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  condominium?: Prisma.CondominiumUpdateOneWithoutAdminsNestedInput
+  accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
+  parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
+  parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
+  providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
+  extraIncomesCreated?: Prisma.ExtraIncomeUpdateManyWithoutCreatedByNestedInput
+  extraordinaryFeesCreated?: Prisma.ExtraordinaryFeeUpdateManyWithoutCreatedByNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  announcementsRead?: Prisma.AnnouncementReaderUpdateManyWithoutUserNestedInput
+  surveysCreated?: Prisma.SurveyUpdateManyWithoutCreatedByNestedInput
+  surveyResponses?: Prisma.SurveyResponseUpdateManyWithoutUserNestedInput
+  officialDocumentsCreated?: Prisma.OfficialDocumentUpdateManyWithoutCreatedByNestedInput
+  officialDocumentAcks?: Prisma.OfficialDocumentAcknowledgmentUpdateManyWithoutUserNestedInput
+  amenityReservations?: Prisma.AmenityReservationUpdateManyWithoutResidentNestedInput
+  serviceProvidersCreated?: Prisma.ServiceProviderUpdateManyWithoutCreatedByNestedInput
+  serviceProviderLikes?: Prisma.ServiceProviderLikeUpdateManyWithoutUserNestedInput
+  ticketsCreated?: Prisma.TicketUpdateManyWithoutCreatorNestedInput
+  ticketsAssigned?: Prisma.TicketUpdateManyWithoutAssignedAdminNestedInput
+  ticketComments?: Prisma.TicketCommentUpdateManyWithoutAuthorNestedInput
+  ticketHistoryActions?: Prisma.TicketHistoryUpdateManyWithoutChangedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutParcelsCancelledInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condominiumId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  residentProfile?: Prisma.ResidentProfileUncheckedUpdateOneWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  userSessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
+  parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
+  parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -2460,6 +2693,7 @@ export type UserCreateWithoutProviderEntriesRegisteredInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
@@ -2500,6 +2734,7 @@ export type UserUncheckedCreateWithoutProviderEntriesRegisteredInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
@@ -2545,6 +2780,7 @@ export type UserCreateWithoutProviderExitsRegisteredInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
@@ -2585,6 +2821,7 @@ export type UserUncheckedCreateWithoutProviderExitsRegisteredInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
@@ -2641,6 +2878,7 @@ export type UserUpdateWithoutProviderEntriesRegisteredInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
@@ -2681,6 +2919,7 @@ export type UserUncheckedUpdateWithoutProviderEntriesRegisteredInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -2732,6 +2971,7 @@ export type UserUpdateWithoutProviderExitsRegisteredInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
@@ -2772,6 +3012,7 @@ export type UserUncheckedUpdateWithoutProviderExitsRegisteredInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -2811,6 +3052,7 @@ export type UserCreateWithoutPaymentsInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -2851,6 +3093,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -2907,6 +3150,7 @@ export type UserUpdateWithoutPaymentsInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -2947,6 +3191,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -2988,6 +3233,7 @@ export type UserCreateWithoutExpensesCreatedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3028,6 +3274,7 @@ export type UserUncheckedCreateWithoutExpensesCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3084,6 +3331,7 @@ export type UserUpdateWithoutExpensesCreatedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3124,6 +3372,7 @@ export type UserUncheckedUpdateWithoutExpensesCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3164,6 +3413,7 @@ export type UserCreateWithoutExtraIncomesCreatedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3204,6 +3454,7 @@ export type UserUncheckedCreateWithoutExtraIncomesCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3260,6 +3511,7 @@ export type UserUpdateWithoutExtraIncomesCreatedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3300,6 +3552,7 @@ export type UserUncheckedUpdateWithoutExtraIncomesCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3340,6 +3593,7 @@ export type UserCreateWithoutExtraordinaryFeesCreatedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3380,6 +3634,7 @@ export type UserUncheckedCreateWithoutExtraordinaryFeesCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3436,6 +3691,7 @@ export type UserUpdateWithoutExtraordinaryFeesCreatedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3476,6 +3732,7 @@ export type UserUncheckedUpdateWithoutExtraordinaryFeesCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3516,6 +3773,7 @@ export type UserCreateWithoutAnnouncementsCreatedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3556,6 +3814,7 @@ export type UserUncheckedCreateWithoutAnnouncementsCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3612,6 +3871,7 @@ export type UserUpdateWithoutAnnouncementsCreatedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3652,6 +3912,7 @@ export type UserUncheckedUpdateWithoutAnnouncementsCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3692,6 +3953,7 @@ export type UserCreateWithoutAnnouncementsReadInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3732,6 +3994,7 @@ export type UserUncheckedCreateWithoutAnnouncementsReadInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3788,6 +4051,7 @@ export type UserUpdateWithoutAnnouncementsReadInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -3828,6 +4092,7 @@ export type UserUncheckedUpdateWithoutAnnouncementsReadInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3868,6 +4133,7 @@ export type UserCreateWithoutSurveysCreatedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -3908,6 +4174,7 @@ export type UserUncheckedCreateWithoutSurveysCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3964,6 +4231,7 @@ export type UserUpdateWithoutSurveysCreatedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4004,6 +4272,7 @@ export type UserUncheckedUpdateWithoutSurveysCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4044,6 +4313,7 @@ export type UserCreateWithoutSurveyResponsesInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4084,6 +4354,7 @@ export type UserUncheckedCreateWithoutSurveyResponsesInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4140,6 +4411,7 @@ export type UserUpdateWithoutSurveyResponsesInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4180,6 +4452,7 @@ export type UserUncheckedUpdateWithoutSurveyResponsesInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4220,6 +4493,7 @@ export type UserCreateWithoutOfficialDocumentsCreatedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4260,6 +4534,7 @@ export type UserUncheckedCreateWithoutOfficialDocumentsCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4316,6 +4591,7 @@ export type UserUpdateWithoutOfficialDocumentsCreatedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4356,6 +4632,7 @@ export type UserUncheckedUpdateWithoutOfficialDocumentsCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4396,6 +4673,7 @@ export type UserCreateWithoutOfficialDocumentAcksInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4436,6 +4714,7 @@ export type UserUncheckedCreateWithoutOfficialDocumentAcksInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4492,6 +4771,7 @@ export type UserUpdateWithoutOfficialDocumentAcksInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4532,6 +4812,7 @@ export type UserUncheckedUpdateWithoutOfficialDocumentAcksInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4572,6 +4853,7 @@ export type UserCreateWithoutAmenityReservationsInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4612,6 +4894,7 @@ export type UserUncheckedCreateWithoutAmenityReservationsInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4668,6 +4951,7 @@ export type UserUpdateWithoutAmenityReservationsInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4708,6 +4992,7 @@ export type UserUncheckedUpdateWithoutAmenityReservationsInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4748,6 +5033,7 @@ export type UserCreateWithoutServiceProvidersCreatedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4788,6 +5074,7 @@ export type UserUncheckedCreateWithoutServiceProvidersCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4844,6 +5131,7 @@ export type UserUpdateWithoutServiceProvidersCreatedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -4884,6 +5172,7 @@ export type UserUncheckedUpdateWithoutServiceProvidersCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4924,6 +5213,7 @@ export type UserCreateWithoutServiceProviderLikesInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -4964,6 +5254,7 @@ export type UserUncheckedCreateWithoutServiceProviderLikesInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5020,6 +5311,7 @@ export type UserUpdateWithoutServiceProviderLikesInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5060,6 +5352,7 @@ export type UserUncheckedUpdateWithoutServiceProviderLikesInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5100,6 +5393,7 @@ export type UserCreateWithoutTicketsCreatedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5140,6 +5434,7 @@ export type UserUncheckedCreateWithoutTicketsCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5185,6 +5480,7 @@ export type UserCreateWithoutTicketsAssignedInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5225,6 +5521,7 @@ export type UserUncheckedCreateWithoutTicketsAssignedInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5281,6 +5578,7 @@ export type UserUpdateWithoutTicketsCreatedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5321,6 +5619,7 @@ export type UserUncheckedUpdateWithoutTicketsCreatedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5372,6 +5671,7 @@ export type UserUpdateWithoutTicketsAssignedInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5412,6 +5712,7 @@ export type UserUncheckedUpdateWithoutTicketsAssignedInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5452,6 +5753,7 @@ export type UserCreateWithoutTicketCommentsInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5492,6 +5794,7 @@ export type UserUncheckedCreateWithoutTicketCommentsInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5548,6 +5851,7 @@ export type UserUpdateWithoutTicketCommentsInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5588,6 +5892,7 @@ export type UserUncheckedUpdateWithoutTicketCommentsInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5628,6 +5933,7 @@ export type UserCreateWithoutTicketHistoryActionsInput = {
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -5668,6 +5974,7 @@ export type UserUncheckedCreateWithoutTicketHistoryActionsInput = {
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserAcceptInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutReceivedByInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutDeliveredByInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedCreateNestedManyWithoutCancelledByInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutEntryGuardInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedCreateNestedManyWithoutExitGuardInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -5724,6 +6031,7 @@ export type UserUpdateWithoutTicketHistoryActionsInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5764,6 +6072,7 @@ export type UserUncheckedUpdateWithoutTicketHistoryActionsInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5817,6 +6126,7 @@ export type UserUpdateWithoutCondominiumInput = {
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -5857,6 +6167,7 @@ export type UserUncheckedUpdateWithoutCondominiumInput = {
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserAcceptNestedInput
   parcelsReceived?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutReceivedByNestedInput
   parcelsDelivered?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutDeliveredByNestedInput
+  parcelsCancelled?: Prisma.ParcelDeliveryUncheckedUpdateManyWithoutCancelledByNestedInput
   providerEntriesRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutEntryGuardNestedInput
   providerExitsRegistered?: Prisma.GeneralProviderAccessUncheckedUpdateManyWithoutExitGuardNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -5904,6 +6215,7 @@ export type UserCountOutputType = {
   accessLogs: number
   parcelsReceived: number
   parcelsDelivered: number
+  parcelsCancelled: number
   providerEntriesRegistered: number
   providerExitsRegistered: number
   passwordResetTokens: number
@@ -5932,6 +6244,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   accessLogs?: boolean | UserCountOutputTypeCountAccessLogsArgs
   parcelsReceived?: boolean | UserCountOutputTypeCountParcelsReceivedArgs
   parcelsDelivered?: boolean | UserCountOutputTypeCountParcelsDeliveredArgs
+  parcelsCancelled?: boolean | UserCountOutputTypeCountParcelsCancelledArgs
   providerEntriesRegistered?: boolean | UserCountOutputTypeCountProviderEntriesRegisteredArgs
   providerExitsRegistered?: boolean | UserCountOutputTypeCountProviderExitsRegisteredArgs
   passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
@@ -5996,6 +6309,13 @@ export type UserCountOutputTypeCountParcelsReceivedArgs<ExtArgs extends runtime.
  * UserCountOutputType without action
  */
 export type UserCountOutputTypeCountParcelsDeliveredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ParcelDeliveryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountParcelsCancelledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ParcelDeliveryWhereInput
 }
 
@@ -6160,6 +6480,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   accessLogs?: boolean | Prisma.User$accessLogsArgs<ExtArgs>
   parcelsReceived?: boolean | Prisma.User$parcelsReceivedArgs<ExtArgs>
   parcelsDelivered?: boolean | Prisma.User$parcelsDeliveredArgs<ExtArgs>
+  parcelsCancelled?: boolean | Prisma.User$parcelsCancelledArgs<ExtArgs>
   providerEntriesRegistered?: boolean | Prisma.User$providerEntriesRegisteredArgs<ExtArgs>
   providerExitsRegistered?: boolean | Prisma.User$providerExitsRegisteredArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
@@ -6239,6 +6560,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   accessLogs?: boolean | Prisma.User$accessLogsArgs<ExtArgs>
   parcelsReceived?: boolean | Prisma.User$parcelsReceivedArgs<ExtArgs>
   parcelsDelivered?: boolean | Prisma.User$parcelsDeliveredArgs<ExtArgs>
+  parcelsCancelled?: boolean | Prisma.User$parcelsCancelledArgs<ExtArgs>
   providerEntriesRegistered?: boolean | Prisma.User$providerEntriesRegisteredArgs<ExtArgs>
   providerExitsRegistered?: boolean | Prisma.User$providerExitsRegisteredArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
@@ -6278,6 +6600,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     accessLogs: Prisma.$AccessLogPayload<ExtArgs>[]
     parcelsReceived: Prisma.$ParcelDeliveryPayload<ExtArgs>[]
     parcelsDelivered: Prisma.$ParcelDeliveryPayload<ExtArgs>[]
+    parcelsCancelled: Prisma.$ParcelDeliveryPayload<ExtArgs>[]
     providerEntriesRegistered: Prisma.$GeneralProviderAccessPayload<ExtArgs>[]
     providerExitsRegistered: Prisma.$GeneralProviderAccessPayload<ExtArgs>[]
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
@@ -6713,6 +7036,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   accessLogs<T extends Prisma.User$accessLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accessLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccessLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   parcelsReceived<T extends Prisma.User$parcelsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$parcelsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParcelDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   parcelsDelivered<T extends Prisma.User$parcelsDeliveredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$parcelsDeliveredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParcelDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  parcelsCancelled<T extends Prisma.User$parcelsCancelledArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$parcelsCancelledArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParcelDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   providerEntriesRegistered<T extends Prisma.User$providerEntriesRegisteredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$providerEntriesRegisteredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GeneralProviderAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   providerExitsRegistered<T extends Prisma.User$providerExitsRegisteredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$providerExitsRegisteredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GeneralProviderAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7312,6 +7636,30 @@ export type User$parcelsReceivedArgs<ExtArgs extends runtime.Types.Extensions.In
  * User.parcelsDelivered
  */
 export type User$parcelsDeliveredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ParcelDelivery
+   */
+  select?: Prisma.ParcelDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ParcelDelivery
+   */
+  omit?: Prisma.ParcelDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ParcelDeliveryInclude<ExtArgs> | null
+  where?: Prisma.ParcelDeliveryWhereInput
+  orderBy?: Prisma.ParcelDeliveryOrderByWithRelationInput | Prisma.ParcelDeliveryOrderByWithRelationInput[]
+  cursor?: Prisma.ParcelDeliveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ParcelDeliveryScalarFieldEnum | Prisma.ParcelDeliveryScalarFieldEnum[]
+}
+
+/**
+ * User.parcelsCancelled
+ */
+export type User$parcelsCancelledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the ParcelDelivery
    */

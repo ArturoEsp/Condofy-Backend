@@ -30,6 +30,7 @@ import { StandDeliverParcelUseCase } from './application/use-cases/stand-deliver
 import { StandGetParcelsUseCase } from './application/use-cases/stand-get-parcels.usecase';
 import { StandGetParcelStatsUseCase } from './application/use-cases/stand-get-parcel-stats.usecase';
 import { StandNotifyParcelUseCase } from './application/use-cases/stand-notify-parcel.usecase';
+import { StandCancelParcelUseCase } from './application/use-cases/stand-cancel-parcel.usecase';
 import { ResidentGetParcelsUseCase } from './application/use-cases/resident-get-parcels.usecase';
 import { ResidentCreateDeliveryPassUseCase } from './application/use-cases/resident-create-delivery-pass.usecase';
 import { DeleteAccessAuthorizationUseCase } from './application/use-cases/delete-access-authorization.usecase';
@@ -322,6 +323,21 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
       },
     },
     {
+      provide: StandCancelParcelUseCase,
+      inject: [
+        PROVIDES_NAMES.ParcelDeliveryRepository,
+        PROVIDES_NAMES.ResidentsRepository,
+        WebPushService,
+      ],
+      useFactory: (parcelRepo, residentsRepo, webPushService) => {
+        return new StandCancelParcelUseCase(
+          parcelRepo,
+          residentsRepo,
+          webPushService,
+        );
+      },
+    },
+    {
       provide: ResidentGetParcelsUseCase,
       inject: [
         PROVIDES_NAMES.ResidentsRepository,
@@ -546,6 +562,7 @@ import { PrismaService } from '@/core/infrastructure/persistence/prisma/prisma.s
     StandGetParcelsUseCase,
     StandGetParcelStatsUseCase,
     StandNotifyParcelUseCase,
+    StandCancelParcelUseCase,
     ResidentGetParcelsUseCase,
     ResidentCreateDeliveryPassUseCase,
     DeleteAccessAuthorizationUseCase,
